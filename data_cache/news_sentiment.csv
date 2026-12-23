@@ -1,0 +1,48 @@
+timestamp,symbol,sentiment,shock,source,id,title
+2026-12-21 13:27:48+00:00,BTCUSDT,0.0,0,Decrypt,1199cba618601347,'An Orange Dot for Christmas': Strategy Triples Weekly Bitcoin Buy With $68.3M Purchase
+2026-12-21 13:35:36+00:00,BTCUSDT,0.0,0,Decrypt,dd1d753de03b4c90,Morning Minute: Are Satoshi’s Bitcoin Preparing to Move?
+2026-12-21 14:28:41+00:00,ETHUSDT,0.0,0,Decrypt,b7a06500acaacd82,Tom Lee's Bitmine Hits 5% of Ethereum Supply With Latest ETH Purchase
+2026-12-21 16:48:15+00:00,ALL,-0.48,0,Cointelegraph,5cac0aa081504e0d,TAC bridge suffers 3rd security breach of 2026 as token plunges 88%
+2026-12-21 17:42:56+00:00,BTCUSDT,-0.56,0,Cointelegraph,c8fca882b447ad8d,Bitcoin falls toward $45K as Iran vows to break US naval blockade
+2026-12-21 18:26:41+00:00,ETHUSDT,0.0,0,Cointelegraph,7b5705f3d8b8bfc5,Bitmine reaches 5% of Ether supply despite $11B in paper losses
+2026-12-21 19:25:26+00:00,SOLUSDT,0.0,0,Cointelegraph,0eff212732a99946,"BlackRock, VanEck funds rank highest in Solana token risk assessment"
+2026-12-21 21:40:33+00:00,ALL,-0.88,0,Cointelegraph,aafc5d723ca5826a,"US Congress passes bill to ban prediction market bets on war, death"
+2026-12-21 23:08:15+00:00,ALL,-0.72,0,Cointelegraph,3e82baaa588425b5,"Bank cyber incidents double in Europe as ECB flags AI, crypto risks"
+2026-12-21 23:56:36+00:00,ALL,-0.72,0,Cointelegraph,86a39df0155284ca,Bangladesh banks begin restoring online services after cyberattack fears
+2026-12-22 00:25:54+00:00,BTCUSDT,-0.56,0,Cointelegraph,8537a40bffb1cb35,Bitcoin wallet provider Casa warns of phishing after customer data breach
+2026-12-22 05:28:05+00:00,ETHUSDT,0.0,0,CoinDesk,46d73ea140ea664b,"Early Ethereum buyer turns $31,600 into $155 million, moves ETH after six years"
+2026-12-22 07:55:26+00:00,BTCUSDT,0.0,0,CoinDesk,6263cb80e70e9c86,Korea's Bitmax rode the bitcoin buying boom. Now its stock jumps 30% as it plans to sell all BTC
+2026-12-22 09:27:56+00:00,BTCUSDT,-0.44,0,Cointelegraph,d88c00ef4d6023db,Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume
+2026-12-22 09:27:56+00:00,ETHUSDT,-0.44,0,Cointelegraph,83cc461c416161ec,Ether ETFs notch 3-day inflow streak as Bitcoin outflows resume
+2026-12-22 10:14:15+00:00,BTCUSDT,0.0,0,Cointelegraph,6779a12f3412d73d,Bitcoin rebounds above $45K as Asian stocks slide on US chip bill
+2026-12-22 11:40:44+00:00,BTCUSDT,0.0,0,Cointelegraph,240314ecd244959a,South Korea’s top Bitcoin treasury firm plans to sell all its Bitcoin
+2026-12-22 11:55:12+00:00,ALL,-0.52,0,CoinDesk,fb3fde0eb324e148,BitGo wins $100 million in lawsuit against Galaxy Digital
+2026-12-22 12:01:57+00:00,ALL,-0.72,0,Cointelegraph,2aa5d0921a6a6efc,Banks vs crypto: Who is more resilient to AI and quantum threats?
+2026-12-22 12:58:36+00:00,BTCUSDT,0.0,0,CoinDesk,8728aa56b74507cb,Live updates: Bitcoin jolted higher after Anthropic research note on cryptography
+2026-12-22 13:00:00+00:00,BTCUSDT,0.0,0,Cointelegraph,7324fcf5fdf8e691,"Bitcoin’s quantum dilemma could split the network in two, Shaulov says"
+2026-12-22 13:06:49+00:00,ETHUSDT,0.0,0,Decrypt,f10dcca6c0ff83c4,Morning Minute: Tom Lee’s Bitmine Hits 5% of Ethereum—Now What?
+2026-12-22 13:32:19+00:00,ALL,0.36,0,Cointelegraph,6fadb62ce90e6128,Stacks moves up post-quantum upgrade target to Q1 2027
+2026-12-22 15:18:13+00:00,BTCUSDT,0.0,0,Decrypt,04607fb42996ac72,'Leverage Has Not Left the Market' as Bitcoin Holds Near $45K
+2026-12-22 16:00:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,24a76966b19f5bd1,South Korea’s Bitmax Plans to Sell All 551.5 Bitcoin for USDT as Shares Hit Daily Limit
+2026-12-22 17:15:35+00:00,BTCUSDT,0.0,0,Cointelegraph,d1255473d3e7ef1a,"Bitcoin holds near $45K as chip stocks fall, investors await US inflation data"
+2026-12-22 17:23:27+00:00,BTCUSDT,0.0,0,BitcoinMagazine,049b7cd86b943768,KBW Downgrades Coinbase (COIN) on ‘Cryptographic Uncertainty’ as Bitcoin Heads Into 2027
+2026-12-22 19:09:44+00:00,ALL,0.32,0,Cointelegraph,5fdf049187d2570d,VanEck joins race for stablecoin reserves ahead of GENIUS Act rollout
+2026-12-22 20:10:22+00:00,BTCUSDT,0.0,0,CryptoSlate,f21c556255936d61,South Korea could lose 40% of its publicly listed corporate Bitcoin holdings in one sale
+2026-12-22 20:24:03+00:00,ALL,-0.28,0,BitcoinMagazine,b8b7df26de3d34c9,Stripe’s Bridge Wins Final OCC Approval for National Trust Bank to Issue Stablecoins
+2026-12-22 21:02:05+00:00,BTCUSDT,0.36,0,BitcoinMagazine,d5dfb4047f318b8a,Anthropic’s Claude Publishes Notes Reviewing Bitcoin’s Proposed Quantum Cryptography Upgrade
+2026-12-22 21:11:02+00:00,BTCUSDT,0.0,0,BitcoinMagazine,bb52f7513f0cbb70,"Lyn Alden & Nic Carter Debate the Future of Satoshi’s Coins, Bitcoin’s Post-Quantum Roadmap"
+2026-12-22 21:30:07+00:00,ETHUSDT,0.0,0,CryptoSlate,7dbd035b6b6ed947,Ethereum’s layer-2 shakeout deepens as Eclipse becomes the latest blockchain to shut down
+2026-12-22 21:45:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,ae218f7b78519e23,Alloc Init Releases EPOQUE Witness Encryption for Post-Quantum Bitcoin Privacy
+2026-12-22 21:45:28+00:00,ALL,0.0,0,BitcoinMagazine,59f6bfe1d8b35532,Dhaval Joshi: AI’s Hidden Depreciation Risk Could Force the Fed’s Hand
+2026-12-22 22:04:29+00:00,BTCUSDT,0.36,0,CoinDesk,669efbe94ceca9e2,"Bitcoin jumps to $48,000 as Anthropic's Claude has good things to say on cryptography upgrades"
+2026-12-22 22:11:15+00:00,BTCUSDT,0.0,0,BitcoinMagazine,0a98bcca276c4d90,"Bitcoin Price Soars Past $48,000 as Traders Point to Anthropic’s Claude Notes on Quantum Defenses"
+2026-12-22 22:30:00+00:00,BTCUSDT,-0.96,1,BitcoinMagazine,60775c57f5b62bd5,"Nomad Exploiter Pleads Guilty to Laundering $2.89 Million, Including Wrapped Bitcoin"
+2026-12-22 22:30:34+00:00,BTCUSDT,0.56,0,BitcoinMagazine,6b843801d8a313ce,Matt Crosby’s Bitcoin 2027 Macro Outlook: New All-Time High on the Horizon
+2026-12-22 23:50:41+00:00,ALL,-0.72,0,CryptoSlate,ff334f79e49ddb46,Stripe is moving its stablecoin business into a bank with rules on who can cash out
+2026-12-23 00:55:18+00:00,ALL,-0.72,0,Cointelegraph,4bd5023c8e3baa9d,"US lawmakers urge crypto, banks to go post-quantum in ‘no-fail mission’"
+2026-12-23 01:10:05+00:00,BTCUSDT,0.0,0,CryptoSlate,3edc3c92bac0f468,BlackRock investors pour $101 million into Ethereum as its Bitcoin ETF loses $119 million
+2026-12-23 01:10:05+00:00,ETHUSDT,0.0,0,CryptoSlate,3990dd31f6dbdb11,BlackRock investors pour $101 million into Ethereum as its Bitcoin ETF loses $119 million
+2026-12-23 04:07:23+00:00,ALL,-1.0,1,Cointelegraph,d63d79af10be2568,Governments take services offline as AI hackers threaten Christmas
+2026-12-23 05:21:39+00:00,BTCUSDT,0.0,0,CoinDesk,80d94d714b91d420,Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.
+2026-12-23 06:02:31+00:00,ETHUSDT,0.0,0,CoinDesk,077da7a50a9da986,Ethereum's plan to survive quantum computers favors its biggest ETH stakers
+2026-12-23 06:43:02+00:00,BTCUSDT,0.0,0,CoinDesk,904e6b83cd0736c1,Inside Claude's review of bitcoin's quantum defenses and the gaps it found
