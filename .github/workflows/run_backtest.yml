@@ -1,4 +1,4 @@
-name: AI Crypto Evolution Lab v2 + TradingStats
+name: AI Crypto Evolution Lab v2 + Portfolio + TradingStats
 
 on:
   push:
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
     inputs:
       timeframe:
-        description: "Main lab timeframe (main.py)"
+        description: "Main lab & Portfolio Lab timeframe"
         required: false
         default: "4h"
         type: choice
@@ -110,6 +110,38 @@ jobs:
             printf "\n\n---\n\n" >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Run Multi-Strategy Portfolio Lab
+        continue-on-error: true
+        shell: bash
+        env:
+          SYMBOLS: "BTCUSDT,ETHUSDT,SOLUSDT"
+          TIMEFRAME: ${{ github.event.inputs.timeframe || '4h' }}
+          USE_FUTURES: "true"
+          INCLUDE_FUNDING: "true"
+          INCLUDE_PREMIUM: "true"
+          INCLUDE_FNG: "true"
+          OOS_SPLIT_RATIO: ${{ github.event.inputs.oos_split_ratio || '0.35' }}
+          INITIAL_CAPITAL: ${{ github.event.inputs.capital || '50' }}
+          MAX_LEVERAGE: "6"
+          NEWS_CSV_PATH: "data_cache/news_sentiment.csv"
+          CACHE_DIR: "data_cache"
+          REPORT_DIR: "reports"
+        run: |
+          set -o pipefail
+          mkdir -p reports data_cache
+          STATUS=0
+          python portfolio_lab.py 2>&1 | tee reports/portfolio_report.txt || STATUS=$?
+          if [ -f reports/portfolio_report.txt ]; then
+            {
+              echo "## Multi-Strategy Portfolio Report"
+              echo '```text'
+              cat reports/portfolio_report.txt
+              echo '```'
+              printf "\n\n---\n\n"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$STATUS"
+
       - name: Run TradingStats Crypto Backtest & Live Scanner
         continue-on-error: true
         shell: bash
@@ -160,6 +192,7 @@ jobs:
             reports/ai_improvement_delta.png \
             reports/monthly_heatmap.png \
             reports/monte_carlo.png \
+            reports/portfolio_report.txt \
             reports/tradingstats_report.txt; do
             if [ -f "$f" ]; then
               git add -f "$f"
@@ -169,7 +202,7 @@ jobs:
             echo "No new reports to commit."
             exit 0
           fi
-          git commit -m "chore(backtest): update lab & tradingstats reports [skip ci]"
+          git commit -m "chore(backtest): update lab, portfolio & tradingstats reports [skip ci]"
           for attempt in 1 2 3; do
             git rebase --abort 2>/dev/null || true
             if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
