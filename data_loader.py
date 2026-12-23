@@ -12,6 +12,13 @@ import requests
 
 REQ_HEADERS = {"User-Agent": "ai-crypto-evolution-lab/2.0"}
 OHLCV_COLS = ["open", "high", "low", "close", "volume"]
+UTC_EPOCH = pd.Timestamp("1970-01-01", tz="UTC")
+
+
+def _ensure_utc_index(idx: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    if idx.tz is None:
+        return idx.tz_localize("UTC")
+    return idx.tz_convert("UTC")
 
 
 def _detect_ts_unit(series: pd.Series) -> str:
@@ -19,6 +26,8 @@ def _detect_ts_unit(series: pd.Series) -> str:
     if clean.empty:
         return "ms"
     sample = float(clean.iloc[0])
+    if sample > 1e17:
+        return "ns"
     if sample > 1e14:
         return "us"
     if sample > 1e11:
@@ -31,6 +40,7 @@ def _clean_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
         return pd.DataFrame(columns=OHLCV_COLS)
     df = df.copy()
     df = df[~df.index.isna()]
+    df.index = _ensure_utc_index(pd.DatetimeIndex(df.index))
     for col in OHLCV_COLS:
         df[col] = pd.to_numeric(df[col], errors="coerce")
     df = df.dropna(subset=OHLCV_COLS)
@@ -43,10 +53,14 @@ def _clean_ohlcv(df: pd.DataFrame) -> pd.DataFrame:
 
 
 def _clean_close_series(df: pd.DataFrame, col_name: str = "close") -> pd.Series:
-    if df.empty:
+    if df.empty or col_name not in df.columns:
         return pd.Series(dtype=np.float64)
     s = pd.to_numeric(df[col_name], errors="coerce").dropna()
+    if s.empty:
+        return pd.Series(dtype=np.float64)
+    s.index = _ensure_utc_index(pd.DatetimeIndex(s.index))
     s = s[~s.index.duplicated(keep="last")].sort_index()
+    s.index.name = "timestamp"
     return s
 
 
@@ -125,7 +139,9 @@ def _parse_funding_csv_bytes(raw_bytes: bytes) -> pd.Series:
     unit = _detect_ts_unit(ts)
     idx = pd.to_datetime(ts, unit=unit, utc=True)
     s = pd.Series(rates.values.astype(np.float64), index=idx, name="funding_rate")
-    return s[~s.index.duplicated(keep="last")].sort_index()
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    s.index.name = "timestamp"
+    return s
 
 
 def _month_list(start_dt: datetime, end_dt: datetime) -> List[Tuple[int, int]]:
@@ -134,7 +150,12 @@ def _month_list(start_dt: datetime, end_dt: datetime) -> List[Tuple[int, int]]:
     limit = datetime(end_dt.year, end_dt.month, 1, tzinfo=timezone.utc)
     while cur < limit:
         months.append((cur.year, cur.month))
-        cur = datetime(cur.year + (1 if cur.month == 12 else 0), 1 if cur.month == 12 else cur.month + 1, 1, tzinfo=timezone.utc)
+        cur = datetime(
+            cur.year + (1 if cur.month == 12 else 0),
+            1 if cur.month == 12 else cur.month + 1,
+            1,
+            tzinfo=timezone.utc,
+        )
     return months
 
 
@@ -156,13 +177,15 @@ def _fetch_zip_bytes(url: str, timeout: int = 20) -> Optional[bytes]:
 
 
 def _download_vision_klines(
-    symbol: str, interval: str, start_dt: datetime, end_dt: datetime, market: str = "futures/um", allow_negative: bool = False
+    symbol: str,
+    interval: str,
+    start_dt: datetime,
+    end_dt: datetime,
+    market: str = "futures/um",
+    allow_negative: bool = False,
 ) -> pd.DataFrame:
     base = f"https://data.binance.vision/data/{market}"
-    if market == "futures/um" and allow_negative:
-        kind = "premiumIndexKlines"
-    else:
-        kind = "klines"
+    kind = "premiumIndexKlines" if (market == "futures/um" and allow_negative) else "klines"
 
     urls = [
         f"{base}/monthly/{kind}/{symbol}/{interval}/{symbol}-{interval}-{y:04d}-{m:02d}.zip"
@@ -192,9 +215,12 @@ def _download_vision_klines(
     if not frames:
         return pd.DataFrame(columns=OHLCV_COLS)
     merged = pd.concat(frames)
+    merged.index = _ensure_utc_index(pd.DatetimeIndex(merged.index))
     merged = merged[~merged.index.duplicated(keep="last")].sort_index()
     if not allow_negative:
         merged = _clean_ohlcv(merged)
+    else:
+        merged.index.name = "timestamp"
     return merged.loc[(merged.index >= start_dt) & (merged.index <= end_dt)]
 
 
@@ -219,10 +245,15 @@ def _fetch_vision_funding_history(symbol: str, start_dt: datetime, end_dt: datet
 
     merged = pd.concat(parts) if parts else pd.Series(dtype=np.float64)
     if not merged.empty:
+        merged.index = _ensure_utc_index(pd.DatetimeIndex(merged.index))
         merged = merged[~merged.index.duplicated(keep="last")].sort_index()
 
     # Best-effort top-up for the latest incomplete month (fails gracefully if HTTP 451)
-    top_start_ms = int((merged.index[-1] + timedelta(seconds=1)).timestamp() * 1000) if not merged.empty else int(start_dt.timestamp() * 1000)
+    top_start_ms = (
+        int((merged.index[-1] + timedelta(seconds=1)).timestamp() * 1000)
+        if not merged.empty
+        else int(start_dt.timestamp() * 1000)
+    )
     try:
         r = requests.get(
             "https://fapi.binance.com/fapi/v1/fundingRate",
@@ -243,6 +274,7 @@ def _fetch_vision_funding_history(symbol: str, start_dt: datetime, end_dt: datet
 
     if merged.empty:
         return merged
+    merged.index.name = "timestamp"
     return merged.loc[(merged.index >= start_dt - timedelta(days=5)) & (merged.index <= end_dt)]
 
 
@@ -330,7 +362,7 @@ def _fetch_okx_swap_rest(symbol: str, interval: str, start_dt: datetime, end_dt:
             "high": [float(x[2]) for x in rows],
             "low": [float(x[3]) for x in rows],
             "close": [float(x[4]) for x in rows],
-            "volume": [float(x[5]) for x in rows],
+            "volume": [float(x[6]) if len(x) > 6 and x[6] else float(x[5]) for x in rows],
         },
         index=pd.to_datetime([int(x[0]) for x in rows], unit="ms", utc=True),
     )
@@ -345,11 +377,12 @@ def _fetch_fng_history_causal(cache_dir: str) -> Tuple[pd.Series, str]:
     if os.path.exists(path) and (time.time() - os.path.getmtime(path)) < 24 * 3600:
         try:
             df = pd.read_csv(path, index_col="timestamp", parse_dates=True)
-            if df.index.tz is None:
-                df.index = df.index.tz_localize("UTC")
-            s = pd.to_numeric(df["fng_val"], errors="coerce").dropna().sort_index()
-            if len(s) > 100:
-                return s, "cache(alternative.me)"
+            s = pd.to_numeric(df["fng_val"], errors="coerce").dropna()
+            if not s.empty:
+                s.index = _ensure_utc_index(pd.DatetimeIndex(s.index))
+                s = s[~s.index.duplicated(keep="last")].sort_index()
+                if len(s) > 100:
+                    return s, "cache(alternative.me)"
         except Exception:
             pass
 
@@ -363,7 +396,10 @@ def _fetch_fng_history_causal(cache_dir: str) -> Tuple[pd.Series, str]:
             items = r.json().get("data", [])
             if items:
                 # Shift +1 full day forward so day D's finalized score is ONLY visible starting day D+1 00:00 UTC!
-                idx = pd.to_datetime([int(x["timestamp"]) for x in items], unit="s", utc=True).normalize() + pd.Timedelta(days=1)
+                idx = (
+                    pd.to_datetime([int(x["timestamp"]) for x in items], unit="s", utc=True).normalize()
+                    + pd.Timedelta(days=1)
+                )
                 vals = [float(x["value"]) for x in items]
                 s = pd.Series(vals, index=idx, name="fng_val")
                 s = s[~s.index.duplicated(keep="last")].sort_index()
@@ -375,7 +411,9 @@ def _fetch_fng_history_causal(cache_dir: str) -> Tuple[pd.Series, str]:
     return pd.Series(dtype=np.float64), "unavailable(default=50)"
 
 
-def _align_news_csv_causal(csv_path: str, symbol: str, timestamps: pd.DatetimeIndex, half_life_hours: float = 12.0) -> Tuple[np.ndarray, int]:
+def _align_news_csv_causal(
+    csv_path: str, symbol: str, timestamps: pd.DatetimeIndex, half_life_hours: float = 12.0
+) -> Tuple[np.ndarray, int]:
     """Strictly causal exponentially decayed news sentiment using np.searchsorted (zero future peek)."""
     n = len(timestamps)
     zeros = np.zeros(n, dtype=np.float64)
@@ -393,30 +431,30 @@ def _align_news_csv_causal(csv_path: str, symbol: str, timestamps: pd.DatetimeIn
             return zeros, 0
 
         df_use = pd.DataFrame({"ts": ts[mask], "sent": sent[mask]}).sort_values("ts")
-        news_sec = (df_use["ts"].astype("int64").values // 1_000_000_000).astype(np.float64)
-        news_val = df_use["sent"].values.astype(np.float64)
-        bar_sec = (timestamps.asi8 // 1_000_000_000).astype(np.float64)
+        ts_utc = _ensure_utc_index(timestamps)
+        news_sec = ((df_use["ts"] - UTC_EPOCH) // pd.Timedelta("1s")).to_numpy(dtype=np.float64)
+        news_val = df_use["sent"].to_numpy(dtype=np.float64)
+        bar_sec = ((ts_utc - UTC_EPOCH) // pd.Timedelta("1s")).to_numpy(dtype=np.float64)
 
         pos = np.searchsorted(news_sec, bar_sec, side="right") - 1
         out = np.zeros(n, dtype=np.float64)
         hl_sec = max(half_life_hours * 3600.0, 60.0)
-        matched = 0
         for i, p in enumerate(pos):
             if p >= 0:
                 age = bar_sec[i] - news_sec[p]
                 if 0 <= age <= hl_sec * 6.0:
-                    # Causal EW-weighted sum of up to last 5 articles before bar i
                     lo = max(0, p - 4)
                     ages = bar_sec[i] - news_sec[lo : p + 1]
                     w = np.exp(-ages / hl_sec)
                     out[i] = float(np.clip(np.sum(w * news_val[lo : p + 1]) / max(np.sum(w), 1e-8), -1.0, 1.0))
-                    matched += 1
         return out, int(len(df_use))
     except Exception:
         return zeros, 0
 
 
-def _load_symbol_ohlcv(symbol: str, interval: str, years: int, cache_dir: str, use_futures: bool) -> Tuple[pd.DataFrame, str]:
+def _load_symbol_ohlcv(
+    symbol: str, interval: str, years: int, cache_dir: str, use_futures: bool
+) -> Tuple[pd.DataFrame, str]:
     os.makedirs(cache_dir, exist_ok=True)
     mkt_tag = "fut" if use_futures else "spot"
     cache_path = os.path.join(cache_dir, f"{symbol}_{mkt_tag}_{interval}_{years}y.csv")
@@ -427,22 +465,29 @@ def _load_symbol_ohlcv(symbol: str, interval: str, years: int, cache_dir: str, u
     min_expected = int(years * 365 * bpd * 0.70)
 
     if os.path.exists(cache_path) and (time.time() - os.path.getmtime(cache_path)) < 48 * 3600:
-        cached = pd.read_csv(cache_path, index_col="timestamp", parse_dates=True)
-        if cached.index.tz is None:
-            cached.index = cached.index.tz_localize("UTC")
-        cached = _clean_ohlcv(cached)
-        if len(cached) >= min_expected:
-            print(f"[DATA] Loaded {symbol} ({mkt_tag}) from cache ({len(cached):,} bars)")
-            return cached, f"cache({mkt_tag})"
+        try:
+            cached = pd.read_csv(cache_path, index_col="timestamp", parse_dates=True)
+            cached.index = _ensure_utc_index(pd.DatetimeIndex(cached.index))
+            cached = _clean_ohlcv(cached)
+            if len(cached) >= min_expected:
+                print(f"[DATA] Loaded {symbol} ({mkt_tag}) from cache ({len(cached):,} bars)")
+                return cached, f"cache({mkt_tag})"
+        except Exception:
+            pass
 
     providers = []
     if use_futures:
         providers += [
-            ("binance_vision_futures", lambda: _download_vision_klines(symbol, interval, start_dt, end_dt, market="futures/um")),
+            (
+                "binance_vision_futures",
+                lambda: _download_vision_klines(symbol, interval, start_dt, end_dt, market="futures/um"),
+            ),
             ("bybit_linear_futures", lambda: _fetch_bybit_linear_rest(symbol, interval, start_dt, end_dt)),
             ("okx_swap_futures", lambda: _fetch_okx_swap_rest(symbol, interval, start_dt, end_dt)),
         ]
-    providers.append(("binance_vision_spot", lambda: _download_vision_klines(symbol, interval, start_dt, end_dt, market="spot")))
+    providers.append(
+        ("binance_vision_spot", lambda: _download_vision_klines(symbol, interval, start_dt, end_dt, market="spot"))
+    )
 
     best_df = pd.DataFrame(columns=OHLCV_COLS)
     best_src = "none"
@@ -459,11 +504,16 @@ def _load_symbol_ohlcv(symbol: str, interval: str, years: int, cache_dir: str, u
         raise RuntimeError(f"Could not load sufficient data for {symbol} ({len(best_df)} bars from {best_src}).")
 
     best_df.to_csv(cache_path)
-    print(f"[DATA] {symbol}: {len(best_df):,} bars from {best_src} ({best_df.index[0].strftime('%Y-%m-%d')} -> {best_df.index[-1].strftime('%Y-%m-%d')})")
+    print(
+        f"[DATA] {symbol}: {len(best_df):,} bars from {best_src} "
+        f"({best_df.index[0].strftime('%Y-%m-%d')} -> {best_df.index[-1].strftime('%Y-%m-%d')})"
+    )
     return best_df, best_src
 
 
-def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, pd.DataFrame], Dict[str, Any], pd.DatetimeIndex]:
+def load_aligned_universe(
+    cfg: Any,
+) -> Tuple[Dict[str, pd.DataFrame], Dict[str, pd.DataFrame], Dict[str, Any], pd.DatetimeIndex]:
     """Load strictly point-in-time Futures OHLCV + Funding + Basis + Fear&Greed + Optional News CSV."""
     os.makedirs(cfg.cache_dir, exist_ok=True)
     end_dt = datetime.now(timezone.utc).replace(minute=0, second=0, microsecond=0)
@@ -479,7 +529,7 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
     common_idx = raw_ohlcv[cfg.symbols[0]].index
     for sym in cfg.symbols[1:]:
         common_idx = common_idx.intersection(raw_ohlcv[sym].index)
-    common_idx = common_idx.sort_values()
+    common_idx = _ensure_utc_index(pd.DatetimeIndex(common_idx)).sort_values()
     if len(common_idx) < 1000:
         raise RuntimeError(f"Insufficient overlapping timestamps: {len(common_idx)}")
 
@@ -490,6 +540,8 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
         fng_series, fng_src = _fetch_fng_history_causal(cfg.cache_dir)
     else:
         fng_series, fng_src = pd.Series(dtype=np.float64), "disabled"
+
+    fng_reidx = fng_series.reindex(common_idx, method="ffill") if not fng_series.empty else None
 
     aligned_funds: Dict[str, pd.DataFrame] = {}
     audit_funding: Dict[str, str] = {}
@@ -504,9 +556,10 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
             if os.path.exists(fr_path) and (time.time() - os.path.getmtime(fr_path)) < 48 * 3600:
                 try:
                     fdf = pd.read_csv(fr_path, index_col="timestamp", parse_dates=True)
-                    if fdf.index.tz is None:
-                        fdf.index = fdf.index.tz_localize("UTC")
-                    fr_series = pd.to_numeric(fdf["funding_rate"], errors="coerce").dropna().sort_index()
+                    cand = pd.to_numeric(fdf["funding_rate"], errors="coerce").dropna()
+                    if not cand.empty:
+                        cand.index = _ensure_utc_index(pd.DatetimeIndex(cand.index))
+                        fr_series = cand[~cand.index.duplicated(keep="last")].sort_index()
                 except Exception:
                     pass
             if fr_series.empty:
@@ -517,8 +570,9 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
                     fr_series.to_frame().to_csv(fr_path)
 
         if not fr_series.empty:
-            fr_aligned = fr_series.reindex(common_idx, method="ffill").fillna(cfg.fallback_funding_rate_8h).values
-            cov = 100.0 * np.mean(fr_series.reindex(common_idx, method="ffill").notna().values)
+            fr_reidx = fr_series.reindex(common_idx, method="ffill")
+            fr_aligned = fr_reidx.fillna(cfg.fallback_funding_rate_8h).to_numpy(dtype=np.float64)
+            cov = 100.0 * float(np.mean(fr_reidx.notna().to_numpy()))
             audit_funding[sym] = f"binance_vision ({len(fr_series):,} prints, {cov:.0f}% cov)"
         else:
             fr_aligned = np.full(len(common_idx), cfg.fallback_funding_rate_8h, dtype=np.float64)
@@ -531,29 +585,32 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
             if os.path.exists(prem_path) and (time.time() - os.path.getmtime(prem_path)) < 48 * 3600:
                 try:
                     pdf = pd.read_csv(prem_path, index_col="timestamp", parse_dates=True)
-                    if pdf.index.tz is None:
-                        pdf.index = pdf.index.tz_localize("UTC")
                     prem_series = _clean_close_series(pdf, "close")
                 except Exception:
                     pass
             if prem_series.empty:
                 print(f"[FUND] Downloading historical premiumIndexKlines (basis) for {sym}...")
-                prem_df = _download_vision_klines(sym, cfg.timeframe, start_dt, end_dt, market="futures/um", allow_negative=True)
+                prem_df = _download_vision_klines(
+                    sym, cfg.timeframe, start_dt, end_dt, market="futures/um", allow_negative=True
+                )
                 if not prem_df.empty:
                     prem_series = _clean_close_series(prem_df, "close")
-                    prem_series.to_frame("close").to_csv(prem_path)
+                    if not prem_series.empty:
+                        prem_series.index.name = "timestamp"
+                        prem_series.to_frame("close").to_csv(prem_path)
 
         if not prem_series.empty:
-            basis_aligned = prem_series.reindex(common_idx, method="ffill").fillna(0.0).values
-            cov = 100.0 * np.mean(prem_series.reindex(common_idx, method="ffill").notna().values)
+            prem_reidx = prem_series.reindex(common_idx, method="ffill")
+            basis_aligned = prem_reidx.fillna(0.0).to_numpy(dtype=np.float64)
+            cov = 100.0 * float(np.mean(prem_reidx.notna().to_numpy()))
             audit_basis[sym] = f"premiumIndexKlines ({cov:.0f}% cov)"
         else:
             basis_aligned = np.zeros(len(common_idx), dtype=np.float64)
             audit_basis[sym] = "unavailable(default=0)"
 
         # 3. Fear & Greed Index (already shifted +1d forward)
-        if not fng_series.empty:
-            fng_aligned = fng_series.reindex(common_idx, method="ffill").fillna(50.0).values
+        if fng_reidx is not None:
+            fng_aligned = fng_reidx.fillna(50.0).to_numpy(dtype=np.float64)
         else:
             fng_aligned = np.full(len(common_idx), 50.0, dtype=np.float64)
 
@@ -571,15 +628,13 @@ def load_aligned_universe(cfg: Any) -> Tuple[Dict[str, pd.DataFrame], Dict[str, 
             index=common_idx,
         )
 
-    fng_cov = 0.0
-    if not fng_series.empty:
-        fng_cov = 100.0 * float(np.mean(fng_series.reindex(common_idx, method="ffill").notna().values))
+    fng_cov = 100.0 * float(np.mean(fng_reidx.notna().to_numpy())) if fng_reidx is not None else 0.0
 
     data_audit = {
         "ohlcv_sources": sources,
         "funding": audit_funding,
         "basis": audit_basis,
-        "fng": f"{fng_src} ({fng_cov:.0f}% cov)" if not fng_series.empty else fng_src,
+        "fng": f"{fng_src} ({fng_cov:.0f}% cov)" if fng_reidx is not None else fng_src,
         "news_rows": audit_news,
     }
     print(f"[DATA] Aligned {len(common_idx):,} shared bars | Funding={audit_funding} | FNG={data_audit['fng']}")
