@@ -1,111 +1,111 @@
+import os
 import time
-from typing import Dict, List
+from typing import Any, Dict, List
 
 from ai_core import OptionalLLMAdvisor, aggregate_hive_mind
 from config import BotConfig
 from data_loader import load_aligned_universe
-from engine import run_monte_carlo, run_zero_lookahead_canary, simulate_strategy
+from engine import run_canary_test, run_monte_carlo, simulate_strategy
 from indicators import build_universe_indicators
-from reporter import generate_reports
+from reporter import generate_all_reports
 from strategies import build_all_strategies
 
 
+def _rank_key(res: Dict[str, Any]):
+    """Rank surviving strategies first, then balance full equity & OOS expectancy."""
+    m = res["metrics"]
+    om = res["oos_metrics"]
+    survived = 1 if not res["busted"] else 0
+    enough_trades = 1 if m["trades"] >= 15 else 0
+    return (survived, enough_trades, m["final_equity"], om["expectancy_r"], m["profit_factor"])
+
+
 def main() -> None:
-    t0 = time.time()
+    t0 = time.perf_counter()
     cfg = BotConfig()
-    print("=" * 72)
-    print("AI Crypto Evolution Lab - Zero-Lookahead Walk-Forward Engine")
+    os.makedirs(cfg.cache_dir, exist_ok=True)
+    os.makedirs(cfg.report_dir, exist_ok=True)
+
     print(
-        f"Symbols={cfg.symbols} | TF={cfg.timeframe} | Years={cfg.years} | "
-        f"Capital=${cfg.initial_capital} | Bust=${cfg.bust_threshold} | Lev={cfg.max_leverage}x"
+        f"[LAB] Starting AI Crypto Evolution Lab v2 | Symbols={cfg.symbols} | "
+        f"TF={cfg.timeframe} | Years={cfg.years} | Capital=${cfg.initial_capital:.2f} | "
+        f"OOS={int(cfg.oos_split_ratio * 100)}%"
     )
-    print("=" * 72)
 
-    # 1. Load & align 5-year historical data
-    aligned_dfs, data_sources, timestamps = load_aligned_universe(
-        cfg.symbols, cfg.timeframe, cfg.years, cfg.cache_dir
-    )
-    date_range = f"{timestamps[0].strftime('%Y-%m-%d')} -> {timestamps[-1].strftime('%Y-%m-%d')}"
-
-    # 2. Build all 20 distinct strategies
+    aligned_ohlcv, aligned_funds, data_audit, timestamps = load_aligned_universe(cfg)
+    ind_map = build_universe_indicators(aligned_ohlcv, aligned_funds)
     strategies = build_all_strategies()
-    print(f"[STRAT] Loaded {len(strategies)} distinct strategies.")
 
-    # 3. Strict Mathematical Zero-Lookahead Canary Test (halts immediately on any leak!)
-    canary_subset = [strategies[0], strategies[2], strategies[3], strategies[11], strategies[-1]]
-    print("[CANARY] Running future-shock zero-lookahead proof test...")
-    canary = run_zero_lookahead_canary(aligned_dfs, timestamps, canary_subset, cfg)
-    print(f"[CANARY] PASSED! Cutoff={canary['cutoff_date']} | Tested={len(canary['tested_strategies'])} strategies")
+    # Zero-lookahead canary check across OHLCV + Funding + Basis + F&G + News
+    print("[CANARY] Running strict zero-lookahead canary test...")
+    canary = run_canary_test(strategies, aligned_ohlcv, aligned_funds, ind_map, timestamps, cfg)
+    status_str = "PASS" if canary["passed"] else f"FAIL ({canary['mismatches']})"
+    print(f"[CANARY] {status_str} | Cutoff={canary['cutoff_utc']}")
 
-    # 4. Precompute strictly causal indicators + BTC leader telemetry
-    ind_map = build_universe_indicators(aligned_dfs)
+    llm_advisor = OptionalLLMAdvisor(cfg.enable_llm, cfg.llm_api_key, cfg.llm_base_url, cfg.llm_model)
 
-    llm_advisor = OptionalLLMAdvisor(
-        enabled=cfg.enable_llm,
-        api_key=cfg.llm_api_key,
-        base_url=cfg.llm_base_url,
-        model=cfg.llm_model,
-    )
-    if llm_advisor.active:
-        print(f"[LLM] Optional reflection hook ENABLED (model={cfg.llm_model})")
-    else:
-        print("[LLM] Running 100% deterministic Quant-AI core (no external API key required).")
+    base_results: List[Dict[str, Any]] = []
+    ai_results: List[Dict[str, Any]] = []
 
-    # 5. Dual-Track A/B Arena: Baseline (Frozen) vs AI-Evolved (Adaptive Learning)
-    base_results: List[Dict] = []
-    ai_results: List[Dict] = []
-
-    for i, strat in enumerate(strategies, 1):
-        b_res = simulate_strategy(strat, ind_map, timestamps, cfg, ai_enabled=False)
-        a_res = simulate_strategy(strat, ind_map, timestamps, cfg, ai_enabled=True, llm_advisor=llm_advisor)
-        base_results.append(b_res)
-        ai_results.append(a_res)
-
-        bm, am = b_res["metrics"], a_res["metrics"]
-        flag = "BUST" if am["busted"] else "OK"
+    for idx, strat in enumerate(strategies, start=1):
+        # Compute signals once per strategy and share between Baseline & AI runs
+        sig_pack = {sym: strat.generate(ind_map[sym], sym, cfg.warmup_bars) for sym in cfg.symbols}
+        r_base = simulate_strategy(
+            strat, ind_map, timestamps, cfg, ai_enabled=False, precomputed_signals=sig_pack, freeze_oos=True
+        )
+        r_ai = simulate_strategy(
+            strat,
+            ind_map,
+            timestamps,
+            cfg,
+            ai_enabled=True,
+            llm_advisor=llm_advisor,
+            precomputed_signals=sig_pack,
+            freeze_oos=True,
+        )
+        base_results.append(r_base)
+        ai_results.append(r_ai)
         print(
-            f"[{i:02d}/{len(strategies)}] {strat.name:<30} | "
-            f"Base: ${bm['final_equity']:>9,.2f} ({bm['win_rate_pct']:>4.1f}%) -> "
-            f"AI: ${am['final_equity']:>9,.2f} ({am['win_rate_pct']:>4.1f}%, "
-            f"RR {am['realized_rr']:.2f}, Exp {am['expectancy_r']:+.2f}R, Vetoes {a_res['veto_count']:>4}) [{flag}]"
+            f"[{idx:02d}/{len(strategies):02d}] {strat.name:30s} | "
+            f"Base=${r_base['metrics']['final_equity']:6.2f} -> AI=${r_ai['metrics']['final_equity']:6.2f} | "
+            f"PF={r_ai['metrics']['profit_factor']:.2f} | "
+            f"OOS_R={r_ai['oos_metrics']['expectancy_r']:+.3f}R | "
+            f"Tr={r_ai['metrics']['trades']:4d} | "
+            f"{'BUST' if r_ai['busted'] else 'ALIVE'}"
         )
 
-    # 6. Monte Carlo 1,000-run stress tests on top 5 AI strategies
-    ranked = sorted(
-        ai_results, key=lambda r: (not r["metrics"]["busted"], r["metrics"]["final_equity"]), reverse=True
-    )
-    mc_results: Dict[str, Dict] = {}
-    for res in ranked[:5]:
-        mc_results[res["strategy"]] = run_monte_carlo(
-            res["trades"],
-            initial_capital=cfg.initial_capital,
-            bust_threshold=cfg.bust_threshold,
-            risk_pct=res["final_params"]["risk_pct"],
-            runs=cfg.monte_carlo_runs,
-            seed=cfg.random_seed,
-        )
+    # Sort AI results & align baseline counterparts
+    base_by_name = {r["strategy_name"]: r for r in base_results}
+    ai_ranked = sorted(ai_results, key=_rank_key, reverse=True)
+    champion = ai_ranked[0]
 
-    # 7. Hive-Mind cross-strategy failure aggregation
-    hive_mind = aggregate_hive_mind(ai_results)
+    # Monte Carlo stress tests for top 5 AI strategies
+    print("[MC] Running Monte Carlo stress tests on top 5 strategies...")
+    mc_results: Dict[str, Dict[str, Any]] = {}
+    for res in ai_ranked[:5]:
+        mc_results[res["strategy_name"]] = run_monte_carlo(res["trades"], cfg)
 
-    # 8. Generate Persian report, charts, CSV & JSON knowledge base
-    elapsed = time.time() - t0
-    report_path = generate_reports(
-        report_dir=cfg.report_dir,
+    hive_mind = aggregate_hive_mind(ai_ranked)
+    elapsed_sec = round(time.perf_counter() - t0, 1)
+
+    report_path = generate_all_reports(
         cfg=cfg,
-        data_sources=data_sources,
-        date_range=date_range,
+        timestamps=timestamps,
+        data_audit=data_audit,
         canary=canary,
-        base_results=base_results,
-        ai_results=ai_results,
+        ai_ranked=ai_ranked,
+        base_by_name=base_by_name,
+        champion=champion,
         mc_results=mc_results,
         hive_mind=hive_mind,
-        elapsed_sec=elapsed,
+        elapsed_sec=elapsed_sec,
     )
-    print("=" * 72)
-    print(f"DONE in {elapsed:.1f}s | Champion: {ranked[0]['strategy']} (${ranked[0]['metrics']['final_equity']:,.2f})")
-    print(f"Report saved to: {report_path}")
-    print("=" * 72)
+
+    print(
+        f"[DONE] Elapsed={elapsed_sec}s | Champion={champion['strategy_name']} "
+        f"(${champion['metrics']['final_equity']:.2f}, OOS=${champion['oos_metrics']['final_equity']:.2f}, "
+        f"PF={champion['metrics']['profit_factor']:.2f}) | Report={report_path}"
+    )
 
 
 if __name__ == "__main__":
