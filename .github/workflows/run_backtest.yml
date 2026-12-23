@@ -1,94 +1,187 @@
-name: AI Crypto Evolution Backtest
+name: AI Crypto Evolution Lab v2 + TradingStats
 
 on:
+  push:
+    branches: [main, master]
+    paths-ignore:
+      - "reports/**"
+      - "data_cache/**"
+      - "ts_cache/**"
+      - "*.md"
   workflow_dispatch:
     inputs:
       timeframe:
-        description: "Candle timeframe (1h recommended, or 4h)"
+        description: "Main lab timeframe (main.py)"
         required: false
-        default: "1h"
+        default: "4h"
         type: choice
-        options: ["1h", "4h"]
-      years:
-        description: "Years of historical data"
+        options:
+          - "4h"
+          - "2h"
+          - "1h"
+          - "30m"
+          - "15m"
+      ts_timeframe:
+        description: "TradingStats timeframe"
         required: false
-        default: "5"
-      initial_capital:
-        description: "Initial capital per strategy ($)"
+        default: "15m"
+        type: choice
+        options:
+          - "15m"
+          - "30m"
+          - "1h"
+      ts_months:
+        description: "TradingStats lookback months"
+        required: false
+        default: "12"
+        type: string
+      capital:
+        description: "Initial capital (USD)"
         required: false
         default: "50"
-      bust_threshold:
-        description: "Bust threshold ($)"
+        type: string
+      oos_split_ratio:
+        description: "Out-of-sample split ratio"
         required: false
-        default: "10"
-      max_leverage:
-        description: "Max isolated leverage"
-        required: false
-        default: "6"
-      commit_report:
-        description: "Commit generated reports back to repo?"
-        required: false
-        default: false
-        type: boolean
-  schedule:
-    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC
+        default: "0.35"
+        type: string
 
 permissions:
   contents: write
 
+concurrency:
+  group: backtest-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
-  evolve-and-backtest:
+  backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
+      - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: "pip"
 
       - name: Install dependencies
-        run: pip install -r requirements.txt
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
 
-      - name: Restore historical OHLCV cache
+      - name: Get UTC date for cache key
+        id: cache_date
+        run: echo "date=$(date -u +\%Y-\%m-\%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache TradingStats OHLCV data
         uses: actions/cache@v4
         with:
-          path: data_cache
-          key: ohlcv-v1-${{ inputs.timeframe || '1h' }}-${{ inputs.years || '5' }}-${{ github.run_id }}
+          path: ts_cache
+          key: ts-cache-${{ runner.os }}-${{ steps.cache_date.outputs.date }}
           restore-keys: |
-            ohlcv-v1-${{ inputs.timeframe || '1h' }}-${{ inputs.years || '5' }}-
+            ts-cache-${{ runner.os }}-
 
-      - name: Run Zero-Lookahead AI Evolution Lab
+      - name: Run main AI Evolution Lab backtest
+        shell: bash
         env:
           SYMBOLS: "BTCUSDT,ETHUSDT,SOLUSDT"
-          TIMEFRAME: ${{ inputs.timeframe || '1h' }}
-          YEARS: ${{ inputs.years || '5' }}
-          INITIAL_CAPITAL: ${{ inputs.initial_capital || '50' }}
-          BUST_THRESHOLD: ${{ inputs.bust_threshold || '10' }}
-          MAX_LEVERAGE: ${{ inputs.max_leverage || '6' }}
-          # Optional plug-in for LLM monthly reflection (safe if unset)
-          ENABLE_LLM: ${{ secrets.LLM_API_KEY != '' && 'true' || 'false' }}
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-        run: python main.py
+          TIMEFRAME: ${{ github.event.inputs.timeframe || '4h' }}
+          USE_FUTURES: "true"
+          INCLUDE_FUNDING: "true"
+          INCLUDE_PREMIUM: "true"
+          INCLUDE_FNG: "true"
+          OOS_SPLIT_RATIO: ${{ github.event.inputs.oos_split_ratio || '0.35' }}
+          INITIAL_CAPITAL: ${{ github.event.inputs.capital || '50' }}
+          MAX_LEVERAGE: "6"
+          NEWS_CSV_PATH: "data_cache/news_sentiment.csv"
+          CACHE_DIR: "data_cache"
+          REPORT_DIR: "reports"
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p reports data_cache
+          python main.py
+          if [ -f reports/report_fa.md ]; then
+            cat reports/report_fa.md >> "$GITHUB_STEP_SUMMARY"
+            printf "\n\n---\n\n" >> "$GITHUB_STEP_SUMMARY"
+          fi
 
-      - name: Upload Report & Charts Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: ai-trading-report-${{ github.run_number }}
-          path: reports/
-          retention-days: 30
+      - name: Run TradingStats Crypto Backtest & Live Scanner
+        continue-on-error: true
+        shell: bash
+        env:
+          SYMBOLS: "BTCUSDT,ETHUSDT,SOLUSDT"
+          TS_TIMEFRAME: ${{ github.event.inputs.ts_timeframe || '15m' }}
+          TS_MONTHS: ${{ github.event.inputs.ts_months || '12' }}
+          INITIAL_CAPITAL: ${{ github.event.inputs.capital || '50' }}
+          MAX_LEVERAGE: "6"
+          OOS_SPLIT_RATIO: ${{ github.event.inputs.oos_split_ratio || '0.35' }}
+        run: |
+          set -o pipefail
+          mkdir -p reports
+          STATUS=0
+          python tradingstats_crypto_live.py \
+            --symbols "$SYMBOLS" \
+            --timeframe "$TS_TIMEFRAME" \
+            --months "$TS_MONTHS" \
+            --capital "$INITIAL_CAPITAL" \
+            --risk-pct 0.02 \
+            --leverage "$MAX_LEVERAGE" \
+            --min-notional 5 \
+            --oos-ratio "$OOS_SPLIT_RATIO" \
+            --cache-dir ts_cache \
+            2>&1 | tee reports/tradingstats_report.txt || STATUS=$?
+          if [ -f reports/tradingstats_report.txt ]; then
+            {
+              echo "## TradingStats Crypto Report"
+              echo '```text'
+              cat reports/tradingstats_report.txt
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$STATUS"
 
-      - name: Commit reports back to repository (optional)
-        if: inputs.commit_report == true
+      - name: Commit updated reports
+        shell: bash
+        env:
+          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add reports/
-          git diff --cached --quiet || git commit -m "Update AI backtest report (run #${{ github.run_number }})"
-          git push
+          for f in \
+            reports/report_fa.md \
+            reports/comparison_table.csv \
+            reports/learned_knowledge_base.json \
+            reports/equity_curves.png \
+            reports/ai_improvement_delta.png \
+            reports/monthly_heatmap.png \
+            reports/monte_carlo.png \
+            reports/tradingstats_report.txt; do
+            if [ -f "$f" ]; then
+              git add -f "$f"
+            fi
+          done
+          if git diff --cached --quiet; then
+            echo "No new reports to commit."
+            exit 0
+          fi
+          git commit -m "chore(backtest): update lab & tradingstats reports [skip ci]"
+          for attempt in 1 2 3; do
+            git rebase --abort 2>/dev/null || true
+            if git pull --rebase --autostash origin "$BRANCH" && git push origin "HEAD:$BRANCH"; then
+              exit 0
+            fi
+            sleep 3
+          done
+          exit 1
+
+      - name: Upload report artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: backtest-reports
+          path: reports/
+          if-no-files-found: warn
