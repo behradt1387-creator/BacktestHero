@@ -46,3 +46,15 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-23 05:21:39+00:00,BTCUSDT,0.0,0,CoinDesk,80d94d714b91d420,Zcash outperformed bitcoin in crypto's latest bounce. That's only half the story.
 2026-12-23 06:02:31+00:00,ETHUSDT,0.0,0,CoinDesk,077da7a50a9da986,Ethereum's plan to survive quantum computers favors its biggest ETH stakers
 2026-12-23 06:43:02+00:00,BTCUSDT,0.0,0,CoinDesk,904e6b83cd0736c1,Inside Claude's review of bitcoin's quantum defenses and the gaps it found
+2026-12-23 08:55:04+00:00,SOLUSDT,0.0,0,CryptoSlate,e04dc6fcfdb9410b,Circle’s USDC infrastructure gives Solana an edge in funding cross-chain payments
+2026-12-23 09:00:17+00:00,BTCUSDT,0.0,0,Cointelegraph,ea4479fbc42f7186,"China takes another swing at Bitcoin mining, this time targets rig production"
+2026-12-23 09:32:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,f77327ab8f5179ef,New Illinois Bitcoin Tax: 324 Merchants Now Accepting Bitcoin
+2026-12-23 09:38:14+00:00,BTCUSDT,0.32,0,Cointelegraph,130326e0a6ed7fcb,Bitcoin pares gains after rallying to $49K on Anthropic quantum review
+2026-12-23 10:10:52+00:00,SOLUSDT,0.0,0,CryptoSlate,dd9f571c4f06c7de,SOL Strategies borrowed millions to buy Solana and is now selling it at a fraction of the price
+2026-12-23 10:43:50+00:00,BTCUSDT,0.32,0,Decrypt,7f46ce136d4186c4,"Zcash, Bitcoin Surge As Anthropic Highlights Post-Quantum Cryptography Efforts"
+2026-12-23 11:05:30+00:00,BTCUSDT,0.0,0,CoinDesk,720031734e7b5eb5,"Bitcoin traders cling to hedges down to $35,000 as $10.6 billion expiry nears"
+2026-12-23 12:14:53+00:00,BTCUSDT,0.0,0,CryptoSlate,6c7fcac1657226c9,Bitcoin short squeeze faded as spot sellers took the lead
+2026-12-23 12:30:44+00:00,ETHUSDT,0.36,0,Cointelegraph,2c91a6738c4b5171,Ethereum devs back PQ Orbit for post-quantum consensus upgrade
+2026-12-23 12:40:51+00:00,SOLUSDT,0.0,0,Decrypt,b7a566623564f623,Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room
+2026-12-23 12:50:38+00:00,BTCUSDT,0.0,0,CryptoSlate,24c455c162212045,"Bitcoin has nearly 93,000 pending transactions but miners are seeing little relief"
+2026-12-23 12:56:21+00:00,BTCUSDT,-0.12,0,CoinDesk,b7caef95f5798e36,"Live updates: Bitcoin trading near $47,000 as fresh inflation data will keep Fed on hawkish path"
