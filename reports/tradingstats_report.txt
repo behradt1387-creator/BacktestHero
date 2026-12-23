@@ -5,9 +5,9 @@
 /home/runner/work/BacktestHero/BacktestHero/tradingstats_crypto_live.py:59: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
   "et_wd": et_ts.weekday.to_numpy(dtype=np.int32),  # Mon=0 .. Sun=6
 [INIT] Loading ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'] | TF=15m | 12m | Capital=$50.00 | Risk=2.0%
-[DATA] BTCUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$47331.10
-[DATA] ETHUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$1522.61
-[DATA] SOLUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$58.66
+[DATA] BTCUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$47379.30
+[DATA] ETHUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$1523.81
+[DATA] SOLUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$58.79
 
 === EMPIRICAL CHECK: DO TRADINGSTATS.NET NQ EDGES HOLD ON CRYPTO? ===
 London Mid Filter   :  75.9% dir match (NQ ref: 82.5%) | Sweep-both:  29.4% | n=902
@@ -29,22 +29,22 @@ TS4_MagicHourFade        |    43.33 |   -13.3 |  -1.19 |   0.0 | 0.00 |  13.3 | 
 TS5_WeeklyOpenMeanRev    |    35.89 |   -28.2 |  -2.73 |  37.8 | 0.57 |  32.1 |   98 |    -0.8 |   0.96 | ALIVE
 PORTFOLIO_ALL_5          |    19.74 |   -60.5 |  -7.47 |  39.6 | 0.82 |  65.3 |  728 |   -24.5 |   0.82 | ALIVE
 
-=== LIVE TRADINGSTATS-CRYPTO SCANNER (2026-12-23 02:15 EST) ===
+=== LIVE TRADINGSTATS-CRYPTO SCANNER (2026-12-23 02:20 EST) ===
 
-[BTCUSDT] Live=$47331.10 | LastClosed=2026-12-23 02:00 ET
+[BTCUSDT] Live=$47379.30 | LastClosed=2026-12-23 02:00 ET
   London : forming (02:00-08:00 ET)
   P12    : forming (18:00-06:00 ET)
-  WkOpen : 44998.60 (dist=+5.18%, touched=True)
+  WkOpen : 44998.60 (dist=+5.29%, touched=True)
   No active entry trigger on last closed bar — watch session levels above.
 
-[ETHUSDT] Live=$1522.61 | LastClosed=2026-12-23 02:00 ET
+[ETHUSDT] Live=$1523.81 | LastClosed=2026-12-23 02:00 ET
   London : forming (02:00-08:00 ET)
   P12    : forming (18:00-06:00 ET)
-  WkOpen : 1482.78 (dist=+2.69%, touched=True)
+  WkOpen : 1482.78 (dist=+2.77%, touched=True)
   No active entry trigger on last closed bar — watch session levels above.
 
-[SOLUSDT] Live=$58.66 | LastClosed=2026-12-23 02:00 ET
+[SOLUSDT] Live=$58.79 | LastClosed=2026-12-23 02:00 ET
   London : forming (02:00-08:00 ET)
   P12    : forming (18:00-06:00 ET)
-  WkOpen : 57.63 (dist=+1.79%, touched=True)
+  WkOpen : 57.63 (dist=+2.01%, touched=True)
   No active entry trigger on last closed bar — watch session levels above.
