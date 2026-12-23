@@ -58,3 +58,15 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-23 12:40:51+00:00,SOLUSDT,0.0,0,Decrypt,b7a566623564f623,Welcome to The Trenches: Decrypt and Phantom's New Meme Coin Situation Room
 2026-12-23 12:50:38+00:00,BTCUSDT,0.0,0,CryptoSlate,24c455c162212045,"Bitcoin has nearly 93,000 pending transactions but miners are seeing little relief"
 2026-12-23 12:56:21+00:00,BTCUSDT,-0.12,0,CoinDesk,b7caef95f5798e36,"Live updates: Bitcoin trading near $47,000 as fresh inflation data will keep Fed on hawkish path"
+2026-12-23 12:56:21+00:00,BTCUSDT,-0.72,0,CoinDesk,f629a3ed51272c06,"Live updates: Bitcoin slips back to $47,000 as inflation data points to more rate hikes"
+2026-12-23 14:50:39+00:00,BTCUSDT,0.0,0,CryptoSlate,ff9ed22dadde7a67,Bitcoin’s January futures premium was just $71 before borrowing costs
+2026-12-23 15:50:25+00:00,SOLUSDT,0.0,0,CryptoSlate,4d0c01fb8bcc028b,Ten wallets held 97.2% of Solana’s tokenized Treasuries as the market nearly tripled
+2026-12-23 15:59:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,2a9a87309cbf9d66,Lyn Alden and Nic Carter Discuss Freezing Satoshi’s Bitcoin Amid Quantum Threat
+2026-12-23 16:46:36+00:00,BTCUSDT,0.32,0,BitcoinMagazine,8369d46ba92f3fe8,"Bitcoin Price Surrenders Part of Tuesday’s Rally Past $48,000 After Hot November PCE Report"
+2026-12-23 17:00:31+00:00,BTCUSDT,0.0,0,CryptoSlate,3a7c608d805ddd71,France offers Bitcoin holders lower tax penalties but wants their wallet histories
+2026-12-23 17:15:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,fb8bfba3e8a6c902,"Morgan Stanley Strategist Says Bitcoin Is ‘Somewhat Behind’ on Quantum Prep, but AI and Quantum Risks Don’t Invalidate Digital Assets"
+2026-12-23 17:40:18+00:00,BTCUSDT,-0.72,0,Cointelegraph,da83716e65b99689,Bitcoin trades near $47K as US inflation fuels rate hike expectations
+2026-12-23 18:00:06+00:00,BTCUSDT,0.0,0,CryptoSlate,d108fcfa1ac897dd,Bitcoin’s weekly put premium eased while January protection stayed expensive
+2026-12-23 19:00:33+00:00,BTCUSDT,0.0,0,CryptoSlate,fcc9feec62c2d73d,Claude estimates just over 300 Bitcoin payments per block with a quantum backup
+2026-12-23 19:30:01+00:00,BTCUSDT,0.0,0,CryptoSlate,0d51a72d8d1b71ce,Bitcoin’s inflation selloff was twice as severe as usual despite few surprises in the data
+2026-12-23 20:01:02+00:00,BTCUSDT,-0.56,0,Decrypt,00417df62c6d6a63,The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors
