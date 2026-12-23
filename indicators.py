@@ -10,6 +10,13 @@ REGIME_NAMES = {
     3: "TREND_DOWN",
     4: "BREAKOUT_VOLATILE",
 }
+UTC_EPOCH = pd.Timestamp("1970-01-01", tz="UTC")
+
+
+def _ensure_utc_index(idx: pd.DatetimeIndex) -> pd.DatetimeIndex:
+    if idx.tz is None:
+        return idx.tz_localize("UTC")
+    return idx.tz_convert("UTC")
 
 
 def _supertrend_causal(high: np.ndarray, low: np.ndarray, close: np.ndarray, atr: np.ndarray, mult: float = 3.0):
@@ -34,10 +41,19 @@ def _supertrend_causal(high: np.ndarray, low: np.ndarray, close: np.ndarray, atr
 
     for i in range(start + 1, n):
         if not np.isfinite(atr[i]):
-            final_up[i], final_dn[i], st_dir[i], st_val[i] = final_up[i - 1], final_dn[i - 1], st_dir[i - 1], st_val[i - 1]
+            final_up[i], final_dn[i], st_dir[i], st_val[i] = (
+                final_up[i - 1],
+                final_dn[i - 1],
+                st_dir[i - 1],
+                st_val[i - 1],
+            )
             continue
-        final_up[i] = basic_up[i] if (basic_up[i] < final_up[i - 1] or close[i - 1] > final_up[i - 1]) else final_up[i - 1]
-        final_dn[i] = basic_dn[i] if (basic_dn[i] > final_dn[i - 1] or close[i - 1] < final_dn[i - 1]) else final_dn[i - 1]
+        final_up[i] = (
+            basic_up[i] if (basic_up[i] < final_up[i - 1] or close[i - 1] > final_up[i - 1]) else final_up[i - 1]
+        )
+        final_dn[i] = (
+            basic_dn[i] if (basic_dn[i] > final_dn[i - 1] or close[i - 1] < final_dn[i - 1]) else final_dn[i - 1]
+        )
         prev_d = st_dir[i - 1]
         if prev_d < 0 and close[i] > final_up[i]:
             st_dir[i] = 1.0
@@ -85,7 +101,9 @@ def _kalman_1d_causal(close: np.ndarray, q: float = 0.002, r: float = 0.15):
     return level, vel, acc
 
 
-def _confirmed_rsi_divergences_causal(high: np.ndarray, low: np.ndarray, rsi: np.ndarray, left: int = 4, right: int = 4, max_lookback: int = 80):
+def _confirmed_rsi_divergences_causal(
+    high: np.ndarray, low: np.ndarray, rsi: np.ndarray, left: int = 4, right: int = 4, max_lookback: int = 80
+):
     n = len(high)
     bull_div = np.zeros(n, dtype=bool)
     bear_div = np.zeros(n, dtype=bool)
@@ -96,11 +114,23 @@ def _confirmed_rsi_divergences_causal(high: np.ndarray, low: np.ndarray, rsi: np
         if not np.isfinite(rsi[p]):
             continue
         if low[p] <= np.min(low[p - left : t + 1]) and low[p] < low[p - 1] and low[p] < low[p + 1]:
-            if last_pl_idx > 0 and (p - last_pl_idx) <= max_lookback and low[p] < last_pl_p * 0.999 and rsi[p] > last_pl_r + 2.0 and last_pl_r < 42.0:
+            if (
+                last_pl_idx > 0
+                and (p - last_pl_idx) <= max_lookback
+                and low[p] < last_pl_p * 0.999
+                and rsi[p] > last_pl_r + 2.0
+                and last_pl_r < 42.0
+            ):
                 bull_div[t] = True
             last_pl_idx, last_pl_p, last_pl_r = p, low[p], rsi[p]
         if high[p] >= np.max(high[p - left : t + 1]) and high[p] > high[p - 1] and high[p] > high[p + 1]:
-            if last_ph_idx > 0 and (p - last_ph_idx) <= max_lookback and high[p] > last_ph_p * 1.001 and rsi[p] < last_ph_r - 2.0 and last_ph_r > 58.0:
+            if (
+                last_ph_idx > 0
+                and (p - last_ph_idx) <= max_lookback
+                and high[p] > last_ph_p * 1.001
+                and rsi[p] < last_ph_r - 2.0
+                and last_ph_r > 58.0
+            ):
                 bear_div[t] = True
             last_ph_idx, last_ph_p, last_ph_r = p, high[p], rsi[p]
     return bull_div, bear_div
@@ -134,7 +164,7 @@ def _compute_orb_causal(high: np.ndarray, low: np.ndarray, hours: np.ndarray, da
         elif 15 <= h <= 20 and session_key in (1, 2):
             active = True
         else:
-            active = (session_key == 0 and h in (8, 12))
+            active = session_key == 0 and h in (8, 12)
         orb_high[i], orb_low[i], orb_active[i] = cur_hi, cur_lo, active
     return orb_high, orb_low, orb_active
 
@@ -142,7 +172,9 @@ def _compute_orb_causal(high: np.ndarray, low: np.ndarray, hours: np.ndarray, da
 def _infer_bars_per_day(idx: pd.DatetimeIndex) -> int:
     if len(idx) < 5:
         return 6
-    med_sec = float(np.median(np.diff(idx.asi8[: min(len(idx), 200)]) / 1e9))
+    sample_idx = _ensure_utc_index(idx[: min(len(idx), 200)])
+    sec_arr = ((sample_idx - UTC_EPOCH) // pd.Timedelta("1s")).to_numpy(dtype=np.float64)
+    med_sec = float(np.median(np.diff(sec_arr)))
     if med_sec <= 0:
         return 6
     return max(1, int(round(86400.0 / med_sec)))
@@ -151,20 +183,22 @@ def _infer_bars_per_day(idx: pd.DatetimeIndex) -> int:
 def _rolling_z(s: pd.Series, window: int, min_p: int = 20, clip: float = 5.0) -> np.ndarray:
     m = s.rolling(window, min_periods=min_p).mean()
     sd = s.rolling(window, min_periods=min_p).std().replace(0, np.nan)
-    return ((s - m) / sd).fillna(0.0).clip(-clip, clip).values
+    return ((s - m) / sd).fillna(0.0).clip(-clip, clip).to_numpy(dtype=np.float64)
 
 
 def compute_symbol_indicators(df: pd.DataFrame, fund_df: Optional[pd.DataFrame] = None) -> Dict[str, np.ndarray]:
     """Strictly causal Technical + Contrarian Fundamental indicators."""
-    idx = df.index
-    n = len(df)
+    idx = _ensure_utc_index(pd.DatetimeIndex(df.index))
+    df_utc = df.copy()
+    df_utc.index = idx
+    n = len(df_utc)
     bpd = _infer_bars_per_day(idx)
 
-    o = df["open"].astype(np.float64)
-    h = df["high"].astype(np.float64)
-    l = df["low"].astype(np.float64)
-    c = df["close"].astype(np.float64)
-    v = df["volume"].astype(np.float64)
+    o = df_utc["open"].astype(np.float64)
+    h = df_utc["high"].astype(np.float64)
+    l = df_utc["low"].astype(np.float64)
+    c = df_utc["close"].astype(np.float64)
+    v = df_utc["volume"].astype(np.float64)
 
     # Moving Averages
     ema9 = c.ewm(span=9, adjust=False).mean()
@@ -235,12 +269,17 @@ def compute_symbol_indicators(df: pd.DataFrame, fund_df: Optional[pd.DataFrame] 
 
     # Higher Timeframe (strictly causal label='right'): 4h -> 1D, 1h -> 4h
     htf_rule = "1D" if bpd <= 8 else "4h"
-    htf = df.resample(htf_rule, closed="left", label="right").agg(
-        {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"}
-    ).dropna()
+    htf = (
+        df_utc.resample(htf_rule, closed="left", label="right")
+        .agg({"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum"})
+        .dropna()
+    )
     if len(htf) > 50:
         hc = htf["close"]
-        htr = pd.concat([(htf["high"] - htf["low"]), (htf["high"] - hc.shift(1)).abs(), (htf["low"] - hc.shift(1)).abs()], axis=1).max(axis=1)
+        htr = pd.concat(
+            [(htf["high"] - htf["low"]), (htf["high"] - hc.shift(1)).abs(), (htf["low"] - hc.shift(1)).abs()],
+            axis=1,
+        ).max(axis=1)
         hatr = htr.ewm(alpha=1.0 / 14.0, adjust=False).mean()
         hst, _ = _supertrend_causal(htf["high"].values, htf["low"].values, hc.values, hatr.values, mult=2.6)
         htf_aligned = pd.DataFrame(
@@ -259,7 +298,7 @@ def compute_symbol_indicators(df: pd.DataFrame, fund_df: Optional[pd.DataFrame] 
         )
 
     # Anchored VWAP (Weekly for 4h so bands don't reset every 6 bars; Daily for 1h)
-    anchor_key = idx.to_period("W").start_time if bpd <= 8 else idx.normalize()
+    anchor_key = idx.tz_convert(None).to_period("W").start_time.to_numpy() if bpd <= 8 else idx.normalize().to_numpy()
     tp = (h + l + c) / 3.0
     cum_v = v.groupby(anchor_key).cumsum().replace(0, np.nan)
     vwap = ((tp * v).groupby(anchor_key).cumsum() / cum_v).fillna(c)
@@ -343,7 +382,7 @@ def compute_symbol_indicators(df: pd.DataFrame, fund_df: Optional[pd.DataFrame] 
             regime[i] = 0  # RANGING_LOW_VOL
 
     hours = idx.hour.values.astype(np.int32)
-    day_ids = (idx.normalize().asi8 // 86_400_000_000_000).astype(np.int64)
+    day_ids = ((idx.normalize() - UTC_EPOCH) // pd.Timedelta("1D")).to_numpy(dtype=np.int64)
     orb_high, orb_low, orb_active = _compute_orb_causal(h.values, l.values, hours, day_ids)
 
     return {
