@@ -1,0 +1,50 @@
+/home/runner/work/BacktestHero/BacktestHero/tradingstats_crypto_live.py:59: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  "et_wd": et_ts.weekday.to_numpy(dtype=np.int32),  # Mon=0 .. Sun=6
+/home/runner/work/BacktestHero/BacktestHero/tradingstats_crypto_live.py:59: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  "et_wd": et_ts.weekday.to_numpy(dtype=np.int32),  # Mon=0 .. Sun=6
+/home/runner/work/BacktestHero/BacktestHero/tradingstats_crypto_live.py:59: Pandas4Warning: DatetimeIndex.weekday is deprecated and will be removed in a future version. Use DatetimeIndex.day_of_week instead.
+  "et_wd": et_ts.weekday.to_numpy(dtype=np.int32),  # Mon=0 .. Sun=6
+[INIT] Loading ['BTCUSDT', 'ETHUSDT', 'SOLUSDT'] | TF=15m | 12m | Capital=$50.00 | Risk=2.0%
+[DATA] BTCUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$47331.10
+[DATA] ETHUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$1522.61
+[DATA] SOLUSDT: 35,109 closed bars (2025-12-22 -> 2026-12-23) | Live=$58.66
+
+=== EMPIRICAL CHECK: DO TRADINGSTATS.NET NQ EDGES HOLD ON CRYPTO? ===
+London Mid Filter   :  75.9% dir match (NQ ref: 82.5%) | Sweep-both:  29.4% | n=902
+P12 Mid Touch Rate  :  71.2% all (NQ ref: 82.8%) | Narrow=79.6% vs Wide=62.2% | n=1092
+IB C-Period 100%Ext :  51.0% (ES ref: 45-50%) | n=394
+Magic Hr 07:00 Fade :  76.7% snap to 50% mid in 3h (NQ ref: 76-83%) | n=952
+Weekly Open <0.5%   :  96.6% reverted Tue-Fri | n=29
+Weekly Open 0.5-1.5%:  82.0% reverted Tue-Fri | n=50
+Weekly Open 1.5-3.0%:  68.2% reverted Tue-Fri | n=44
+Weekly Open >3.0%   :  36.4% reverted Tue-Fri | n=33
+
+=== BACKTEST RESULTS (Zero-Lookahead | Fee=0.050% Slip=0.030%/side) ===
+Strategy                 |    Eq($) |    Ret% |    Mo% |   WR% |   PF |   DD% |   Tr |    OOS% | OOS_PF | Status
+----------------------------------------------------------------------------------------------------------------
+TS1_LondonMidBreakout    |    40.45 |   -19.1 |  -1.75 |  41.9 | 0.91 |  36.9 |  310 |    -2.6 |   0.96 | ALIVE
+TS2_IB_NarrowCPeriod     |    30.08 |   -39.8 |  -4.16 |  37.2 | 0.77 |  52.3 |  312 |   -26.9 |   0.53 | ALIVE
+TS3_P12_MidReversion     |    34.68 |   -30.6 |  -3.01 |  31.1 | 0.65 |  36.8 |  103 |    -7.8 |   0.70 | ALIVE
+TS4_MagicHourFade        |    43.33 |   -13.3 |  -1.19 |   0.0 | 0.00 |  13.3 |    7 |    -8.9 |   0.00 | ALIVE
+TS5_WeeklyOpenMeanRev    |    35.89 |   -28.2 |  -2.73 |  37.8 | 0.57 |  32.1 |   98 |    -0.8 |   0.96 | ALIVE
+PORTFOLIO_ALL_5          |    19.74 |   -60.5 |  -7.47 |  39.6 | 0.82 |  65.3 |  728 |   -24.5 |   0.82 | ALIVE
+
+=== LIVE TRADINGSTATS-CRYPTO SCANNER (2026-12-23 02:15 EST) ===
+
+[BTCUSDT] Live=$47331.10 | LastClosed=2026-12-23 02:00 ET
+  London : forming (02:00-08:00 ET)
+  P12    : forming (18:00-06:00 ET)
+  WkOpen : 44998.60 (dist=+5.18%, touched=True)
+  No active entry trigger on last closed bar — watch session levels above.
+
+[ETHUSDT] Live=$1522.61 | LastClosed=2026-12-23 02:00 ET
+  London : forming (02:00-08:00 ET)
+  P12    : forming (18:00-06:00 ET)
+  WkOpen : 1482.78 (dist=+2.69%, touched=True)
+  No active entry trigger on last closed bar — watch session levels above.
+
+[SOLUSDT] Live=$58.66 | LastClosed=2026-12-23 02:00 ET
+  London : forming (02:00-08:00 ET)
+  P12    : forming (18:00-06:00 ET)
+  WkOpen : 57.63 (dist=+1.79%, touched=True)
+  No active entry trigger on last closed bar — watch session levels above.

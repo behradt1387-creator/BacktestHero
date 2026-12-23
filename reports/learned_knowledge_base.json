@@ -1,0 +1,4581 @@
+{
+  "meta": {
+    "date_range": "2021-12-23 -> 2026-12-21",
+    "timeframe": "4h",
+    "oos_start_date": "2025-04-09",
+    "initial_capital": 50.0,
+    "bust_threshold": 10.0,
+    "elapsed_sec": 41.7,
+    "data_audit": {
+      "ohlcv_sources": {
+        "BTCUSDT": "binance_vision_futures",
+        "ETHUSDT": "binance_vision_futures",
+        "SOLUSDT": "binance_vision_futures"
+      },
+      "funding": {
+        "BTCUSDT": "binance_vision (5,426 prints, 100% cov)",
+        "ETHUSDT": "binance_vision (5,426 prints, 100% cov)",
+        "SOLUSDT": "binance_vision (5,501 prints, 100% cov)"
+      },
+      "basis": {
+        "BTCUSDT": "premiumIndexKlines (100% cov)",
+        "ETHUSDT": "premiumIndexKlines (100% cov)",
+        "SOLUSDT": "premiumIndexKlines (100% cov)"
+      },
+      "fng": "alternative.me (lag+1d) (100% cov)",
+      "news_rows": {
+        "BTCUSDT": 38,
+        "ETHUSDT": 21,
+        "SOLUSDT": 14
+      }
+    }
+  },
+  "canary": {
+    "passed": true,
+    "cutoff_utc": "2025-01-10 08:00 UTC",
+    "tested_strategies": [
+      "S01_FundingSqueezeContrarian",
+      "S04_FundamentalBreakout55",
+      "S07_VolatilitySqueezeExplosion",
+      "S16_CompositeScoreTrend",
+      "S20_MetaFundamentalEnsemble"
+    ],
+    "mismatches": [],
+    "perturbed_channels": [
+      "OHLCV",
+      "funding_rate",
+      "basis_pct",
+      "fng_val",
+      "news_sent"
+    ]
+  },
+  "champion": "S12_BTCLedAltRotation",
+  "hive_mind": {
+    "top_mistake_causes": [
+      [
+        "CONTRARIAN_FNG_FIGHT",
+        467
+      ],
+      [
+        "BTC_LEADER_DIVERGENCE",
+        404
+      ],
+      [
+        "BAD_TIMING_OR_SL_TIGHT",
+        240
+      ],
+      [
+        "EXHAUSTION_CHASE_ENTRY",
+        188
+      ],
+      [
+        "LOW_VOL_CHOP_WHIPSAW",
+        143
+      ],
+      [
+        "CROWDED_FUNDING_TRAP",
+        92
+      ],
+      [
+        "PROFIT_GIVEBACK_NO_TRAIL",
+        74
+      ],
+      [
+        "HIGH_VOL_STOP_HUNT",
+        60
+      ],
+      [
+        "EXCESS_LEVERAGE_LIQ",
+        10
+      ]
+    ],
+    "scratch_be_exits": 160,
+    "worst_utc_hours": [
+      {
+        "hour_utc": 8,
+        "loss_rate_pct": 71.2,
+        "trades": 302
+      },
+      {
+        "hour_utc": 4,
+        "loss_rate_pct": 69.9,
+        "trades": 292
+      },
+      {
+        "hour_utc": 16,
+        "loss_rate_pct": 69.0,
+        "trades": 525
+      },
+      {
+        "hour_utc": 20,
+        "loss_rate_pct": 67.7,
+        "trades": 344
+      },
+      {
+        "hour_utc": 0,
+        "loss_rate_pct": 65.6,
+        "trades": 390
+      }
+    ],
+    "regime_expectancy": [
+      {
+        "regime": "SHORT | RANGING_LOW_VOL",
+        "trades": 276,
+        "avg_r": -0.083
+      },
+      {
+        "regime": "LONG | RANGING_LOW_VOL",
+        "trades": 262,
+        "avg_r": -0.015
+      },
+      {
+        "regime": "LONG | RANGING_HIGH_VOL",
+        "trades": 100,
+        "avg_r": 0.018
+      },
+      {
+        "regime": "SHORT | RANGING_HIGH_VOL",
+        "trades": 178,
+        "avg_r": 0.021
+      },
+      {
+        "regime": "LONG | TREND_DOWN",
+        "trades": 253,
+        "avg_r": 0.059
+      },
+      {
+        "regime": "SHORT | TREND_UP",
+        "trades": 238,
+        "avg_r": 0.082
+      },
+      {
+        "regime": "LONG | TREND_UP",
+        "trades": 575,
+        "avg_r": 0.084
+      },
+      {
+        "regime": "SHORT | TREND_DOWN",
+        "trades": 545,
+        "avg_r": 0.185
+      },
+      {
+        "regime": "LONG | BREAKOUT_VOLATILE",
+        "trades": 151,
+        "avg_r": 0.252
+      },
+      {
+        "regime": "SHORT | BREAKOUT_VOLATILE",
+        "trades": 180,
+        "avg_r": 0.355
+      }
+    ],
+    "coin_breakdown": {
+      "SOLUSDT": {
+        "trades": 1151,
+        "win_rate_pct": 33.0,
+        "total_pnl": 110.73
+      },
+      "ETHUSDT": {
+        "trades": 960,
+        "win_rate_pct": 33.5,
+        "total_pnl": 42.48
+      },
+      "BTCUSDT": {
+        "trades": 647,
+        "win_rate_pct": 33.7,
+        "total_pnl": 46.99
+      }
+    },
+    "side_breakdown": {
+      "LONG": {
+        "trades": 1341,
+        "win_rate_pct": 30.1,
+        "avg_r": 0.074,
+        "total_pnl": 111.95
+      },
+      "SHORT": {
+        "trades": 1417,
+        "win_rate_pct": 36.4,
+        "avg_r": 0.116,
+        "total_pnl": 88.25
+      }
+    }
+  },
+  "strategies": {
+    "S12_BTCLedAltRotation": {
+      "family": "CrossAsset",
+      "metrics": {
+        "trades": 202,
+        "trades_per_month": 3.45,
+        "final_equity": 105.16,
+        "return_pct": 110.32,
+        "win_rate_pct": 37.62,
+        "non_scratch_wr_pct": 37.22,
+        "scratch_trades": 22,
+        "realized_rr": 2.36,
+        "profit_factor": 1.32,
+        "expectancy_r": 0.231,
+        "t_stat": 2.01,
+        "max_dd_pct": 30.77,
+        "total_fees": 8.13,
+        "total_funding": 1.97,
+        "long_pnl": -2.24,
+        "short_pnl": 57.39,
+        "long_trades": 104,
+        "short_trades": 98
+      },
+      "is_metrics": {
+        "trades": 160,
+        "trades_per_month": 4.2,
+        "final_equity": 75.57,
+        "return_pct": 51.13,
+        "win_rate_pct": 35.0,
+        "non_scratch_wr_pct": 34.51,
+        "scratch_trades": 18,
+        "realized_rr": 2.38,
+        "profit_factor": 1.18,
+        "expectancy_r": 0.153,
+        "t_stat": 1.2,
+        "max_dd_pct": 25.25,
+        "total_fees": 6.69,
+        "total_funding": 2.31,
+        "long_pnl": -0.73,
+        "short_pnl": 26.17,
+        "long_trades": 101,
+        "short_trades": 59
+      },
+      "oos_metrics": {
+        "trades": 42,
+        "trades_per_month": 2.06,
+        "final_equity": 105.16,
+        "return_pct": 39.16,
+        "win_rate_pct": 47.62,
+        "non_scratch_wr_pct": 47.37,
+        "scratch_trades": 4,
+        "realized_rr": 2.31,
+        "profit_factor": 2.05,
+        "expectancy_r": 0.529,
+        "t_stat": 2.0,
+        "max_dd_pct": 12.2,
+        "total_fees": 1.45,
+        "total_funding": -0.34,
+        "long_pnl": -1.5,
+        "short_pnl": 31.22,
+        "long_trades": 3,
+        "short_trades": 39
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 2.95,
+        "risk_pct": 0.0193,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.1,
+          "risk_pct": 0.0203,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 2.8,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 101,
+        "rls_updates_short": 59,
+        "rls_updates": 160,
+        "rls_weights_long": {
+          "bias": -0.70152,
+          "rsi_norm": 0.64579,
+          "adx_norm": 0.28579,
+          "atr_rank_norm": -0.25011,
+          "vol_z": 0.16093,
+          "trend_align": -0.22794,
+          "htf_align": 0.00661,
+          "btc_align": -0.10659,
+          "dist_ema": 0.25061,
+          "wick_adv_norm": 0.00982,
+          "funding_contrarian": 0.02787,
+          "basis_contrarian": 0.26477,
+          "fng_contrarian": -0.09946,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.28532,
+          "rsi_norm": -0.15264,
+          "adx_norm": 0.01453,
+          "atr_rank_norm": -0.11021,
+          "vol_z": 0.1122,
+          "trend_align": 0.15845,
+          "htf_align": -0.81478,
+          "btc_align": -0.08786,
+          "dist_ema": 0.01006,
+          "wick_adv_norm": -0.54526,
+          "funding_contrarian": 0.07613,
+          "basis_contrarian": 0.02118,
+          "fng_contrarian": -0.91206,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "LONG",
+            "regime": "RANGING_LOW_VOL",
+            "trades": 25,
+            "ewma_r": -0.364
+          },
+          {
+            "side": "LONG",
+            "regime": "TREND_UP",
+            "trades": 35,
+            "ewma_r": -0.352
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 8,
+            "trades": 19,
+            "loss_rate_pct": 78.9
+          }
+        ],
+        "veto_count": 220,
+        "oos_veto_count": 114,
+        "probe_count": 12,
+        "peak_equity": 97.08
+      },
+      "evolution_log": [
+        {
+          "month": "2022-09",
+          "side": "SHORT",
+          "equity": 71.36,
+          "trades": 15,
+          "win_rate": 73.3,
+          "avg_r": 1.615,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "side": "LONG",
+          "equity": 85.96,
+          "trades": 19,
+          "win_rate": 44.4,
+          "avg_r": 0.447,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-06",
+          "side": "SHORT",
+          "equity": 79.78,
+          "trades": 17,
+          "win_rate": 25.0,
+          "avg_r": -0.044,
+          "top_mistake": "HIGH_VOL_STOP_HUNT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "LONG",
+          "equity": 82.8,
+          "trades": 16,
+          "win_rate": 30.8,
+          "avg_r": 0.017,
+          "top_mistake": "CROWDED_FUNDING_TRAP",
+          "changes": [
+            "Risk 2.50%->2.05%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "LONG",
+          "equity": 97.03,
+          "trades": 20,
+          "win_rate": 47.4,
+          "avg_r": 0.563,
+          "top_mistake": "CROWDED_FUNDING_TRAP",
+          "changes": [
+            "TP 2.80->3.10R",
+            "Risk 2.05%->2.39%"
+          ]
+        },
+        {
+          "month": "2024-06",
+          "side": "SHORT",
+          "equity": 86.58,
+          "trades": 15,
+          "win_rate": 30.8,
+          "avg_r": -0.042,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.11%->1.84%"
+          ]
+        },
+        {
+          "month": "2024-07",
+          "side": "LONG",
+          "equity": 89.14,
+          "trades": 16,
+          "win_rate": 25.0,
+          "avg_r": -0.114,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.39%->2.03%"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "side": "LONG",
+          "equity": 76.77,
+          "trades": 15,
+          "win_rate": 6.7,
+          "avg_r": -0.768,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        }
+      ],
+      "monte_carlo": {
+        "runs": 1000,
+        "bust_prob_pct": 0.0,
+        "median_final": 107.05,
+        "p5_final": 52.08,
+        "p95_final": 212.85,
+        "median_max_dd_pct": 22.8
+      }
+    },
+    "S10_NewsOrShockBreakout": {
+      "family": "EventNews",
+      "metrics": {
+        "trades": 176,
+        "trades_per_month": 3.01,
+        "final_equity": 85.03,
+        "return_pct": 70.06,
+        "win_rate_pct": 36.93,
+        "non_scratch_wr_pct": 35.62,
+        "scratch_trades": 16,
+        "realized_rr": 2.43,
+        "profit_factor": 1.21,
+        "expectancy_r": 0.21,
+        "t_stat": 1.66,
+        "max_dd_pct": 29.65,
+        "total_fees": 8.11,
+        "total_funding": 1.74,
+        "long_pnl": 42.6,
+        "short_pnl": -7.57,
+        "long_trades": 93,
+        "short_trades": 83
+      },
+      "is_metrics": {
+        "trades": 123,
+        "trades_per_month": 3.23,
+        "final_equity": 86.16,
+        "return_pct": 72.31,
+        "win_rate_pct": 39.02,
+        "non_scratch_wr_pct": 38.18,
+        "scratch_trades": 13,
+        "realized_rr": 2.42,
+        "profit_factor": 1.3,
+        "expectancy_r": 0.284,
+        "t_stat": 1.87,
+        "max_dd_pct": 25.55,
+        "total_fees": 6.06,
+        "total_funding": 1.92,
+        "long_pnl": 43.98,
+        "short_pnl": -7.83,
+        "long_trades": 80,
+        "short_trades": 43
+      },
+      "oos_metrics": {
+        "trades": 53,
+        "trades_per_month": 2.6,
+        "final_equity": 85.03,
+        "return_pct": -1.31,
+        "win_rate_pct": 32.08,
+        "non_scratch_wr_pct": 30.0,
+        "scratch_trades": 3,
+        "realized_rr": 2.46,
+        "profit_factor": 0.97,
+        "expectancy_r": 0.038,
+        "t_stat": 0.17,
+        "max_dd_pct": 18.51,
+        "total_fees": 2.06,
+        "total_funding": -0.19,
+        "long_pnl": -1.38,
+        "short_pnl": 0.25,
+        "long_trades": 13,
+        "short_trades": 40
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 3.15,
+        "risk_pct": 0.0215,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.3,
+          "risk_pct": 0.0239,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.0,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 80,
+        "rls_updates_short": 43,
+        "rls_updates": 123,
+        "rls_weights_long": {
+          "bias": 0.17151,
+          "rsi_norm": -0.23789,
+          "adx_norm": -0.13999,
+          "atr_rank_norm": -0.52155,
+          "vol_z": 0.26361,
+          "trend_align": -0.46198,
+          "htf_align": 0.32996,
+          "btc_align": 0.39498,
+          "dist_ema": 0.2137,
+          "wick_adv_norm": 0.25707,
+          "funding_contrarian": 0.11536,
+          "basis_contrarian": -0.01993,
+          "fng_contrarian": 0.76549,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.00879,
+          "rsi_norm": -0.25243,
+          "adx_norm": 0.22195,
+          "atr_rank_norm": 0.01822,
+          "vol_z": -0.06904,
+          "trend_align": 0.06451,
+          "htf_align": -0.08563,
+          "btc_align": -0.05747,
+          "dist_ema": -0.05571,
+          "wick_adv_norm": -0.21132,
+          "funding_contrarian": 0.41658,
+          "basis_contrarian": -0.70514,
+          "fng_contrarian": -0.02645,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 14,
+            "ewma_r": -0.242
+          },
+          {
+            "side": "LONG",
+            "regime": "TREND_UP",
+            "trades": 29,
+            "ewma_r": -0.328
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 0,
+            "trades": 12,
+            "loss_rate_pct": 83.3
+          }
+        ],
+        "veto_count": 76,
+        "oos_veto_count": 99,
+        "probe_count": 3,
+        "peak_equity": 115.61
+      },
+      "evolution_log": [
+        {
+          "month": "2022-12",
+          "side": "LONG",
+          "equity": 63.32,
+          "trades": 17,
+          "win_rate": 60.0,
+          "avg_r": 0.793,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-02",
+          "side": "SHORT",
+          "equity": 79.31,
+          "trades": 15,
+          "win_rate": 28.6,
+          "avg_r": -0.057,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "side": "LONG",
+          "equity": 90.22,
+          "trades": 16,
+          "win_rate": 60.0,
+          "avg_r": 1.147,
+          "top_mistake": "PROFIT_GIVEBACK_NO_TRAIL",
+          "changes": [
+            "TP 3.00->3.30R",
+            "BTC_FILTER OFF"
+          ]
+        },
+        {
+          "month": "2023-08",
+          "side": "LONG",
+          "equity": 100.89,
+          "trades": 15,
+          "win_rate": 35.7,
+          "avg_r": 0.031,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.50%->2.05%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "LONG",
+          "equity": 113.27,
+          "trades": 15,
+          "win_rate": 46.7,
+          "avg_r": 0.939,
+          "top_mistake": "EXHAUSTION_CHASE_ENTRY",
+          "changes": [
+            "Risk 2.05%->2.39%"
+          ]
+        }
+      ],
+      "monte_carlo": {
+        "runs": 1000,
+        "bust_prob_pct": 0.0,
+        "median_final": 87.34,
+        "p5_final": 45.88,
+        "p95_final": 167.2,
+        "median_max_dd_pct": 22.1
+      }
+    },
+    "S04_FundamentalBreakout55": {
+      "family": "MultiFactor",
+      "metrics": {
+        "trades": 209,
+        "trades_per_month": 3.57,
+        "final_equity": 83.76,
+        "return_pct": 67.51,
+        "win_rate_pct": 33.97,
+        "non_scratch_wr_pct": 34.02,
+        "scratch_trades": 15,
+        "realized_rr": 2.36,
+        "profit_factor": 1.18,
+        "expectancy_r": 0.137,
+        "t_stat": 1.2,
+        "max_dd_pct": 34.86,
+        "total_fees": 7.71,
+        "total_funding": 4.61,
+        "long_pnl": 52.18,
+        "short_pnl": -18.42,
+        "long_trades": 127,
+        "short_trades": 82
+      },
+      "is_metrics": {
+        "trades": 140,
+        "trades_per_month": 3.68,
+        "final_equity": 101.91,
+        "return_pct": 103.81,
+        "win_rate_pct": 37.14,
+        "non_scratch_wr_pct": 37.21,
+        "scratch_trades": 11,
+        "realized_rr": 2.46,
+        "profit_factor": 1.45,
+        "expectancy_r": 0.269,
+        "t_stat": 1.85,
+        "max_dd_pct": 21.61,
+        "total_fees": 4.77,
+        "total_funding": 3.97,
+        "long_pnl": 62.63,
+        "short_pnl": -11.21,
+        "long_trades": 86,
+        "short_trades": 54
+      },
+      "oos_metrics": {
+        "trades": 69,
+        "trades_per_month": 3.38,
+        "final_equity": 83.76,
+        "return_pct": -17.81,
+        "win_rate_pct": 27.54,
+        "non_scratch_wr_pct": 27.69,
+        "scratch_trades": 4,
+        "realized_rr": 2.13,
+        "profit_factor": 0.75,
+        "expectancy_r": -0.132,
+        "t_stat": -0.73,
+        "max_dd_pct": 28.76,
+        "total_fees": 2.94,
+        "total_funding": 0.64,
+        "long_pnl": -10.45,
+        "short_pnl": -7.22,
+        "long_trades": 41,
+        "short_trades": 28
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.2,
+        "tp_rr": 3.4,
+        "risk_pct": 0.0217,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.98,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.2,
+          "tp_rr": 3.4,
+          "risk_pct": 0.025,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.98,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.2,
+          "tp_rr": 3.4,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.98,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 86,
+        "rls_updates_short": 54,
+        "rls_updates": 140,
+        "rls_weights_long": {
+          "bias": 0.09292,
+          "rsi_norm": 0.19945,
+          "adx_norm": 0.52196,
+          "atr_rank_norm": -0.03092,
+          "vol_z": -0.03116,
+          "trend_align": -0.2432,
+          "htf_align": -0.42165,
+          "btc_align": 0.36991,
+          "dist_ema": 0.07894,
+          "wick_adv_norm": 0.26875,
+          "funding_contrarian": 0.4635,
+          "basis_contrarian": 0.58279,
+          "fng_contrarian": 0.20938,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.1661,
+          "rsi_norm": 0.22564,
+          "adx_norm": -0.27695,
+          "atr_rank_norm": 0.29806,
+          "vol_z": -0.3664,
+          "trend_align": -0.10611,
+          "htf_align": 0.08607,
+          "btc_align": 0.13779,
+          "dist_ema": -0.26568,
+          "wick_adv_norm": 0.67586,
+          "funding_contrarian": -0.18014,
+          "basis_contrarian": -0.10413,
+          "fng_contrarian": -0.08993,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [
+          {
+            "hour_utc": 12,
+            "trades": 23,
+            "loss_rate_pct": 87.0
+          }
+        ],
+        "veto_count": 119,
+        "oos_veto_count": 114,
+        "probe_count": 6,
+        "peak_equity": 124.47
+      },
+      "evolution_log": [
+        {
+          "month": "2022-08",
+          "side": "SHORT",
+          "equity": 49.64,
+          "trades": 15,
+          "win_rate": 38.5,
+          "avg_r": 0.057,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.84%"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "LONG",
+          "equity": 57.69,
+          "trades": 20,
+          "win_rate": 42.1,
+          "avg_r": 0.447,
+          "top_mistake": "EXHAUSTION_CHASE_ENTRY",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "side": "SHORT",
+          "equity": 108.99,
+          "trades": 16,
+          "win_rate": 21.4,
+          "avg_r": -0.063,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        }
+      ],
+      "monte_carlo": {
+        "runs": 1000,
+        "bust_prob_pct": 0.0,
+        "median_final": 87.59,
+        "p5_final": 43.85,
+        "p95_final": 183.34,
+        "median_max_dd_pct": 25.0
+      }
+    },
+    "S19_VolatilityRegimeSniper": {
+      "family": "Volatility",
+      "metrics": {
+        "trades": 65,
+        "trades_per_month": 1.11,
+        "final_equity": 82.52,
+        "return_pct": 65.04,
+        "win_rate_pct": 38.46,
+        "non_scratch_wr_pct": 38.71,
+        "scratch_trades": 3,
+        "realized_rr": 2.84,
+        "profit_factor": 1.46,
+        "expectancy_r": 0.468,
+        "t_stat": 1.96,
+        "max_dd_pct": 25.68,
+        "total_fees": 2.31,
+        "total_funding": 0.8,
+        "long_pnl": 32.47,
+        "short_pnl": 0.05,
+        "long_trades": 40,
+        "short_trades": 25
+      },
+      "is_metrics": {
+        "trades": 52,
+        "trades_per_month": 1.37,
+        "final_equity": 77.4,
+        "return_pct": 54.79,
+        "win_rate_pct": 38.46,
+        "non_scratch_wr_pct": 38.78,
+        "scratch_trades": 3,
+        "realized_rr": 2.87,
+        "profit_factor": 1.52,
+        "expectancy_r": 0.473,
+        "t_stat": 1.77,
+        "max_dd_pct": 22.94,
+        "total_fees": 1.76,
+        "total_funding": 0.4,
+        "long_pnl": 27.34,
+        "short_pnl": 0.05,
+        "long_trades": 27,
+        "short_trades": 25
+      },
+      "oos_metrics": {
+        "trades": 13,
+        "trades_per_month": 0.64,
+        "final_equity": 82.52,
+        "return_pct": 6.62,
+        "win_rate_pct": 38.46,
+        "non_scratch_wr_pct": 38.46,
+        "scratch_trades": 0,
+        "realized_rr": 2.74,
+        "profit_factor": 1.29,
+        "expectancy_r": 0.448,
+        "t_stat": 0.81,
+        "max_dd_pct": 9.71,
+        "total_fees": 0.56,
+        "total_funding": 0.39,
+        "long_pnl": 5.12,
+        "short_pnl": 0.0,
+        "long_trades": 13,
+        "short_trades": 0
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.1,
+        "tp_rr": 3.7,
+        "risk_pct": 0.025,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.89,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.7,
+          "risk_pct": 0.025,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.7,
+          "risk_pct": 0.025,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 27,
+        "rls_updates_short": 25,
+        "rls_updates": 52,
+        "rls_weights_long": {
+          "bias": 0.0827,
+          "rsi_norm": 0.07068,
+          "adx_norm": 0.36577,
+          "atr_rank_norm": 0.11024,
+          "vol_z": 0.5698,
+          "trend_align": -0.31264,
+          "htf_align": -0.03542,
+          "btc_align": -0.16881,
+          "dist_ema": -0.02912,
+          "wick_adv_norm": 0.25868,
+          "funding_contrarian": 0.42721,
+          "basis_contrarian": 0.32132,
+          "fng_contrarian": 0.56996,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.03672,
+          "rsi_norm": -0.07099,
+          "adx_norm": 0.15396,
+          "atr_rank_norm": -0.09913,
+          "vol_z": 0.3061,
+          "trend_align": -0.2752,
+          "htf_align": -0.20815,
+          "btc_align": -0.12069,
+          "dist_ema": -0.10242,
+          "wick_adv_norm": -0.43817,
+          "funding_contrarian": -0.04207,
+          "basis_contrarian": -0.36919,
+          "fng_contrarian": -0.56024,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "BREAKOUT_VOLATILE",
+            "trades": 25,
+            "ewma_r": -0.279
+          }
+        ],
+        "penalized_hours": [],
+        "veto_count": 46,
+        "oos_veto_count": 75,
+        "probe_count": 2,
+        "peak_equity": 95.98
+      },
+      "evolution_log": [
+        {
+          "month": "2023-08",
+          "side": "SHORT",
+          "equity": 95.01,
+          "trades": 15,
+          "win_rate": 46.7,
+          "avg_r": 0.988,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "TP 3.40->3.70R",
+            "BTC_FILTER ON",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "LONG",
+          "equity": 94.28,
+          "trades": 15,
+          "win_rate": 61.5,
+          "avg_r": 1.193,
+          "top_mistake": "HIGH_VOL_STOP_HUNT",
+          "changes": [
+            "TP 3.40->3.70R",
+            "Risk 2.20%->2.50%"
+          ]
+        }
+      ],
+      "monte_carlo": {
+        "runs": 1000,
+        "bust_prob_pct": 0.0,
+        "median_final": 81.07,
+        "p5_final": 49.97,
+        "p95_final": 142.42,
+        "median_max_dd_pct": 16.3
+      }
+    },
+    "S13_KalmanHTFRegime": {
+      "family": "Quant",
+      "metrics": {
+        "trades": 125,
+        "trades_per_month": 2.14,
+        "final_equity": 78.98,
+        "return_pct": 57.95,
+        "win_rate_pct": 36.0,
+        "non_scratch_wr_pct": 36.52,
+        "scratch_trades": 10,
+        "realized_rr": 2.33,
+        "profit_factor": 1.34,
+        "expectancy_r": 0.207,
+        "t_stat": 1.41,
+        "max_dd_pct": 25.42,
+        "total_fees": 4.35,
+        "total_funding": 0.42,
+        "long_pnl": 19.08,
+        "short_pnl": 9.89,
+        "long_trades": 60,
+        "short_trades": 65
+      },
+      "is_metrics": {
+        "trades": 91,
+        "trades_per_month": 2.39,
+        "final_equity": 60.58,
+        "return_pct": 21.17,
+        "win_rate_pct": 34.07,
+        "non_scratch_wr_pct": 34.94,
+        "scratch_trades": 8,
+        "realized_rr": 2.28,
+        "profit_factor": 1.18,
+        "expectancy_r": 0.139,
+        "t_stat": 0.83,
+        "max_dd_pct": 25.42,
+        "total_fees": 2.61,
+        "total_funding": 0.59,
+        "long_pnl": 14.07,
+        "short_pnl": -3.48,
+        "long_trades": 47,
+        "short_trades": 44
+      },
+      "oos_metrics": {
+        "trades": 34,
+        "trades_per_month": 1.66,
+        "final_equity": 78.98,
+        "return_pct": 30.36,
+        "win_rate_pct": 41.18,
+        "non_scratch_wr_pct": 40.62,
+        "scratch_trades": 2,
+        "realized_rr": 2.45,
+        "profit_factor": 1.67,
+        "expectancy_r": 0.391,
+        "t_stat": 1.27,
+        "max_dd_pct": 14.4,
+        "total_fees": 1.74,
+        "total_funding": -0.18,
+        "long_pnl": 5.01,
+        "short_pnl": 13.38,
+        "long_trades": 13,
+        "short_trades": 21
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 3.0,
+        "risk_pct": 0.0218,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": false,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0225,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0211,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 47,
+        "rls_updates_short": 44,
+        "rls_updates": 91,
+        "rls_weights_long": {
+          "bias": 0.00937,
+          "rsi_norm": 0.01683,
+          "adx_norm": 0.76558,
+          "atr_rank_norm": -0.37574,
+          "vol_z": -0.1706,
+          "trend_align": -0.70196,
+          "htf_align": -0.22664,
+          "btc_align": 0.69716,
+          "dist_ema": 0.09729,
+          "wick_adv_norm": -0.62464,
+          "funding_contrarian": -0.01666,
+          "basis_contrarian": 0.34159,
+          "fng_contrarian": -0.02797,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.00338,
+          "rsi_norm": -0.1039,
+          "adx_norm": 0.6266,
+          "atr_rank_norm": 0.05015,
+          "vol_z": -0.42758,
+          "trend_align": 0.39246,
+          "htf_align": -0.05439,
+          "btc_align": -0.41589,
+          "dist_ema": -0.19852,
+          "wick_adv_norm": 0.06791,
+          "funding_contrarian": 0.42063,
+          "basis_contrarian": -0.18287,
+          "fng_contrarian": -0.32091,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "LONG",
+            "regime": "TREND_UP",
+            "trades": 18,
+            "ewma_r": -0.3
+          }
+        ],
+        "penalized_hours": [],
+        "veto_count": 63,
+        "oos_veto_count": 45,
+        "probe_count": 2,
+        "peak_equity": 62.98
+      },
+      "evolution_log": [
+        {
+          "month": "2022-12",
+          "side": "SHORT",
+          "equity": 49.46,
+          "trades": 17,
+          "win_rate": 37.5,
+          "avg_r": 0.332,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "side": "LONG",
+          "equity": 50.51,
+          "trades": 17,
+          "win_rate": 28.6,
+          "avg_r": 0.007,
+          "top_mistake": "EXHAUSTION_CHASE_ENTRY",
+          "changes": [
+            "Risk 2.20%->1.84%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "LONG",
+          "equity": 54.74,
+          "trades": 16,
+          "win_rate": 43.8,
+          "avg_r": 0.427,
+          "top_mistake": "LOW_VOL_CHOP_WHIPSAW",
+          "changes": [
+            "Risk 1.84%->2.25%"
+          ]
+        },
+        {
+          "month": "2024-08",
+          "side": "SHORT",
+          "equity": 53.68,
+          "trades": 17,
+          "win_rate": 18.8,
+          "avg_r": -0.417,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        }
+      ],
+      "monte_carlo": {
+        "runs": 1000,
+        "bust_prob_pct": 0.0,
+        "median_final": 79.69,
+        "p5_final": 45.29,
+        "p95_final": 146.98,
+        "median_max_dd_pct": 22.3
+      }
+    },
+    "S15_FVGInstitutionalImpulse": {
+      "family": "Structure",
+      "metrics": {
+        "trades": 178,
+        "trades_per_month": 3.04,
+        "final_equity": 75.43,
+        "return_pct": 50.86,
+        "win_rate_pct": 34.83,
+        "non_scratch_wr_pct": 36.36,
+        "scratch_trades": 24,
+        "realized_rr": 2.42,
+        "profit_factor": 1.21,
+        "expectancy_r": 0.218,
+        "t_stat": 1.77,
+        "max_dd_pct": 24.34,
+        "total_fees": 5.86,
+        "total_funding": 2.2,
+        "long_pnl": 22.13,
+        "short_pnl": 3.3,
+        "long_trades": 85,
+        "short_trades": 93
+      },
+      "is_metrics": {
+        "trades": 112,
+        "trades_per_month": 2.94,
+        "final_equity": 58.98,
+        "return_pct": 17.95,
+        "win_rate_pct": 35.71,
+        "non_scratch_wr_pct": 36.46,
+        "scratch_trades": 16,
+        "realized_rr": 2.42,
+        "profit_factor": 1.12,
+        "expectancy_r": 0.22,
+        "t_stat": 1.42,
+        "max_dd_pct": 24.34,
+        "total_fees": 3.3,
+        "total_funding": 1.66,
+        "long_pnl": 10.87,
+        "short_pnl": -1.9,
+        "long_trades": 57,
+        "short_trades": 55
+      },
+      "oos_metrics": {
+        "trades": 66,
+        "trades_per_month": 3.23,
+        "final_equity": 75.43,
+        "return_pct": 27.9,
+        "win_rate_pct": 33.33,
+        "non_scratch_wr_pct": 36.21,
+        "scratch_trades": 8,
+        "realized_rr": 2.42,
+        "profit_factor": 1.32,
+        "expectancy_r": 0.214,
+        "t_stat": 1.05,
+        "max_dd_pct": 16.0,
+        "total_fees": 2.56,
+        "total_funding": 0.54,
+        "long_pnl": 11.26,
+        "short_pnl": 5.2,
+        "long_trades": 28,
+        "short_trades": 38
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.9,
+        "tp_rr": 3.1,
+        "risk_pct": 0.0214,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.71,
+        "min_adx": 0.0,
+        "block_counter_btc": false,
+        "long": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 3.4,
+          "risk_pct": 0.0244,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 2.8,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 57,
+        "rls_updates_short": 55,
+        "rls_updates": 112,
+        "rls_weights_long": {
+          "bias": -0.39111,
+          "rsi_norm": -0.13333,
+          "adx_norm": 0.33458,
+          "atr_rank_norm": 0.05762,
+          "vol_z": 1.11766,
+          "trend_align": -0.06994,
+          "htf_align": -0.39111,
+          "btc_align": 0.20717,
+          "dist_ema": 0.14401,
+          "wick_adv_norm": -0.04698,
+          "funding_contrarian": 0.2131,
+          "basis_contrarian": -0.0197,
+          "fng_contrarian": 0.27399,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.03021,
+          "rsi_norm": -0.37339,
+          "adx_norm": 0.23578,
+          "atr_rank_norm": -0.2172,
+          "vol_z": -0.12864,
+          "trend_align": 0.42771,
+          "htf_align": -0.03021,
+          "btc_align": 0.21148,
+          "dist_ema": -0.28734,
+          "wick_adv_norm": 0.01083,
+          "funding_contrarian": 0.58917,
+          "basis_contrarian": -0.03513,
+          "fng_contrarian": -0.19611,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "RANGING_LOW_VOL",
+            "trades": 14,
+            "ewma_r": -0.292
+          }
+        ],
+        "penalized_hours": [],
+        "veto_count": 74,
+        "oos_veto_count": 35,
+        "probe_count": 4,
+        "peak_equity": 69.33
+      },
+      "evolution_log": [
+        {
+          "month": "2022-12",
+          "side": "SHORT",
+          "equity": 52.27,
+          "trades": 16,
+          "win_rate": 30.8,
+          "avg_r": 0.017,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.84%"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "LONG",
+          "equity": 66.36,
+          "trades": 16,
+          "win_rate": 61.5,
+          "avg_r": 0.968,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "TP 2.80->3.10R",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-08",
+          "side": "LONG",
+          "equity": 52.09,
+          "trades": 16,
+          "win_rate": 18.8,
+          "avg_r": -0.409,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2024-05",
+          "side": "LONG",
+          "equity": 65.06,
+          "trades": 15,
+          "win_rate": 58.3,
+          "avg_r": 0.854,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "TP 3.10->3.40R",
+            "Risk 2.11%->2.44%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S05_SuperTrendFundingFilter": {
+      "family": "MultiFactor",
+      "metrics": {
+        "trades": 120,
+        "trades_per_month": 2.05,
+        "final_equity": 74.71,
+        "return_pct": 49.42,
+        "win_rate_pct": 42.5,
+        "non_scratch_wr_pct": 39.25,
+        "scratch_trades": 13,
+        "realized_rr": 2.24,
+        "profit_factor": 1.3,
+        "expectancy_r": 0.255,
+        "t_stat": 1.73,
+        "max_dd_pct": 19.42,
+        "total_fees": 4.0,
+        "total_funding": -0.28,
+        "long_pnl": -0.14,
+        "short_pnl": 24.85,
+        "long_trades": 46,
+        "short_trades": 74
+      },
+      "is_metrics": {
+        "trades": 67,
+        "trades_per_month": 1.76,
+        "final_equity": 64.07,
+        "return_pct": 28.15,
+        "win_rate_pct": 44.78,
+        "non_scratch_wr_pct": 43.1,
+        "scratch_trades": 9,
+        "realized_rr": 2.12,
+        "profit_factor": 1.34,
+        "expectancy_r": 0.311,
+        "t_stat": 1.62,
+        "max_dd_pct": 19.42,
+        "total_fees": 2.03,
+        "total_funding": -0.11,
+        "long_pnl": -1.3,
+        "short_pnl": 15.38,
+        "long_trades": 27,
+        "short_trades": 40
+      },
+      "oos_metrics": {
+        "trades": 53,
+        "trades_per_month": 2.6,
+        "final_equity": 74.71,
+        "return_pct": 16.6,
+        "win_rate_pct": 39.62,
+        "non_scratch_wr_pct": 34.69,
+        "scratch_trades": 4,
+        "realized_rr": 2.43,
+        "profit_factor": 1.26,
+        "expectancy_r": 0.184,
+        "t_stat": 0.8,
+        "max_dd_pct": 18.98,
+        "total_fees": 1.97,
+        "total_funding": -0.18,
+        "long_pnl": 1.16,
+        "short_pnl": 9.48,
+        "long_trades": 19,
+        "short_trades": 34
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.1,
+        "tp_rr": 3.0,
+        "risk_pct": 0.0198,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.89,
+        "min_adx": 0.0,
+        "block_counter_btc": false,
+        "long": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0211,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 27,
+        "rls_updates_short": 40,
+        "rls_updates": 67,
+        "rls_weights_long": {
+          "bias": -0.19436,
+          "rsi_norm": 0.29718,
+          "adx_norm": 0.14841,
+          "atr_rank_norm": 0.06779,
+          "vol_z": 0.25509,
+          "trend_align": -0.03581,
+          "htf_align": -0.19436,
+          "btc_align": 0.24143,
+          "dist_ema": 0.08338,
+          "wick_adv_norm": -0.08293,
+          "funding_contrarian": 0.21346,
+          "basis_contrarian": 0.10082,
+          "fng_contrarian": 0.38769,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.02168,
+          "rsi_norm": -0.21801,
+          "adx_norm": 0.74636,
+          "atr_rank_norm": -0.10997,
+          "vol_z": 0.5517,
+          "trend_align": 0.07226,
+          "htf_align": -0.02168,
+          "btc_align": -0.00583,
+          "dist_ema": -0.25234,
+          "wick_adv_norm": -0.23127,
+          "funding_contrarian": 0.24514,
+          "basis_contrarian": -0.52624,
+          "fng_contrarian": -0.4823,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [],
+        "veto_count": 28,
+        "oos_veto_count": 7,
+        "probe_count": 2,
+        "peak_equity": 65.73
+      },
+      "evolution_log": [
+        {
+          "month": "2022-10",
+          "side": "SHORT",
+          "equity": 56.03,
+          "trades": 17,
+          "win_rate": 50.0,
+          "avg_r": 0.72,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-08",
+          "side": "LONG",
+          "equity": 58.78,
+          "trades": 16,
+          "win_rate": 38.5,
+          "avg_r": 0.03,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.20%->1.84%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "SHORT",
+          "equity": 56.82,
+          "trades": 15,
+          "win_rate": 30.8,
+          "avg_r": -0.104,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S09_LiquiditySweepPlusFunding": {
+      "family": "Structure",
+      "metrics": {
+        "trades": 152,
+        "trades_per_month": 2.6,
+        "final_equity": 68.94,
+        "return_pct": 37.87,
+        "win_rate_pct": 36.84,
+        "non_scratch_wr_pct": 35.77,
+        "scratch_trades": 15,
+        "realized_rr": 2.37,
+        "profit_factor": 1.17,
+        "expectancy_r": 0.196,
+        "t_stat": 1.46,
+        "max_dd_pct": 29.86,
+        "total_fees": 6.59,
+        "total_funding": -0.08,
+        "long_pnl": -5.63,
+        "short_pnl": 24.57,
+        "long_trades": 71,
+        "short_trades": 81
+      },
+      "is_metrics": {
+        "trades": 109,
+        "trades_per_month": 2.86,
+        "final_equity": 67.16,
+        "return_pct": 34.33,
+        "win_rate_pct": 35.78,
+        "non_scratch_wr_pct": 36.0,
+        "scratch_trades": 9,
+        "realized_rr": 2.34,
+        "profit_factor": 1.23,
+        "expectancy_r": 0.195,
+        "t_stat": 1.23,
+        "max_dd_pct": 27.2,
+        "total_fees": 4.24,
+        "total_funding": -0.16,
+        "long_pnl": 6.21,
+        "short_pnl": 10.95,
+        "long_trades": 49,
+        "short_trades": 60
+      },
+      "oos_metrics": {
+        "trades": 43,
+        "trades_per_month": 2.11,
+        "final_equity": 68.94,
+        "return_pct": 2.64,
+        "win_rate_pct": 39.53,
+        "non_scratch_wr_pct": 35.14,
+        "scratch_trades": 6,
+        "realized_rr": 2.46,
+        "profit_factor": 1.05,
+        "expectancy_r": 0.199,
+        "t_stat": 0.78,
+        "max_dd_pct": 20.3,
+        "total_fees": 2.35,
+        "total_funding": 0.08,
+        "long_pnl": -11.84,
+        "short_pnl": 13.61,
+        "long_trades": 22,
+        "short_trades": 21
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.6,
+        "tp_rr": 2.9,
+        "risk_pct": 0.0223,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.5,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.6,
+          "tp_rr": 2.9,
+          "risk_pct": 0.025,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.5,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.6,
+          "tp_rr": 2.9,
+          "risk_pct": 0.0196,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.5,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 49,
+        "rls_updates_short": 60,
+        "rls_updates": 109,
+        "rls_weights_long": {
+          "bias": -0.13345,
+          "rsi_norm": -0.11052,
+          "adx_norm": 0.34564,
+          "atr_rank_norm": -0.04169,
+          "vol_z": 0.02319,
+          "trend_align": 0.35715,
+          "htf_align": -0.27181,
+          "btc_align": 0.16396,
+          "dist_ema": -0.18213,
+          "wick_adv_norm": 0.15049,
+          "funding_contrarian": -0.54152,
+          "basis_contrarian": -0.20856,
+          "fng_contrarian": 0.0616,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.38196,
+          "rsi_norm": 0.00441,
+          "adx_norm": -0.33551,
+          "atr_rank_norm": -0.20148,
+          "vol_z": -0.4087,
+          "trend_align": -0.02237,
+          "htf_align": 0.04995,
+          "btc_align": 0.28438,
+          "dist_ema": 0.32945,
+          "wick_adv_norm": 0.39728,
+          "funding_contrarian": 0.33008,
+          "basis_contrarian": 0.73671,
+          "fng_contrarian": 0.16419,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [],
+        "veto_count": 143,
+        "oos_veto_count": 108,
+        "probe_count": 8,
+        "peak_equity": 82.35
+      },
+      "evolution_log": [
+        {
+          "month": "2022-08",
+          "side": "LONG",
+          "equity": 40.56,
+          "trades": 15,
+          "win_rate": 15.4,
+          "avg_r": -0.361,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2022-08",
+          "side": "SHORT",
+          "equity": 40.56,
+          "trades": 16,
+          "win_rate": 26.7,
+          "avg_r": -0.05,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-08",
+          "side": "SHORT",
+          "equity": 60.1,
+          "trades": 17,
+          "win_rate": 53.3,
+          "avg_r": 0.633,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "BTC_FILTER OFF",
+            "Risk 1.90%->2.29%"
+          ]
+        },
+        {
+          "month": "2024-01",
+          "side": "LONG",
+          "equity": 66.43,
+          "trades": 15,
+          "win_rate": 50.0,
+          "avg_r": 0.669,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "SHORT",
+          "equity": 63.87,
+          "trades": 15,
+          "win_rate": 28.6,
+          "avg_r": -0.002,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.29%->1.96%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S17_ShortBiasBreakdown": {
+      "family": "Asymmetric",
+      "metrics": {
+        "trades": 120,
+        "trades_per_month": 2.05,
+        "final_equity": 63.39,
+        "return_pct": 26.77,
+        "win_rate_pct": 35.0,
+        "non_scratch_wr_pct": 33.98,
+        "scratch_trades": 17,
+        "realized_rr": 2.3,
+        "profit_factor": 1.18,
+        "expectancy_r": 0.106,
+        "t_stat": 0.76,
+        "max_dd_pct": 18.62,
+        "total_fees": 3.03,
+        "total_funding": -0.55,
+        "long_pnl": 4.92,
+        "short_pnl": 8.46,
+        "long_trades": 21,
+        "short_trades": 99
+      },
+      "is_metrics": {
+        "trades": 75,
+        "trades_per_month": 1.97,
+        "final_equity": 53.82,
+        "return_pct": 7.65,
+        "win_rate_pct": 34.67,
+        "non_scratch_wr_pct": 30.77,
+        "scratch_trades": 10,
+        "realized_rr": 2.4,
+        "profit_factor": 1.08,
+        "expectancy_r": 0.04,
+        "t_stat": 0.22,
+        "max_dd_pct": 16.79,
+        "total_fees": 1.8,
+        "total_funding": -0.34,
+        "long_pnl": 4.0,
+        "short_pnl": -0.18,
+        "long_trades": 10,
+        "short_trades": 65
+      },
+      "oos_metrics": {
+        "trades": 45,
+        "trades_per_month": 2.2,
+        "final_equity": 63.39,
+        "return_pct": 17.77,
+        "win_rate_pct": 35.56,
+        "non_scratch_wr_pct": 39.47,
+        "scratch_trades": 7,
+        "realized_rr": 2.18,
+        "profit_factor": 1.34,
+        "expectancy_r": 0.217,
+        "t_stat": 0.95,
+        "max_dd_pct": 15.29,
+        "total_fees": 1.23,
+        "total_funding": -0.21,
+        "long_pnl": 0.92,
+        "short_pnl": 8.65,
+        "long_trades": 11,
+        "short_trades": 34
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 3.35,
+        "risk_pct": 0.0202,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": false,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.2,
+          "risk_pct": 0.022,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.5,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 10,
+        "rls_updates_short": 65,
+        "rls_updates": 75,
+        "rls_weights_long": {
+          "bias": 0.14511,
+          "rsi_norm": 0.02242,
+          "adx_norm": -0.00489,
+          "atr_rank_norm": -0.15106,
+          "vol_z": -0.02387,
+          "trend_align": -0.33573,
+          "htf_align": 0.087,
+          "btc_align": -0.14511,
+          "dist_ema": -0.08245,
+          "wick_adv_norm": -0.09662,
+          "funding_contrarian": -0.0368,
+          "basis_contrarian": -0.07793,
+          "fng_contrarian": -0.04329,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.05555,
+          "rsi_norm": -0.25236,
+          "adx_norm": 0.1282,
+          "atr_rank_norm": 0.30881,
+          "vol_z": 0.30824,
+          "trend_align": 0.05555,
+          "htf_align": 0.05555,
+          "btc_align": -0.0469,
+          "dist_ema": -0.58026,
+          "wick_adv_norm": 0.26689,
+          "funding_contrarian": 0.11034,
+          "basis_contrarian": -0.23929,
+          "fng_contrarian": -0.39616,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 31,
+            "ewma_r": -0.329
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 20,
+            "trades": 12,
+            "loss_rate_pct": 100.0
+          }
+        ],
+        "veto_count": 92,
+        "oos_veto_count": 82,
+        "probe_count": 6,
+        "peak_equity": 60.63
+      },
+      "evolution_log": [
+        {
+          "month": "2022-05",
+          "side": "SHORT",
+          "equity": 50.58,
+          "trades": 15,
+          "win_rate": 35.7,
+          "avg_r": 0.304,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "TP 3.20->3.50R"
+          ]
+        },
+        {
+          "month": "2023-06",
+          "side": "SHORT",
+          "equity": 59.22,
+          "trades": 15,
+          "win_rate": 36.4,
+          "avg_r": 0.046,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.84%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S07_VolatilitySqueezeExplosion": {
+      "family": "Volatility",
+      "metrics": {
+        "trades": 122,
+        "trades_per_month": 2.08,
+        "final_equity": 60.5,
+        "return_pct": 21.0,
+        "win_rate_pct": 36.89,
+        "non_scratch_wr_pct": 34.58,
+        "scratch_trades": 15,
+        "realized_rr": 2.35,
+        "profit_factor": 1.13,
+        "expectancy_r": 0.144,
+        "t_stat": 0.98,
+        "max_dd_pct": 24.22,
+        "total_fees": 4.29,
+        "total_funding": 0.21,
+        "long_pnl": 11.34,
+        "short_pnl": -0.84,
+        "long_trades": 53,
+        "short_trades": 69
+      },
+      "is_metrics": {
+        "trades": 96,
+        "trades_per_month": 2.52,
+        "final_equity": 68.15,
+        "return_pct": 36.3,
+        "win_rate_pct": 38.54,
+        "non_scratch_wr_pct": 37.35,
+        "scratch_trades": 13,
+        "realized_rr": 2.41,
+        "profit_factor": 1.29,
+        "expectancy_r": 0.243,
+        "t_stat": 1.44,
+        "max_dd_pct": 24.22,
+        "total_fees": 3.54,
+        "total_funding": 0.22,
+        "long_pnl": 16.13,
+        "short_pnl": 2.02,
+        "long_trades": 46,
+        "short_trades": 50
+      },
+      "oos_metrics": {
+        "trades": 26,
+        "trades_per_month": 1.27,
+        "final_equity": 60.5,
+        "return_pct": -11.22,
+        "win_rate_pct": 30.77,
+        "non_scratch_wr_pct": 25.0,
+        "scratch_trades": 2,
+        "realized_rr": 2.06,
+        "profit_factor": 0.63,
+        "expectancy_r": -0.221,
+        "t_stat": -0.79,
+        "max_dd_pct": 14.74,
+        "total_fees": 0.75,
+        "total_funding": -0.02,
+        "long_pnl": -4.79,
+        "short_pnl": -2.86,
+        "long_trades": 7,
+        "short_trades": 19
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 3.45,
+        "risk_pct": 0.0209,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.6,
+          "risk_pct": 0.0244,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.3,
+          "risk_pct": 0.0173,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 46,
+        "rls_updates_short": 50,
+        "rls_updates": 96,
+        "rls_weights_long": {
+          "bias": -0.03365,
+          "rsi_norm": -0.00519,
+          "adx_norm": 0.33157,
+          "atr_rank_norm": 0.38147,
+          "vol_z": 0.18287,
+          "trend_align": -1.25876,
+          "htf_align": 0.30964,
+          "btc_align": 0.66598,
+          "dist_ema": -0.03815,
+          "wick_adv_norm": -0.07974,
+          "funding_contrarian": 0.20685,
+          "basis_contrarian": -0.23582,
+          "fng_contrarian": 0.00444,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.08675,
+          "rsi_norm": -0.11508,
+          "adx_norm": -0.12638,
+          "atr_rank_norm": -0.19061,
+          "vol_z": 0.48149,
+          "trend_align": 0.04254,
+          "htf_align": -0.25419,
+          "btc_align": 0.16427,
+          "dist_ema": -0.2291,
+          "wick_adv_norm": 0.00635,
+          "funding_contrarian": -0.05137,
+          "basis_contrarian": -0.54801,
+          "fng_contrarian": -0.04214,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [
+          {
+            "hour_utc": 12,
+            "trades": 13,
+            "loss_rate_pct": 84.6
+          }
+        ],
+        "veto_count": 28,
+        "oos_veto_count": 52,
+        "probe_count": 2,
+        "peak_equity": 69.94
+      },
+      "evolution_log": [
+        {
+          "month": "2022-12",
+          "side": "SHORT",
+          "equity": 46.98,
+          "trades": 15,
+          "win_rate": 42.9,
+          "avg_r": 0.229,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.48%"
+          ]
+        },
+        {
+          "month": "2023-02",
+          "side": "LONG",
+          "equity": 55.53,
+          "trades": 15,
+          "win_rate": 35.7,
+          "avg_r": 0.394,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "TP 3.30->3.60R",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "LONG",
+          "equity": 59.59,
+          "trades": 16,
+          "win_rate": 28.6,
+          "avg_r": 0.133,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "SHORT",
+          "equity": 59.59,
+          "trades": 15,
+          "win_rate": 30.8,
+          "avg_r": 0.027,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "Risk 2.48%->2.04%"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "side": "SHORT",
+          "equity": 60.18,
+          "trades": 15,
+          "win_rate": 30.8,
+          "avg_r": 0.016,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.04%->1.73%"
+          ]
+        },
+        {
+          "month": "2024-11",
+          "side": "LONG",
+          "equity": 66.11,
+          "trades": 15,
+          "win_rate": 50.0,
+          "avg_r": 0.515,
+          "top_mistake": "EXHAUSTION_CHASE_ENTRY",
+          "changes": [
+            "Risk 2.11%->2.44%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S18_IchimokuContrarianCloud": {
+      "family": "Trend",
+      "metrics": {
+        "trades": 206,
+        "trades_per_month": 3.52,
+        "final_equity": 48.28,
+        "return_pct": -3.45,
+        "win_rate_pct": 30.1,
+        "non_scratch_wr_pct": 29.83,
+        "scratch_trades": 25,
+        "realized_rr": 2.57,
+        "profit_factor": 0.99,
+        "expectancy_r": 0.059,
+        "t_stat": 0.52,
+        "max_dd_pct": 50.77,
+        "total_fees": 6.87,
+        "total_funding": 2.4,
+        "long_pnl": 0.24,
+        "short_pnl": -1.96,
+        "long_trades": 114,
+        "short_trades": 92
+      },
+      "is_metrics": {
+        "trades": 145,
+        "trades_per_month": 3.81,
+        "final_equity": 71.18,
+        "return_pct": 42.37,
+        "win_rate_pct": 33.79,
+        "non_scratch_wr_pct": 34.38,
+        "scratch_trades": 17,
+        "realized_rr": 2.55,
+        "profit_factor": 1.17,
+        "expectancy_r": 0.201,
+        "t_stat": 1.44,
+        "max_dd_pct": 29.51,
+        "total_fees": 5.04,
+        "total_funding": 2.1,
+        "long_pnl": 16.74,
+        "short_pnl": 4.44,
+        "long_trades": 82,
+        "short_trades": 63
+      },
+      "oos_metrics": {
+        "trades": 61,
+        "trades_per_month": 2.99,
+        "final_equity": 48.28,
+        "return_pct": -32.18,
+        "win_rate_pct": 21.31,
+        "non_scratch_wr_pct": 18.87,
+        "scratch_trades": 8,
+        "realized_rr": 2.68,
+        "profit_factor": 0.52,
+        "expectancy_r": -0.278,
+        "t_stat": -1.52,
+        "max_dd_pct": 39.45,
+        "total_fees": 1.83,
+        "total_funding": 0.3,
+        "long_pnl": -16.5,
+        "short_pnl": -6.4,
+        "long_trades": 32,
+        "short_trades": 29
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.1,
+        "tp_rr": 3.15,
+        "risk_pct": 0.0231,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.89,
+        "min_adx": 1.25,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.3,
+          "risk_pct": 0.025,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0211,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 2.5,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 82,
+        "rls_updates_short": 63,
+        "rls_updates": 145,
+        "rls_weights_long": {
+          "bias": -0.29526,
+          "rsi_norm": -0.26942,
+          "adx_norm": 0.09606,
+          "atr_rank_norm": -0.03457,
+          "vol_z": 0.19775,
+          "trend_align": 0.29339,
+          "htf_align": 0.17485,
+          "btc_align": 0.2915,
+          "dist_ema": 0.12677,
+          "wick_adv_norm": -0.54154,
+          "funding_contrarian": 0.05297,
+          "basis_contrarian": 0.03743,
+          "fng_contrarian": 0.34977,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.26817,
+          "rsi_norm": -0.02795,
+          "adx_norm": 0.17403,
+          "atr_rank_norm": -0.42364,
+          "vol_z": 0.26915,
+          "trend_align": -0.21089,
+          "htf_align": -0.06701,
+          "btc_align": 0.22766,
+          "dist_ema": -0.21171,
+          "wick_adv_norm": 0.31829,
+          "funding_contrarian": -0.12771,
+          "basis_contrarian": -0.2342,
+          "fng_contrarian": 0.08351,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "LONG",
+            "regime": "RANGING_LOW_VOL",
+            "trades": 14,
+            "ewma_r": -0.739
+          }
+        ],
+        "penalized_hours": [],
+        "veto_count": 195,
+        "oos_veto_count": 207,
+        "probe_count": 11,
+        "peak_equity": 94.65
+      },
+      "evolution_log": [
+        {
+          "month": "2022-08",
+          "side": "LONG",
+          "equity": 57.64,
+          "trades": 15,
+          "win_rate": 33.3,
+          "avg_r": 0.199,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "SHORT",
+          "equity": 58.83,
+          "trades": 18,
+          "win_rate": 50.0,
+          "avg_r": 0.466,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-07",
+          "side": "LONG",
+          "equity": 72.99,
+          "trades": 19,
+          "win_rate": 43.8,
+          "avg_r": 0.497,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "TP 3.00->3.30R",
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2024-09",
+          "side": "SHORT",
+          "equity": 76.82,
+          "trades": 19,
+          "win_rate": 22.2,
+          "avg_r": -0.297,
+          "top_mistake": "LOW_VOL_CHOP_WHIPSAW",
+          "changes": [
+            "minADX 0.0->2.5",
+            "Risk 2.50%->2.11%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S06_ChandelierConfluence": {
+      "family": "MultiFactor",
+      "metrics": {
+        "trades": 147,
+        "trades_per_month": 2.51,
+        "final_equity": 48.18,
+        "return_pct": -3.64,
+        "win_rate_pct": 29.93,
+        "non_scratch_wr_pct": 30.71,
+        "scratch_trades": 7,
+        "realized_rr": 2.4,
+        "profit_factor": 0.98,
+        "expectancy_r": 0.042,
+        "t_stat": 0.31,
+        "max_dd_pct": 37.59,
+        "total_fees": 4.67,
+        "total_funding": 1.48,
+        "long_pnl": 8.69,
+        "short_pnl": -10.52,
+        "long_trades": 77,
+        "short_trades": 70
+      },
+      "is_metrics": {
+        "trades": 95,
+        "trades_per_month": 2.49,
+        "final_equity": 54.71,
+        "return_pct": 9.42,
+        "win_rate_pct": 32.63,
+        "non_scratch_wr_pct": 34.44,
+        "scratch_trades": 5,
+        "realized_rr": 2.21,
+        "profit_factor": 1.06,
+        "expectancy_r": 0.103,
+        "t_stat": 0.62,
+        "max_dd_pct": 31.18,
+        "total_fees": 3.21,
+        "total_funding": 1.45,
+        "long_pnl": 11.4,
+        "short_pnl": -6.69,
+        "long_trades": 54,
+        "short_trades": 41
+      },
+      "oos_metrics": {
+        "trades": 52,
+        "trades_per_month": 2.55,
+        "final_equity": 48.18,
+        "return_pct": -11.94,
+        "win_rate_pct": 25.0,
+        "non_scratch_wr_pct": 24.0,
+        "scratch_trades": 2,
+        "realized_rr": 2.86,
+        "profit_factor": 0.81,
+        "expectancy_r": -0.071,
+        "t_stat": -0.3,
+        "max_dd_pct": 25.91,
+        "total_fees": 1.46,
+        "total_funding": 0.04,
+        "long_pnl": -2.7,
+        "short_pnl": -3.83,
+        "long_trades": 23,
+        "short_trades": 29
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.2,
+        "tp_rr": 3.2,
+        "risk_pct": 0.0198,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.98,
+        "min_adx": 0.0,
+        "block_counter_btc": false,
+        "long": {
+          "sl_atr_mult": 2.2,
+          "tp_rr": 3.2,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.98,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.2,
+          "tp_rr": 3.2,
+          "risk_pct": 0.0211,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.98,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 54,
+        "rls_updates_short": 41,
+        "rls_updates": 95,
+        "rls_weights_long": {
+          "bias": -0.19997,
+          "rsi_norm": 0.24238,
+          "adx_norm": 0.13625,
+          "atr_rank_norm": -0.68535,
+          "vol_z": -0.18033,
+          "trend_align": -0.19997,
+          "htf_align": 0.14213,
+          "btc_align": 0.11152,
+          "dist_ema": 0.26885,
+          "wick_adv_norm": -0.78222,
+          "funding_contrarian": -0.16534,
+          "basis_contrarian": 0.0065,
+          "fng_contrarian": 0.70274,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.03141,
+          "rsi_norm": -0.45596,
+          "adx_norm": 0.05913,
+          "atr_rank_norm": 0.09634,
+          "vol_z": 0.08585,
+          "trend_align": 0.03141,
+          "htf_align": -0.29553,
+          "btc_align": 0.41242,
+          "dist_ema": -0.5503,
+          "wick_adv_norm": 0.35359,
+          "funding_contrarian": -0.09121,
+          "basis_contrarian": -0.47243,
+          "fng_contrarian": -0.33874,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "LONG",
+            "regime": "TREND_UP",
+            "trades": 34,
+            "ewma_r": -0.297
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 0,
+            "trades": 14,
+            "loss_rate_pct": 78.6
+          },
+          {
+            "hour_utc": 20,
+            "trades": 14,
+            "loss_rate_pct": 78.6
+          }
+        ],
+        "veto_count": 91,
+        "oos_veto_count": 62,
+        "probe_count": 6,
+        "peak_equity": 76.66
+      },
+      "evolution_log": [
+        {
+          "month": "2022-10",
+          "side": "SHORT",
+          "equity": 60.02,
+          "trades": 19,
+          "win_rate": 42.1,
+          "avg_r": 0.325,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "side": "LONG",
+          "equity": 74.51,
+          "trades": 17,
+          "win_rate": 62.5,
+          "avg_r": 1.114,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-09",
+          "side": "SHORT",
+          "equity": 57.75,
+          "trades": 17,
+          "win_rate": 25.0,
+          "avg_r": -0.321,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2023-12",
+          "side": "LONG",
+          "equity": 59.7,
+          "trades": 18,
+          "win_rate": 23.5,
+          "avg_r": -0.169,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2024-10",
+          "side": "LONG",
+          "equity": 54.16,
+          "trades": 18,
+          "win_rate": 25.0,
+          "avg_r": -0.265,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.11%->1.84%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S08_WeeklyVWAPExtremeFade": {
+      "family": "MeanReversion",
+      "metrics": {
+        "trades": 148,
+        "trades_per_month": 2.53,
+        "final_equity": 46.34,
+        "return_pct": -7.32,
+        "win_rate_pct": 29.73,
+        "non_scratch_wr_pct": 30.37,
+        "scratch_trades": 13,
+        "realized_rr": 2.28,
+        "profit_factor": 0.96,
+        "expectancy_r": -0.006,
+        "t_stat": -0.05,
+        "max_dd_pct": 36.48,
+        "total_fees": 3.6,
+        "total_funding": 0.14,
+        "long_pnl": -13.01,
+        "short_pnl": 9.35,
+        "long_trades": 66,
+        "short_trades": 82
+      },
+      "is_metrics": {
+        "trades": 117,
+        "trades_per_month": 3.07,
+        "final_equity": 48.69,
+        "return_pct": -2.61,
+        "win_rate_pct": 30.77,
+        "non_scratch_wr_pct": 31.13,
+        "scratch_trades": 11,
+        "realized_rr": 2.29,
+        "profit_factor": 0.98,
+        "expectancy_r": 0.02,
+        "t_stat": 0.14,
+        "max_dd_pct": 36.48,
+        "total_fees": 2.91,
+        "total_funding": 0.01,
+        "long_pnl": -11.75,
+        "short_pnl": 10.44,
+        "long_trades": 48,
+        "short_trades": 69
+      },
+      "oos_metrics": {
+        "trades": 31,
+        "trades_per_month": 1.52,
+        "final_equity": 46.34,
+        "return_pct": -4.83,
+        "win_rate_pct": 25.81,
+        "non_scratch_wr_pct": 27.59,
+        "scratch_trades": 2,
+        "realized_rr": 2.24,
+        "profit_factor": 0.85,
+        "expectancy_r": -0.104,
+        "t_stat": -0.39,
+        "max_dd_pct": 17.24,
+        "total_fees": 0.69,
+        "total_funding": 0.13,
+        "long_pnl": -1.27,
+        "short_pnl": -1.09,
+        "long_trades": 18,
+        "short_trades": 13
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.8,
+        "tp_rr": 2.55,
+        "risk_pct": 0.0187,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.62,
+        "min_adx": 1.25,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.8,
+          "tp_rr": 2.4,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.62,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.8,
+          "tp_rr": 2.7,
+          "risk_pct": 0.0184,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.62,
+          "min_adx": 2.5,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 48,
+        "rls_updates_short": 69,
+        "rls_updates": 117,
+        "rls_weights_long": {
+          "bias": -0.11695,
+          "rsi_norm": 0.05571,
+          "adx_norm": 0.18334,
+          "atr_rank_norm": 0.63709,
+          "vol_z": -0.04562,
+          "trend_align": -0.19498,
+          "htf_align": -0.26935,
+          "btc_align": 0.29733,
+          "dist_ema": 0.15106,
+          "wick_adv_norm": 0.18058,
+          "funding_contrarian": -0.4913,
+          "basis_contrarian": -0.50158,
+          "fng_contrarian": -0.12297,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.41885,
+          "rsi_norm": -0.27548,
+          "adx_norm": 0.15328,
+          "atr_rank_norm": -0.33501,
+          "vol_z": -0.56561,
+          "trend_align": 0.27134,
+          "htf_align": -0.39798,
+          "btc_align": 0.1596,
+          "dist_ema": -0.18907,
+          "wick_adv_norm": -0.56378,
+          "funding_contrarian": 0.37677,
+          "basis_contrarian": 0.22083,
+          "fng_contrarian": 0.1809,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 31,
+            "ewma_r": -0.333
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 8,
+            "trades": 16,
+            "loss_rate_pct": 87.5
+          },
+          {
+            "hour_utc": 12,
+            "trades": 13,
+            "loss_rate_pct": 84.6
+          }
+        ],
+        "veto_count": 211,
+        "oos_veto_count": 236,
+        "probe_count": 12,
+        "peak_equity": 63.87
+      },
+      "evolution_log": [
+        {
+          "month": "2022-06",
+          "side": "SHORT",
+          "equity": 58.33,
+          "trades": 17,
+          "win_rate": 56.2,
+          "avg_r": 0.846,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2022-08",
+          "side": "LONG",
+          "equity": 56.51,
+          "trades": 15,
+          "win_rate": 8.3,
+          "avg_r": -0.599,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "SHORT",
+          "equity": 47.21,
+          "trades": 18,
+          "win_rate": 20.0,
+          "avg_r": -0.297,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2023-07",
+          "side": "SHORT",
+          "equity": 42.69,
+          "trades": 18,
+          "win_rate": 27.8,
+          "avg_r": -0.08,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.11%->1.84%"
+          ]
+        },
+        {
+          "month": "2024-12",
+          "side": "LONG",
+          "equity": 47.74,
+          "trades": 15,
+          "win_rate": 28.6,
+          "avg_r": -0.081,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "side": "SHORT",
+          "equity": 48.69,
+          "trades": 16,
+          "win_rate": 31.2,
+          "avg_r": 0.031,
+          "top_mistake": "LOW_VOL_CHOP_WHIPSAW",
+          "changes": [
+            "TP 2.40->2.70R",
+            "minADX 0.0->2.5"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S20_MetaFundamentalEnsemble": {
+      "family": "MetaAI",
+      "metrics": {
+        "trades": 181,
+        "trades_per_month": 3.09,
+        "final_equity": 46.26,
+        "return_pct": -7.47,
+        "win_rate_pct": 29.28,
+        "non_scratch_wr_pct": 30.32,
+        "scratch_trades": 26,
+        "realized_rr": 2.42,
+        "profit_factor": 0.96,
+        "expectancy_r": 0.031,
+        "t_stat": 0.28,
+        "max_dd_pct": 24.15,
+        "total_fees": 4.01,
+        "total_funding": 0.93,
+        "long_pnl": -1.39,
+        "short_pnl": -2.34,
+        "long_trades": 83,
+        "short_trades": 98
+      },
+      "is_metrics": {
+        "trades": 116,
+        "trades_per_month": 3.05,
+        "final_equity": 45.01,
+        "return_pct": -9.98,
+        "win_rate_pct": 28.45,
+        "non_scratch_wr_pct": 30.61,
+        "scratch_trades": 18,
+        "realized_rr": 2.45,
+        "profit_factor": 0.92,
+        "expectancy_r": 0.044,
+        "t_stat": 0.32,
+        "max_dd_pct": 24.15,
+        "total_fees": 2.32,
+        "total_funding": 0.86,
+        "long_pnl": -1.42,
+        "short_pnl": -3.56,
+        "long_trades": 59,
+        "short_trades": 57
+      },
+      "oos_metrics": {
+        "trades": 65,
+        "trades_per_month": 3.18,
+        "final_equity": 46.26,
+        "return_pct": 2.78,
+        "win_rate_pct": 30.77,
+        "non_scratch_wr_pct": 29.82,
+        "scratch_trades": 8,
+        "realized_rr": 2.38,
+        "profit_factor": 1.03,
+        "expectancy_r": 0.008,
+        "t_stat": 0.04,
+        "max_dd_pct": 21.09,
+        "total_fees": 1.69,
+        "total_funding": 0.07,
+        "long_pnl": 0.03,
+        "short_pnl": 1.22,
+        "long_trades": 24,
+        "short_trades": 41
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.0,
+        "tp_rr": 3.15,
+        "risk_pct": 0.0205,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.8,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.3,
+          "risk_pct": 0.0229,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.0,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0182,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.8,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 59,
+        "rls_updates_short": 57,
+        "rls_updates": 116,
+        "rls_weights_long": {
+          "bias": -0.2346,
+          "rsi_norm": 0.13312,
+          "adx_norm": -0.20476,
+          "atr_rank_norm": 0.05519,
+          "vol_z": -0.39857,
+          "trend_align": 0.38838,
+          "htf_align": -0.33628,
+          "btc_align": 0.27141,
+          "dist_ema": 0.3566,
+          "wick_adv_norm": -0.1237,
+          "funding_contrarian": -0.03106,
+          "basis_contrarian": 0.10184,
+          "fng_contrarian": 0.51928,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.30383,
+          "rsi_norm": -0.45517,
+          "adx_norm": 0.0085,
+          "atr_rank_norm": 0.39254,
+          "vol_z": 0.37192,
+          "trend_align": 0.0165,
+          "htf_align": -0.19143,
+          "btc_align": 0.27958,
+          "dist_ema": -0.22686,
+          "wick_adv_norm": -0.20755,
+          "funding_contrarian": 0.24678,
+          "basis_contrarian": -0.77889,
+          "fng_contrarian": -0.18494,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [
+          {
+            "hour_utc": 4,
+            "trades": 15,
+            "loss_rate_pct": 80.0
+          },
+          {
+            "hour_utc": 16,
+            "trades": 16,
+            "loss_rate_pct": 81.2
+          }
+        ],
+        "veto_count": 199,
+        "oos_veto_count": 136,
+        "probe_count": 11,
+        "peak_equity": 49.95
+      },
+      "evolution_log": [
+        {
+          "month": "2022-06",
+          "side": "SHORT",
+          "equity": 46.99,
+          "trades": 15,
+          "win_rate": 35.7,
+          "avg_r": 0.325,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.47%"
+          ]
+        },
+        {
+          "month": "2022-08",
+          "side": "LONG",
+          "equity": 46.03,
+          "trades": 15,
+          "win_rate": 23.1,
+          "avg_r": -0.226,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "SHORT",
+          "equity": 45.99,
+          "trades": 16,
+          "win_rate": 23.1,
+          "avg_r": -0.147,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.47%->2.09%"
+          ]
+        },
+        {
+          "month": "2023-04",
+          "side": "LONG",
+          "equity": 44.44,
+          "trades": 16,
+          "win_rate": 33.3,
+          "avg_r": 0.14,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "TP 3.00->3.30R"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "SHORT",
+          "equity": 44.62,
+          "trades": 16,
+          "win_rate": 30.8,
+          "avg_r": 0.0,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.09%->1.82%"
+          ]
+        },
+        {
+          "month": "2024-02",
+          "side": "LONG",
+          "equity": 44.73,
+          "trades": 17,
+          "win_rate": 50.0,
+          "avg_r": 0.388,
+          "top_mistake": "LOW_VOL_CHOP_WHIPSAW",
+          "changes": [
+            "Risk 1.90%->2.29%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S01_FundingSqueezeContrarian": {
+      "family": "Fundamental",
+      "metrics": {
+        "trades": 108,
+        "trades_per_month": 1.85,
+        "final_equity": 44.24,
+        "return_pct": -11.52,
+        "win_rate_pct": 33.33,
+        "non_scratch_wr_pct": 29.7,
+        "scratch_trades": 7,
+        "realized_rr": 2.18,
+        "profit_factor": 0.9,
+        "expectancy_r": -0.051,
+        "t_stat": -0.36,
+        "max_dd_pct": 26.39,
+        "total_fees": 2.45,
+        "total_funding": -0.8,
+        "long_pnl": -13.17,
+        "short_pnl": 7.41,
+        "long_trades": 50,
+        "short_trades": 58
+      },
+      "is_metrics": {
+        "trades": 86,
+        "trades_per_month": 2.26,
+        "final_equity": 43.76,
+        "return_pct": -12.48,
+        "win_rate_pct": 32.56,
+        "non_scratch_wr_pct": 28.75,
+        "scratch_trades": 6,
+        "realized_rr": 2.17,
+        "profit_factor": 0.87,
+        "expectancy_r": -0.082,
+        "t_stat": -0.52,
+        "max_dd_pct": 26.39,
+        "total_fees": 2.08,
+        "total_funding": -0.76,
+        "long_pnl": -11.2,
+        "short_pnl": 4.96,
+        "long_trades": 43,
+        "short_trades": 43
+      },
+      "oos_metrics": {
+        "trades": 22,
+        "trades_per_month": 1.08,
+        "final_equity": 44.24,
+        "return_pct": 1.1,
+        "win_rate_pct": 36.36,
+        "non_scratch_wr_pct": 33.33,
+        "scratch_trades": 1,
+        "realized_rr": 2.2,
+        "profit_factor": 1.05,
+        "expectancy_r": 0.068,
+        "t_stat": 0.2,
+        "max_dd_pct": 7.49,
+        "total_fees": 0.37,
+        "total_funding": -0.04,
+        "long_pnl": -1.97,
+        "short_pnl": 2.45,
+        "long_trades": 7,
+        "short_trades": 15
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.9,
+        "tp_rr": 3.0,
+        "risk_pct": 0.0221,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.71,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 3.0,
+          "risk_pct": 0.022,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 3.0,
+          "risk_pct": 0.0223,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 43,
+        "rls_updates_short": 43,
+        "rls_updates": 86,
+        "rls_weights_long": {
+          "bias": -0.25757,
+          "rsi_norm": 0.15821,
+          "adx_norm": 0.12107,
+          "atr_rank_norm": -0.00835,
+          "vol_z": 0.22378,
+          "trend_align": -0.06384,
+          "htf_align": 0.1122,
+          "btc_align": -0.0698,
+          "dist_ema": -0.28529,
+          "wick_adv_norm": 0.35077,
+          "funding_contrarian": -0.0871,
+          "basis_contrarian": -0.16958,
+          "fng_contrarian": 0.17295,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.09628,
+          "rsi_norm": -0.09684,
+          "adx_norm": -0.20173,
+          "atr_rank_norm": -0.54121,
+          "vol_z": -0.59322,
+          "trend_align": -0.6474,
+          "htf_align": 0.20236,
+          "btc_align": -0.00335,
+          "dist_ema": -0.2356,
+          "wick_adv_norm": 0.02657,
+          "funding_contrarian": -0.31115,
+          "basis_contrarian": 0.34934,
+          "fng_contrarian": 0.00088,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "LONG",
+            "regime": "TREND_UP",
+            "trades": 15,
+            "ewma_r": -0.613
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 8,
+            "trades": 17,
+            "loss_rate_pct": 82.4
+          },
+          {
+            "hour_utc": 12,
+            "trades": 14,
+            "loss_rate_pct": 78.6
+          }
+        ],
+        "veto_count": 699,
+        "oos_veto_count": 618,
+        "probe_count": 47,
+        "peak_equity": 53.71
+      },
+      "evolution_log": [
+        {
+          "month": "2022-04",
+          "side": "LONG",
+          "equity": 39.8,
+          "trades": 15,
+          "win_rate": 7.1,
+          "avg_r": -0.751,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2022-12",
+          "side": "SHORT",
+          "equity": 52.9,
+          "trades": 15,
+          "win_rate": 40.0,
+          "avg_r": 0.382,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2023-06",
+          "side": "SHORT",
+          "equity": 52.54,
+          "trades": 15,
+          "win_rate": 38.5,
+          "avg_r": 0.114,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.50%->2.23%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S11_ContrarianExhaustionFade": {
+      "family": "Contrarian",
+      "metrics": {
+        "trades": 67,
+        "trades_per_month": 1.15,
+        "final_equity": 43.82,
+        "return_pct": -12.37,
+        "win_rate_pct": 34.33,
+        "non_scratch_wr_pct": 30.16,
+        "scratch_trades": 4,
+        "realized_rr": 2.17,
+        "profit_factor": 0.84,
+        "expectancy_r": -0.042,
+        "t_stat": -0.23,
+        "max_dd_pct": 24.49,
+        "total_fees": 1.66,
+        "total_funding": -0.34,
+        "long_pnl": -3.12,
+        "short_pnl": -3.07,
+        "long_trades": 28,
+        "short_trades": 39
+      },
+      "is_metrics": {
+        "trades": 61,
+        "trades_per_month": 1.6,
+        "final_equity": 43.43,
+        "return_pct": -13.14,
+        "win_rate_pct": 34.43,
+        "non_scratch_wr_pct": 29.82,
+        "scratch_trades": 4,
+        "realized_rr": 2.14,
+        "profit_factor": 0.81,
+        "expectancy_r": -0.06,
+        "t_stat": -0.32,
+        "max_dd_pct": 24.49,
+        "total_fees": 1.48,
+        "total_funding": -0.25,
+        "long_pnl": -2.61,
+        "short_pnl": -3.96,
+        "long_trades": 27,
+        "short_trades": 34
+      },
+      "oos_metrics": {
+        "trades": 6,
+        "trades_per_month": 0.29,
+        "final_equity": 43.82,
+        "return_pct": 0.89,
+        "win_rate_pct": 33.33,
+        "non_scratch_wr_pct": 33.33,
+        "scratch_trades": 0,
+        "realized_rr": 2.43,
+        "profit_factor": 1.11,
+        "expectancy_r": 0.147,
+        "t_stat": 0.2,
+        "max_dd_pct": 5.94,
+        "total_fees": 0.18,
+        "total_funding": -0.09,
+        "long_pnl": -0.5,
+        "short_pnl": 0.89,
+        "long_trades": 1,
+        "short_trades": 5
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.7,
+        "tp_rr": 2.5,
+        "risk_pct": 0.0209,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.53,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.7,
+          "tp_rr": 2.5,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.53,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.7,
+          "tp_rr": 2.5,
+          "risk_pct": 0.0229,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.53,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 27,
+        "rls_updates_short": 34,
+        "rls_updates": 61,
+        "rls_weights_long": {
+          "bias": -0.123,
+          "rsi_norm": 0.01702,
+          "adx_norm": -0.30254,
+          "atr_rank_norm": 0.07714,
+          "vol_z": 0.00937,
+          "trend_align": -0.00612,
+          "htf_align": -0.17618,
+          "btc_align": -0.40206,
+          "dist_ema": 0.04252,
+          "wick_adv_norm": 0.09506,
+          "funding_contrarian": -0.29921,
+          "basis_contrarian": 0.314,
+          "fng_contrarian": -0.06518,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.09238,
+          "rsi_norm": -0.0703,
+          "adx_norm": -0.5732,
+          "atr_rank_norm": 0.11605,
+          "vol_z": 0.27854,
+          "trend_align": 0.40307,
+          "htf_align": -0.27094,
+          "btc_align": 0.18967,
+          "dist_ema": 0.10237,
+          "wick_adv_norm": 0.33406,
+          "funding_contrarian": 0.1516,
+          "basis_contrarian": -0.53665,
+          "fng_contrarian": -0.47096,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [],
+        "veto_count": 143,
+        "oos_veto_count": 122,
+        "probe_count": 8,
+        "peak_equity": 53.33
+      },
+      "evolution_log": [
+        {
+          "month": "2022-10",
+          "side": "LONG",
+          "equity": 47.81,
+          "trades": 16,
+          "win_rate": 30.8,
+          "avg_r": -0.077,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "SHORT",
+          "equity": 45.28,
+          "trades": 19,
+          "win_rate": 27.8,
+          "avg_r": -0.16,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2025-03",
+          "side": "SHORT",
+          "equity": 43.43,
+          "trades": 15,
+          "win_rate": 40.0,
+          "avg_r": 0.297,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 1.90%->2.29%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S03_BasisDislocationReversion": {
+      "family": "Fundamental",
+      "metrics": {
+        "trades": 101,
+        "trades_per_month": 1.73,
+        "final_equity": 38.09,
+        "return_pct": -23.82,
+        "win_rate_pct": 28.71,
+        "non_scratch_wr_pct": 27.37,
+        "scratch_trades": 6,
+        "realized_rr": 2.3,
+        "profit_factor": 0.77,
+        "expectancy_r": -0.092,
+        "t_stat": -0.62,
+        "max_dd_pct": 35.36,
+        "total_fees": 1.87,
+        "total_funding": -0.6,
+        "long_pnl": -6.76,
+        "short_pnl": -5.15,
+        "long_trades": 44,
+        "short_trades": 57
+      },
+      "is_metrics": {
+        "trades": 84,
+        "trades_per_month": 2.21,
+        "final_equity": 38.89,
+        "return_pct": -22.23,
+        "win_rate_pct": 28.57,
+        "non_scratch_wr_pct": 26.58,
+        "scratch_trades": 5,
+        "realized_rr": 2.39,
+        "profit_factor": 0.75,
+        "expectancy_r": -0.095,
+        "t_stat": -0.58,
+        "max_dd_pct": 35.36,
+        "total_fees": 1.43,
+        "total_funding": -0.59,
+        "long_pnl": -7.14,
+        "short_pnl": -3.98,
+        "long_trades": 34,
+        "short_trades": 50
+      },
+      "oos_metrics": {
+        "trades": 17,
+        "trades_per_month": 0.83,
+        "final_equity": 38.09,
+        "return_pct": -2.05,
+        "win_rate_pct": 29.41,
+        "non_scratch_wr_pct": 31.25,
+        "scratch_trades": 1,
+        "realized_rr": 1.95,
+        "profit_factor": 0.9,
+        "expectancy_r": -0.08,
+        "t_stat": -0.23,
+        "max_dd_pct": 8.13,
+        "total_fees": 0.44,
+        "total_funding": -0.01,
+        "long_pnl": 0.38,
+        "short_pnl": -1.17,
+        "long_trades": 10,
+        "short_trades": 7
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.8,
+        "tp_rr": 2.7,
+        "risk_pct": 0.019,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.62,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.8,
+          "tp_rr": 2.7,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.62,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.8,
+          "tp_rr": 2.7,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.62,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 34,
+        "rls_updates_short": 50,
+        "rls_updates": 84,
+        "rls_weights_long": {
+          "bias": -0.16017,
+          "rsi_norm": -0.29732,
+          "adx_norm": -0.26875,
+          "atr_rank_norm": -0.06718,
+          "vol_z": -0.47856,
+          "trend_align": 0.15015,
+          "htf_align": 0.12282,
+          "btc_align": -0.06597,
+          "dist_ema": -0.18466,
+          "wick_adv_norm": 0.15768,
+          "funding_contrarian": 0.12721,
+          "basis_contrarian": -0.26559,
+          "fng_contrarian": 0.20101,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.04797,
+          "rsi_norm": -0.18729,
+          "adx_norm": -0.23687,
+          "atr_rank_norm": -0.31371,
+          "vol_z": 0.33222,
+          "trend_align": -0.24787,
+          "htf_align": -0.13798,
+          "btc_align": 0.23439,
+          "dist_ema": 0.0082,
+          "wick_adv_norm": 0.24615,
+          "funding_contrarian": -0.37808,
+          "basis_contrarian": 0.21244,
+          "fng_contrarian": 0.13335,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 14,
+            "ewma_r": -0.404
+          }
+        ],
+        "penalized_hours": [],
+        "veto_count": 199,
+        "oos_veto_count": 124,
+        "probe_count": 11,
+        "peak_equity": 53.0
+      },
+      "evolution_log": [
+        {
+          "month": "2022-09",
+          "side": "LONG",
+          "equity": 42.04,
+          "trades": 17,
+          "win_rate": 21.4,
+          "avg_r": -0.239,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2022-09",
+          "side": "SHORT",
+          "equity": 42.04,
+          "trades": 15,
+          "win_rate": 26.7,
+          "avg_r": -0.132,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2024-03",
+          "side": "SHORT",
+          "equity": 38.81,
+          "trades": 15,
+          "win_rate": 20.0,
+          "avg_r": -0.351,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S16_CompositeScoreTrend": {
+      "family": "MultiFactor",
+      "metrics": {
+        "trades": 189,
+        "trades_per_month": 3.23,
+        "final_equity": 36.4,
+        "return_pct": -27.19,
+        "win_rate_pct": 29.1,
+        "non_scratch_wr_pct": 30.29,
+        "scratch_trades": 14,
+        "realized_rr": 2.19,
+        "profit_factor": 0.86,
+        "expectancy_r": -0.034,
+        "t_stat": -0.31,
+        "max_dd_pct": 44.02,
+        "total_fees": 3.09,
+        "total_funding": 0.58,
+        "long_pnl": -17.54,
+        "short_pnl": 3.95,
+        "long_trades": 119,
+        "short_trades": 70
+      },
+      "is_metrics": {
+        "trades": 132,
+        "trades_per_month": 3.47,
+        "final_equity": 39.2,
+        "return_pct": -21.61,
+        "win_rate_pct": 29.55,
+        "non_scratch_wr_pct": 30.65,
+        "scratch_trades": 8,
+        "realized_rr": 2.17,
+        "profit_factor": 0.86,
+        "expectancy_r": -0.028,
+        "t_stat": -0.21,
+        "max_dd_pct": 34.99,
+        "total_fees": 2.26,
+        "total_funding": 0.41,
+        "long_pnl": -12.81,
+        "short_pnl": 2.01,
+        "long_trades": 72,
+        "short_trades": 60
+      },
+      "oos_metrics": {
+        "trades": 57,
+        "trades_per_month": 2.79,
+        "final_equity": 36.4,
+        "return_pct": -7.12,
+        "win_rate_pct": 28.07,
+        "non_scratch_wr_pct": 29.41,
+        "scratch_trades": 6,
+        "realized_rr": 2.23,
+        "profit_factor": 0.86,
+        "expectancy_r": -0.048,
+        "t_stat": -0.24,
+        "max_dd_pct": 20.04,
+        "total_fees": 0.83,
+        "total_funding": 0.17,
+        "long_pnl": -4.73,
+        "short_pnl": 1.94,
+        "long_trades": 47,
+        "short_trades": 10
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.175,
+        "tp_rr": 3.1,
+        "risk_pct": 0.0204,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.955,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.25,
+          "tp_rr": 3.1,
+          "risk_pct": 0.0196,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 2.02,
+          "min_adx": 0.0,
+          "block_counter_btc": false
+        },
+        "short": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.1,
+          "risk_pct": 0.0211,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 72,
+        "rls_updates_short": 60,
+        "rls_updates": 132,
+        "rls_weights_long": {
+          "bias": -0.47822,
+          "rsi_norm": 0.22959,
+          "adx_norm": -0.36077,
+          "atr_rank_norm": -0.15147,
+          "vol_z": 0.20031,
+          "trend_align": 0.36539,
+          "htf_align": -0.0267,
+          "btc_align": 0.21124,
+          "dist_ema": -0.08856,
+          "wick_adv_norm": 0.37971,
+          "funding_contrarian": 0.40143,
+          "basis_contrarian": 0.27044,
+          "fng_contrarian": 0.31965,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.43644,
+          "rsi_norm": -0.06392,
+          "adx_norm": -0.11349,
+          "atr_rank_norm": 0.03279,
+          "vol_z": 0.59699,
+          "trend_align": -0.15712,
+          "htf_align": -0.26433,
+          "btc_align": -0.3289,
+          "dist_ema": 0.1635,
+          "wick_adv_norm": -0.07415,
+          "funding_contrarian": -0.0796,
+          "basis_contrarian": 0.06253,
+          "fng_contrarian": -0.80975,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 28,
+            "ewma_r": -0.264
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 4,
+            "trades": 16,
+            "loss_rate_pct": 93.8
+          }
+        ],
+        "veto_count": 442,
+        "oos_veto_count": 410,
+        "probe_count": 27,
+        "peak_equity": 60.13
+      },
+      "evolution_log": [
+        {
+          "month": "2022-06",
+          "side": "SHORT",
+          "equity": 54.33,
+          "trades": 18,
+          "win_rate": 44.4,
+          "avg_r": 0.572,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->2.50%"
+          ]
+        },
+        {
+          "month": "2022-07",
+          "side": "LONG",
+          "equity": 49.71,
+          "trades": 18,
+          "win_rate": 18.8,
+          "avg_r": -0.384,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-03",
+          "side": "LONG",
+          "equity": 46.37,
+          "trades": 16,
+          "win_rate": 35.7,
+          "avg_r": 0.098,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "SL 2.10->2.25xATR"
+          ]
+        },
+        {
+          "month": "2023-03",
+          "side": "SHORT",
+          "equity": 46.37,
+          "trades": 19,
+          "win_rate": 25.0,
+          "avg_r": -0.117,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.50%->2.11%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "SHORT",
+          "equity": 42.07,
+          "trades": 15,
+          "win_rate": 13.3,
+          "avg_r": -0.641,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2024-01",
+          "side": "LONG",
+          "equity": 45.88,
+          "trades": 17,
+          "win_rate": 52.9,
+          "avg_r": 0.712,
+          "top_mistake": "BAD_TIMING_OR_SL_TIGHT",
+          "changes": [
+            "BTC_FILTER OFF",
+            "Risk 1.90%->2.29%"
+          ]
+        },
+        {
+          "month": "2024-08",
+          "side": "LONG",
+          "equity": 42.32,
+          "trades": 15,
+          "win_rate": 28.6,
+          "avg_r": -0.179,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.29%->1.96%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S02_FearGreedContrarianTrend": {
+      "family": "Fundamental",
+      "metrics": {
+        "trades": 47,
+        "trades_per_month": 0.8,
+        "final_equity": 35.62,
+        "return_pct": -28.76,
+        "win_rate_pct": 21.28,
+        "non_scratch_wr_pct": 20.45,
+        "scratch_trades": 3,
+        "realized_rr": 2.1,
+        "profit_factor": 0.5,
+        "expectancy_r": -0.348,
+        "t_stat": -1.8,
+        "max_dd_pct": 35.68,
+        "total_fees": 0.86,
+        "total_funding": -0.35,
+        "long_pnl": -7.58,
+        "short_pnl": -6.8,
+        "long_trades": 29,
+        "short_trades": 18
+      },
+      "is_metrics": {
+        "trades": 36,
+        "trades_per_month": 0.95,
+        "final_equity": 37.4,
+        "return_pct": -25.19,
+        "win_rate_pct": 19.44,
+        "non_scratch_wr_pct": 17.65,
+        "scratch_trades": 2,
+        "realized_rr": 2.41,
+        "profit_factor": 0.49,
+        "expectancy_r": -0.38,
+        "t_stat": -1.65,
+        "max_dd_pct": 34.49,
+        "total_fees": 0.65,
+        "total_funding": -0.39,
+        "long_pnl": -5.8,
+        "short_pnl": -6.8,
+        "long_trades": 18,
+        "short_trades": 18
+      },
+      "oos_metrics": {
+        "trades": 11,
+        "trades_per_month": 0.54,
+        "final_equity": 35.62,
+        "return_pct": -4.77,
+        "win_rate_pct": 27.27,
+        "non_scratch_wr_pct": 30.0,
+        "scratch_trades": 1,
+        "realized_rr": 1.47,
+        "profit_factor": 0.59,
+        "expectancy_r": -0.246,
+        "t_stat": -0.68,
+        "max_dd_pct": 12.04,
+        "total_fees": 0.21,
+        "total_funding": 0.04,
+        "long_pnl": -1.78,
+        "short_pnl": 0.0,
+        "long_trades": 11,
+        "short_trades": 0
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 2.1,
+        "tp_rr": 3.2,
+        "risk_pct": 0.0205,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.89,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.2,
+          "risk_pct": 0.019,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 2.1,
+          "tp_rr": 3.2,
+          "risk_pct": 0.022,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.89,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 18,
+        "rls_updates_short": 18,
+        "rls_updates": 36,
+        "rls_weights_long": {
+          "bias": 0.08984,
+          "rsi_norm": 0.03399,
+          "adx_norm": 0.00128,
+          "atr_rank_norm": -0.75549,
+          "vol_z": -0.4422,
+          "trend_align": 0.1011,
+          "htf_align": -0.34455,
+          "btc_align": 0.37662,
+          "dist_ema": 0.33345,
+          "wick_adv_norm": -0.13717,
+          "funding_contrarian": -0.0145,
+          "basis_contrarian": 0.06102,
+          "fng_contrarian": 8e-05,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": -0.13631,
+          "rsi_norm": -0.03231,
+          "adx_norm": 0.24077,
+          "atr_rank_norm": 0.1988,
+          "vol_z": -0.28723,
+          "trend_align": 0.24229,
+          "htf_align": 0.59028,
+          "btc_align": -0.4237,
+          "dist_ema": 0.07364,
+          "wick_adv_norm": 0.00126,
+          "funding_contrarian": -0.13908,
+          "basis_contrarian": -0.16163,
+          "fng_contrarian": 0.07373,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [],
+        "penalized_hours": [
+          {
+            "hour_utc": 12,
+            "trades": 13,
+            "loss_rate_pct": 84.6
+          }
+        ],
+        "veto_count": 157,
+        "oos_veto_count": 161,
+        "probe_count": 9,
+        "peak_equity": 55.05
+      },
+      "evolution_log": [
+        {
+          "month": "2022-05",
+          "side": "LONG",
+          "equity": 44.62,
+          "trades": 17,
+          "win_rate": 18.8,
+          "avg_r": -0.231,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2024-05",
+          "side": "SHORT",
+          "equity": 37.5,
+          "trades": 15,
+          "win_rate": 14.3,
+          "avg_r": -0.657,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    },
+    "S14_PairsRatioReversion": {
+      "family": "CrossAsset",
+      "metrics": {
+        "trades": 95,
+        "trades_per_month": 1.62,
+        "final_equity": 34.56,
+        "return_pct": -30.88,
+        "win_rate_pct": 27.37,
+        "non_scratch_wr_pct": 23.86,
+        "scratch_trades": 7,
+        "realized_rr": 2.42,
+        "profit_factor": 0.7,
+        "expectancy_r": -0.172,
+        "t_stat": -1.17,
+        "max_dd_pct": 35.7,
+        "total_fees": 1.51,
+        "total_funding": -0.62,
+        "long_pnl": -11.12,
+        "short_pnl": -4.32,
+        "long_trades": 31,
+        "short_trades": 64
+      },
+      "is_metrics": {
+        "trades": 86,
+        "trades_per_month": 2.26,
+        "final_equity": 34.55,
+        "return_pct": -30.9,
+        "win_rate_pct": 26.74,
+        "non_scratch_wr_pct": 23.75,
+        "scratch_trades": 6,
+        "realized_rr": 2.42,
+        "profit_factor": 0.69,
+        "expectancy_r": -0.176,
+        "t_stat": -1.14,
+        "max_dd_pct": 34.83,
+        "total_fees": 1.44,
+        "total_funding": -0.59,
+        "long_pnl": -11.66,
+        "short_pnl": -3.62,
+        "long_trades": 29,
+        "short_trades": 57
+      },
+      "oos_metrics": {
+        "trades": 9,
+        "trades_per_month": 0.44,
+        "final_equity": 34.56,
+        "return_pct": 0.03,
+        "win_rate_pct": 33.33,
+        "non_scratch_wr_pct": 25.0,
+        "scratch_trades": 1,
+        "realized_rr": 2.45,
+        "profit_factor": 0.93,
+        "expectancy_r": -0.125,
+        "t_stat": -0.25,
+        "max_dd_pct": 5.4,
+        "total_fees": 0.07,
+        "total_funding": -0.03,
+        "long_pnl": 0.55,
+        "short_pnl": -0.7,
+        "long_trades": 2,
+        "short_trades": 7
+      },
+      "busted": false,
+      "bust_date": "",
+      "ai_state": {
+        "sl_atr_mult": 1.9,
+        "tp_rr": 2.5,
+        "risk_pct": 0.0192,
+        "be_trigger_r": 1.75,
+        "trail_start_r": 2.4,
+        "trail_atr_mult": 1.71,
+        "min_adx": 0.0,
+        "block_counter_btc": true,
+        "long": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 2.5,
+          "risk_pct": 0.022,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "short": {
+          "sl_atr_mult": 1.9,
+          "tp_rr": 2.5,
+          "risk_pct": 0.0163,
+          "be_trigger_r": 1.75,
+          "trail_start_r": 2.4,
+          "trail_atr_mult": 1.71,
+          "min_adx": 0.0,
+          "block_counter_btc": true
+        },
+        "feature_names": [
+          "bias",
+          "rsi_norm",
+          "adx_norm",
+          "atr_rank_norm",
+          "vol_z",
+          "trend_align",
+          "htf_align",
+          "btc_align",
+          "dist_ema",
+          "wick_adv_norm",
+          "funding_contrarian",
+          "basis_contrarian",
+          "fng_contrarian",
+          "news_align"
+        ],
+        "rls_updates_long": 29,
+        "rls_updates_short": 57,
+        "rls_updates": 86,
+        "rls_weights_long": {
+          "bias": -0.26062,
+          "rsi_norm": 0.22026,
+          "adx_norm": -0.06964,
+          "atr_rank_norm": 0.0278,
+          "vol_z": 0.57145,
+          "trend_align": -0.05596,
+          "htf_align": -0.11092,
+          "btc_align": -0.09386,
+          "dist_ema": 0.2446,
+          "wick_adv_norm": 0.15392,
+          "funding_contrarian": -0.22693,
+          "basis_contrarian": -0.11152,
+          "fng_contrarian": 0.0889,
+          "news_align": 0.0
+        },
+        "rls_weights_short": {
+          "bias": 0.00716,
+          "rsi_norm": 0.33799,
+          "adx_norm": 0.37249,
+          "atr_rank_norm": -0.22604,
+          "vol_z": -0.71355,
+          "trend_align": -0.16639,
+          "htf_align": 0.08297,
+          "btc_align": -0.00402,
+          "dist_ema": 0.27346,
+          "wick_adv_norm": 0.38534,
+          "funding_contrarian": 0.95026,
+          "basis_contrarian": 0.20947,
+          "fng_contrarian": 0.10677,
+          "news_align": 0.0
+        },
+        "blocked_regimes": [
+          {
+            "side": "SHORT",
+            "regime": "TREND_DOWN",
+            "trades": 14,
+            "ewma_r": -0.295
+          },
+          {
+            "side": "LONG",
+            "regime": "TREND_DOWN",
+            "trades": 18,
+            "ewma_r": -0.483
+          }
+        ],
+        "penalized_hours": [
+          {
+            "hour_utc": 12,
+            "trades": 12,
+            "loss_rate_pct": 83.3
+          }
+        ],
+        "veto_count": 641,
+        "oos_veto_count": 602,
+        "probe_count": 39,
+        "peak_equity": 51.56
+      },
+      "evolution_log": [
+        {
+          "month": "2022-10",
+          "side": "LONG",
+          "equity": 46.71,
+          "trades": 16,
+          "win_rate": 14.3,
+          "avg_r": -0.432,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON"
+          ]
+        },
+        {
+          "month": "2023-01",
+          "side": "SHORT",
+          "equity": 37.45,
+          "trades": 15,
+          "win_rate": 20.0,
+          "avg_r": -0.329,
+          "top_mistake": "CONTRARIAN_FNG_FIGHT",
+          "changes": [
+            "Risk 2.20%->1.90%"
+          ]
+        },
+        {
+          "month": "2023-10",
+          "side": "SHORT",
+          "equity": 37.48,
+          "trades": 18,
+          "win_rate": 33.3,
+          "avg_r": 0.086,
+          "top_mistake": "BTC_LEADER_DIVERGENCE",
+          "changes": [
+            "BTC_FILTER ON",
+            "Risk 1.90%->1.63%"
+          ]
+        }
+      ],
+      "monte_carlo": {}
+    }
+  }
+}
