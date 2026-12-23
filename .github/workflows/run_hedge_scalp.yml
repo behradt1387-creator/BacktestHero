@@ -1,0 +1,94 @@
+name: BTC 5Y 1m Hedge Scalp Backtest (20x)
+
+on:
+  workflow_dispatch:
+    inputs:
+      months:
+        description: "Lookback months (60 = 5 years)"
+        required: false
+        default: "60"
+        type: string
+      leverage:
+        description: "Leverage"
+        required: false
+        default: "20"
+        type: string
+      tp_lev_pct:
+        description: "Leveraged TP %"
+        required: false
+        default: "5"
+        type: string
+      sl_lev_pct:
+        description: "Leveraged SL %"
+        required: false
+        default: "15"
+        type: string
+      capital:
+        description: "Initial capital (USD)"
+        required: false
+        default: "50"
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  hedge_backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify script exists
+        run: |
+          if [ ! -f hedge_scalp_backtest.py ]; then
+            echo "::error::hedge_scalp_backtest.py not found in repo root!"
+            exit 1
+          fi
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install numpy pandas requests
+
+      - name: Get UTC date for cache key
+        id: cache_date
+        run: echo "date=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+
+      - name: Cache 1m BTCUSDT Binance Vision data
+        uses: actions/cache@v4
+        with:
+          path: hedge_cache
+          key: hedge-1m-${{ runner.os }}-${{ github.event.inputs.months || '60' }}m-${{ steps.cache_date.outputs.date }}
+          restore-keys: |
+            hedge-1m-${{ runner.os }}-${{ github.event.inputs.months || '60' }}m-
+
+      - name: Run 5Y 1m Hedge Scalp Backtest
+        shell: bash
+        run: |
+          mkdir -p reports hedge_cache
+          python hedge_scalp_backtest.py \
+            --symbol "BTCUSDT" \
+            --months "${{ github.event.inputs.months || '60' }}" \
+            --capital "${{ github.event.inputs.capital || '50' }}" \
+            --leverage "${{ github.event.inputs.leverage || '20' }}" \
+            --tp-lev-pct "${{ github.event.inputs.tp_lev_pct || '5' }}" \
+            --sl-lev-pct "${{ github.event.inputs.sl_lev_pct || '15' }}" \
+            --cache-dir hedge_cache \
+            --report-path reports/hedge_scalp_report.md
+          cat reports/hedge_scalp_report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Upload report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hedge-scalp-report
+          path: reports/hedge_scalp_report.md
+          if-no-files-found: warn
