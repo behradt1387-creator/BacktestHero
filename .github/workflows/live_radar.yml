@@ -1,0 +1,77 @@
+name: Live Market Radar & News Archiver
+
+on:
+  schedule:
+    - cron: "7 * * * *"   # Every hour at :07 UTC
+  workflow_dispatch:
+    inputs:
+      notify_always:
+        description: "Force Telegram summary even without shock alert"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: live-radar-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run Live Radar
+        env:
+          SYMBOLS: "BTCUSDT,ETHUSDT,SOLUSDT"
+          NEWS_CSV_PATH: "data_cache/news_sentiment.csv"
+          CACHE_DIR: "data_cache"
+          REPORT_DIR: "reports"
+          MAX_HISTORY_ROWS: "20000"
+          MAX_NEWS_ROWS: "30000"
+          NOTIFY_ALWAYS: ${{ github.event.inputs.notify_always || 'false' }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python live_radar.py
+
+      - name: Commit updated radar archives
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f data_cache/news_sentiment.csv data_cache/orderbook_history.csv data_cache/live_indicators_history.csv reports/live_radar_latest.json reports/live_radar_report.md
+          if git diff --cached --quiet; then
+            echo "No new radar data to commit."
+            exit 0
+          fi
+          git commit -m "chore(radar): update news, orderbook & live indicators [skip ci]"
+          git pull --rebase --autostash origin "${{ github.ref_name }}"
+          git push origin "HEAD:${{ github.ref_name }}"
+
+      - name: Upload latest radar snapshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-radar-latest
+          path: |
+            reports/live_radar_latest.json
+            reports/live_radar_report.md
+            data_cache/news_sentiment.csv
+            data_cache/orderbook_history.csv
+            data_cache/live_indicators_history.csv
+          if-no-files-found: warn
