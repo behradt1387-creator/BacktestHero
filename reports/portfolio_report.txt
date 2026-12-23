@@ -1,0 +1,14 @@
+[DATA] Loaded BTCUSDT (fut) from cache (10,948 bars)
+[DATA] Loaded ETHUSDT (fut) from cache (10,948 bars)
+[DATA] Loaded SOLUSDT (fut) from cache (10,918 bars)
+[DATA] Aligned 10,918 shared bars | Funding={'BTCUSDT': 'binance_vision (5,426 prints, 100% cov)', 'ETHUSDT': 'binance_vision (5,426 prints, 100% cov)', 'SOLUSDT': 'binance_vision (5,501 prints, 100% cov)'} | FNG=cache(alternative.me) (100% cov)
+[POOL] Found 6/7 target strategies: ['S13_KalmanHTFRegime', 'S10_NewsOrShockBreakout', 'S19_VolatilityRegimeSniper', 'S12_BTCLedAltRotation', 'S15_FVGInstitutionalImpulse', 'S05_SuperTrendFundingFilter']
+
+Scenario                   |     Eq($) |    Mo% |   PF |   ExpR |   DD% |   Tr |  Skp |    OOS% | OOS_PF
+----------------------------------------------------------------------------------------------------------
+S12_Only_Base_2%_Taker     |     75.09 |  +0.70 | 1.17 | +0.164 |  31.9 |  219 |  495 |    +4.8 |   1.22
+POOL7_2%_Taker_Bin26       |    105.10 |  +1.28 | 1.12 | +0.120 |  36.9 |  563 |  625 |   -12.0 |   0.89
+POOL7_3.5%_Taker_Bin26     |    195.15 |  +2.35 | 1.11 | +0.163 |  51.0 |  726 |  154 |   +25.9 |   1.08
+POOL7_5%_Taker_Bin26       |    420.66 |  +3.71 | 1.08 | +0.168 |  64.8 |  756 |   53 |   +21.5 |   1.04
+POOL7_3.5%_Maker_LowMN     |    296.23 |  +3.09 | 1.12 | +0.186 |  52.5 |  772 |    0 |   +21.7 |   1.07
+POOL7_5%_Maker_LowMN       |    523.40 |  +4.09 | 1.10 | +0.186 |  63.4 |  772 |    0 |   +31.1 |   1.06

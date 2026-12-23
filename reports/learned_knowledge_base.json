@@ -5,7 +5,7 @@
     "oos_start_date": "2025-04-09",
     "initial_capital": 50.0,
     "bust_threshold": 10.0,
-    "elapsed_sec": 35.6,
+    "elapsed_sec": 24.5,
     "data_audit": {
       "ohlcv_sources": {
         "BTCUSDT": "binance_vision_futures",
