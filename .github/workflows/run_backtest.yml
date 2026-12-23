@@ -1,0 +1,94 @@
+name: AI Crypto Evolution Backtest
+
+on:
+  workflow_dispatch:
+    inputs:
+      timeframe:
+        description: "Candle timeframe (1h recommended, or 4h)"
+        required: false
+        default: "1h"
+        type: choice
+        options: ["1h", "4h"]
+      years:
+        description: "Years of historical data"
+        required: false
+        default: "5"
+      initial_capital:
+        description: "Initial capital per strategy ($)"
+        required: false
+        default: "50"
+      bust_threshold:
+        description: "Bust threshold ($)"
+        required: false
+        default: "10"
+      max_leverage:
+        description: "Max isolated leverage"
+        required: false
+        default: "6"
+      commit_report:
+        description: "Commit generated reports back to repo?"
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: "0 3 * * 1" # Every Monday at 03:00 UTC
+
+permissions:
+  contents: write
+
+jobs:
+  evolve-and-backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Restore historical OHLCV cache
+        uses: actions/cache@v4
+        with:
+          path: data_cache
+          key: ohlcv-v1-${{ inputs.timeframe || '1h' }}-${{ inputs.years || '5' }}-${{ github.run_id }}
+          restore-keys: |
+            ohlcv-v1-${{ inputs.timeframe || '1h' }}-${{ inputs.years || '5' }}-
+
+      - name: Run Zero-Lookahead AI Evolution Lab
+        env:
+          SYMBOLS: "BTCUSDT,ETHUSDT,SOLUSDT"
+          TIMEFRAME: ${{ inputs.timeframe || '1h' }}
+          YEARS: ${{ inputs.years || '5' }}
+          INITIAL_CAPITAL: ${{ inputs.initial_capital || '50' }}
+          BUST_THRESHOLD: ${{ inputs.bust_threshold || '10' }}
+          MAX_LEVERAGE: ${{ inputs.max_leverage || '6' }}
+          # Optional plug-in for LLM monthly reflection (safe if unset)
+          ENABLE_LLM: ${{ secrets.LLM_API_KEY != '' && 'true' || 'false' }}
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
+          LLM_MODEL: ${{ secrets.LLM_MODEL }}
+        run: python main.py
+
+      - name: Upload Report & Charts Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ai-trading-report-${{ github.run_number }}
+          path: reports/
+          retention-days: 30
+
+      - name: Commit reports back to repository (optional)
+        if: inputs.commit_report == true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add reports/
+          git diff --cached --quiet || git commit -m "Update AI backtest report (run #${{ github.run_number }})"
+          git push
