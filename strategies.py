@@ -327,7 +327,8 @@ class S20_EnsembleMetaVote(StrategyBase):
     base_tp_rr = 2.6
 
     def __init__(self, sub_strategies: List[StrategyBase]):
-        self.sub_strategies = sub_strategies
+        # Defensive snapshot prevents self-reference if caller mutates list afterwards
+        self.sub_strategies = list(sub_strategies)
 
     def generate(self, ind, symbol, warmup):
         n = len(ind["close"])
@@ -336,6 +337,8 @@ class S20_EnsembleMetaVote(StrategyBase):
         w_sum = np.zeros(n, dtype=np.float64)
 
         for strat in self.sub_strategies:
+            if strat is self or isinstance(strat, S20_EnsembleMetaVote):
+                continue
             sp = strat.generate(ind, symbol, warmup)
             sig = np.where(sp.long_sig, 1.0, np.where(sp.short_sig, -1.0, 0.0))
             # Strictly causal lagged signal return: signal[t-1] earned ret_1[t]
@@ -381,5 +384,5 @@ def build_all_strategies() -> List[StrategyBase]:
         S18_InsideBarNR7Break(),
         S19_MeanReversionPairs(),
     ]
-    base.append(S20_EnsembleMetaVote(base))
+    base.append(S20_EnsembleMetaVote(list(base)))
     return base
