@@ -70,3 +70,9 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-23 19:00:33+00:00,BTCUSDT,0.0,0,CryptoSlate,fcc9feec62c2d73d,Claude estimates just over 300 Bitcoin payments per block with a quantum backup
 2026-12-23 19:30:01+00:00,BTCUSDT,0.0,0,CryptoSlate,0d51a72d8d1b71ce,Bitcoin’s inflation selloff was twice as severe as usual despite few surprises in the data
 2026-12-23 20:01:02+00:00,BTCUSDT,-0.56,0,Decrypt,00417df62c6d6a63,The Year in Bitcoin 2026: War and Cryptography Threats Scare Investors
+2026-12-23 21:01:03+00:00,ETHUSDT,0.0,0,Decrypt,d1846852f3f208fc,The Year in Ethereum 2026: A Smaller 'Ship of Theseus' Races Quantum and AI Threats
+2026-12-23 21:10:00+00:00,ETHUSDT,0.0,0,CryptoSlate,bf23a266d95f2135,Ethereum has 20% more ETH waiting to move between validators than to exit staking
+2026-12-23 21:25:11+00:00,BTCUSDT,0.36,0,BitcoinMagazine,305acfe2d3bb0919,T. Rowe Price’s Blue Macellari: Fed Pivot & Quantum Upgrade Prime Bitcoin for a 2027 Rebound
+2026-12-23 22:15:30+00:00,BTCUSDT,0.0,0,BitcoinMagazine,29a132c7982f3356,"Tether’s USDT Launches on the Bitcoin Network | Viktor Ihnatiuk, UTEXO"
+2026-12-23 23:15:20+00:00,BTCUSDT,0.0,0,BitcoinMagazine,9b596bc005d0c9f1,"Allen Helm: Bitcoin Treasury Company 2027 Outlook | MSTR, ASST, MTPLF"
+2026-12-24 01:00:50+00:00,ALL,-1.0,1,CryptoSlate,2053226d98a46775,Drift hack lawsuit tests whether Circle had a legal duty to freeze stolen funds
