@@ -107,7 +107,19 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-24 22:40:48+00:00,ETHUSDT,0.0,0,CryptoSlate,e0e61e90a3afb5ad,Grayscale’s Ethereum ETF needs nearly twice its staking yield to keep up with ETH inflation
 2026-12-24 23:50:54+00:00,BTCUSDT,0.0,0,CryptoSlate,7c54d1965eea211d,Bitcoin’s $9.5 billion Christmas options expiry may be the wrong thing to worry about
 2026-12-25 06:12:21+00:00,BTCUSDT,0.0,0,CoinDesk,a1bd58fa5e879d90,"Bitcoin jumps above $50,000 as oil slides and tech stocks bounce"
+2026-12-25 06:12:21+00:00,BTCUSDT,0.0,0,CoinDesk,bdbb5801a7852a6d,"Bitcoin jumps above $50,000 in Christmas trading as risk aversion eases"
 2026-12-25 06:45:19+00:00,BTCUSDT,-0.72,0,CoinDesk,073d273cfb506667,"China moves to ban building, selling and even storing bitcoin mining machines"
 2026-12-25 08:44:07+00:00,BTCUSDT,-0.96,0,Cointelegraph,4b1480f4d1d4642e,"Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows"
 2026-12-25 09:37:58+00:00,ALL,0.36,0,CoinDesk,e1325acc60614a1f,Cardano asks ADA voters to update its constitution ahead of a major upgrade
 2026-12-25 09:42:25+00:00,BTCUSDT,0.32,0,Cointelegraph,fc663a95d6e898cf,Bitcoin taps $50K for first time in 2 weeks as Santa rally holds
+2026-12-25 12:30:00+00:00,BTCUSDT,-1.0,0,CoinDesk,fd2dc69446a86375,Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients
+2026-12-25 13:30:13+00:00,BTCUSDT,0.0,0,CryptoSlate,fbbcaae3eb704ca3,Michael Saylor’s Bitcoin security prediction faces a billion-dollar question long before 2140
+2026-12-25 13:31:41+00:00,ALL,-0.96,1,Cointelegraph,20398e0b71cf18a7,"Coinbase confirms exploit on Christmas, says user funds safe"
+2026-12-25 14:00:05+00:00,BTCUSDT,0.0,0,BitcoinMagazine,9882c3b984764ead,Bitcoin: The Fed Stole Christmas
+2026-12-25 14:24:30+00:00,ALL,-0.96,1,CoinDesk,420fb197100fec00,Coinbase exploited for more than $80 million through deposit-processing bug
+2026-12-25 15:00:00+00:00,ALL,-1.0,1,CoinDesk,60da5eddabce5c4d,It’s time to update the store-of-value definition in the age of AI and hacking
+2026-12-25 15:00:50+00:00,BTCUSDT,0.0,0,CryptoSlate,d2b6023e6e4c5787,"Bitcoin’s Christmas rebound above $50,000 brings $56,500 into focus"
+2026-12-25 16:01:04+00:00,ALL,-1.0,1,Decrypt,ee881c759d618cf5,The Year in AI Security 2026: The Machines Start Hacking on Their Own
+2026-12-25 16:04:58+00:00,BTCUSDT,-0.56,0,Cointelegraph,949e961632239ba7,"Bitcoin taps $50K, but Glassnode warns the market bottom may not be in"
+2026-12-25 17:00:00+00:00,BTCUSDT,0.0,0,CoinDesk,8344b96367af285b,"Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company"
+2026-12-25 17:30:19+00:00,BTCUSDT,0.0,0,CryptoSlate,67d11bb405215958,Bitcoin could cut its quantum exposure by 27% without touching its oldest coins

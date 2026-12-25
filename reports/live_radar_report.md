@@ -1,34 +1,34 @@
-# گزارش لحظه‌ای رادار بازار (2026-12-25 10:11:24+00:00)
+# گزارش لحظه‌ای رادار بازار (2026-12-25 17:37:22+00:00)
 
 ## ۱. شاخص‌های کلان و آنچین
 - **ترس و طمع (Fear & Greed):** `15.0` (Extreme Fear)
-- **دامیننس BTC / ETH:** `54.69%` / `10.55%` | **تغییر مارکت‌کپ ۲۴ساعت:** `0.0%`
+- **دامیننس BTC / ETH:** `54.54%` / `10.53%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-3.27%`
 - **کارمزد سریع ممپول BTC:** `1.0 sat/vB`
-- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `5` | **کل آرشیو:** `112`
-- **احساسات کلان اخبار:** `-0.274` | **پرچم شوک:** `NO`
+- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `12` | **کل آرشیو:** `124`
+- **احساسات کلان اخبار:** `-0.767` | **پرچم شوک:** `⚠️ YES`
 
 ## ۲. ماتریس شاخص‌های زنده مشتقات و جریان سفارش
 
 | ارز | منبع | قیمت ($) | ۲۴h% | فاندینگ % | بیسیس % | OI Δ24h% | L/S | Taker Buy | OB Imb20 | اسپرد bps | اخبار | امتیاز رادار |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | okx_swap | 50372.0 | 4.3977 | +0.0022% | -0.0314 | None | 1.58 | None | -0.8285 | 0.0199 | -0.188 | **-18.4** |
-| `ETHUSDT` | okx_swap | 1597.12 | 1.6911 | -0.0049% | -0.0563 | None | 1.87 | None | -0.4924 | 0.0626 | -0.052 | **-15.6** |
-| `SOLUSDT` | okx_swap | 62.09 | 2.6451 | +0.0087% | -0.0644 | None | 2.86 | None | 0.0422 | 1.611 | -0.082 | **-3.6** |
+| `BTCUSDT` | okx_swap | 49365.1 | -0.7086 | +0.0030% | -0.0551 | None | 1.45 | None | -0.4178 | 0.0203 | -0.353 | **-14.5** |
+| `ETHUSDT` | okx_swap | 1569.01 | -0.8023 | +0.0006% | -0.0631 | None | 1.93 | None | -0.3503 | 0.0637 | -0.206 | **-16.7** |
+| `SOLUSDT` | okx_swap | 60.84 | -0.9282 | -0.0023% | -0.0657 | None | 2.9 | None | 0.0508 | 1.6435 | -0.230 | **-1.8** |
 
 ## ۳. خلاصه دیوارهای اردر بوک (Top 20)
 
 | ارز | Bid Top20 ($) | Ask Top20 ($) | Imb Top5 | Imb Top20 | Micro Skew bps | Wall Ratio |
 |---|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | 6902321.59 | 73611404.64 | -0.7795 | -0.8285 | -0.0077 | 0.1244 |
-| `ETHUSDT` | 5203721.87 | 15297655.23 | 0.133 | -0.4924 | 0.0032 | 0.4207 |
-| `SOLUSDT` | 2133800.46 | 1960983.52 | 0.1479 | 0.0422 | -0.0036 | 1.0411 |
+| `BTCUSDT` | 22173376.9 | 53999698.21 | -0.4703 | -0.4178 | -0.0048 | 0.3602 |
+| `ETHUSDT` | 3506832.74 | 7287886.63 | -0.3829 | -0.3503 | -0.0123 | 0.4434 |
+| `SOLUSDT` | 2441720.04 | 2205462.62 | -0.2052 | 0.0508 | -0.7283 | 1.1125 |
 
 ## ۴. تیترهای مهم اخیر (۴۸ ساعت گذشته)
-- 🟢 [BTCUSDT | +0.32 | 0.5h | Cointelegraph] Bitcoin taps $50K for first time in 2 weeks as Santa rally holds
-- 🟢 [ALL | +0.36 | 0.6h | CoinDesk] Cardano asks ADA voters to update its constitution ahead of a major upgrade
-- 🔴 [BTCUSDT | -0.96 | 1.5h | Cointelegraph] Bitcoin ETFs draw $282M on Christmas Eve, reversing weekly outflows
-- 🔴 [BTCUSDT | -0.72 | 3.4h | CoinDesk] China moves to ban building, selling and even storing bitcoin mining machines
-- 🔴 [ALL | -0.72 | 16.2h | Cointelegraph] AI advances put banks’ quantum security plans on a 2027 fast track: Danny Ryan
-- ⚠️ [ALL | -0.52 | 16.7h | Cointelegraph] Butter Network urges users to revoke token approvals as exploit losses top $3 million
-- ⚠️ [ALL | -1.00 | 17.2h | CryptoSlate] Evernode plans to shut down after hack and warns against buying EVR
-- 🟢 [BTCUSDT | +0.32 | 17.8h | Cointelegraph] Bitcoin nears $50K as global tensions ease, but Christmas rally faces risks
+- 🔴 [BTCUSDT | -0.56 | 1.5h | Cointelegraph] Bitcoin taps $50K, but Glassnode warns the market bottom may not be in
+- ⚠️ [ALL | -1.00 | 1.6h | Decrypt] The Year in AI Security 2026: The Machines Start Hacking on Their Own
+- ⚠️ [ALL | -1.00 | 2.6h | CoinDesk] It’s time to update the store-of-value definition in the age of AI and hacking
+- ⚠️ [ALL | -0.96 | 3.2h | CoinDesk] Coinbase exploited for more than $80 million through deposit-processing bug
+- ⚠️ [ALL | -0.96 | 4.1h | Cointelegraph] Coinbase confirms exploit on Christmas, says user funds safe
+- 🔴 [BTCUSDT | -1.00 | 5.1h | CoinDesk] Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients
+- 🟢 [BTCUSDT | +0.32 | 7.9h | Cointelegraph] Bitcoin taps $50K for first time in 2 weeks as Santa rally holds
+- 🟢 [ALL | +0.36 | 8.0h | CoinDesk] Cardano asks ADA voters to update its constitution ahead of a major upgrade
