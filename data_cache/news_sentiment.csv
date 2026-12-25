@@ -123,3 +123,6 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-25 16:04:58+00:00,BTCUSDT,-0.56,0,Cointelegraph,949e961632239ba7,"Bitcoin taps $50K, but Glassnode warns the market bottom may not be in"
 2026-12-25 17:00:00+00:00,BTCUSDT,0.0,0,CoinDesk,8344b96367af285b,"Inside Venice, bitcoin pioneer Erik Voorhees’ $1 billion private AI company"
 2026-12-25 17:30:19+00:00,BTCUSDT,0.0,0,CryptoSlate,67d11bb405215958,Bitcoin could cut its quantum exposure by 27% without touching its oldest coins
+2026-12-25 18:00:00+00:00,BTCUSDT,0.0,0,Cointelegraph,0c8af27a0f8428e2,"Bitcoin went mainstream, but can it stay revolutionary?"
+2026-12-25 19:00:16+00:00,ALL,-0.96,1,CryptoSlate,d2f281ba16b98a0f,Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
+2026-12-25 21:50:46+00:00,ETHUSDT,0.0,0,Cointelegraph,6fb7840eb5c05798,Lido operator Launchnodes to exit Ethereum validators following security breach
