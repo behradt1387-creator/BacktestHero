@@ -1,34 +1,34 @@
-# گزارش لحظه‌ای رادار بازار (2026-12-26 09:41:54+00:00)
+# گزارش لحظه‌ای رادار بازار (2026-12-26 16:13:13+00:00)
 
 ## ۱. شاخص‌های کلان و آنچین
 - **ترس و طمع (Fear & Greed):** `15.0` (Extreme Fear)
-- **دامیننس BTC / ETH:** `55.26%` / `10.73%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-5.74%`
+- **دامیننس BTC / ETH:** `55.35%` / `10.74%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-4.53%`
 - **کارمزد سریع ممپول BTC:** `1.0 sat/vB`
-- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `0` | **کل آرشیو:** `128`
-- **احساسات کلان اخبار:** `-0.804` | **پرچم شوک:** `NO`
+- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `6` | **کل آرشیو:** `134`
+- **احساسات کلان اخبار:** `-0.826` | **پرچم شوک:** `NO`
 
 ## ۲. ماتریس شاخص‌های زنده مشتقات و جریان سفارش
 
 | ارز | منبع | قیمت ($) | ۲۴h% | فاندینگ % | بیسیس % | OI Δ24h% | L/S | Taker Buy | OB Imb20 | اسپرد bps | اخبار | امتیاز رادار |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | okx_swap | 48981.5 | -2.4937 | -0.0018% | -0.0488 | None | 1.57 | None | 0.5656 | 0.0204 | -0.336 | **+20.4** |
-| `ETHUSDT` | okx_swap | 1564.85 | -1.9745 | -0.0028% | -0.0549 | None | 2.23 | None | -0.0443 | 0.0639 | -0.241 | **-5.3** |
-| `SOLUSDT` | okx_swap | 59.95 | -3.5709 | -0.0007% | -0.0667 | None | 3.07 | None | 0.0675 | 1.6682 | -0.241 | **-2.1** |
+| `BTCUSDT` | okx_swap | 49321.8 | -0.1585 | +0.0013% | -0.0529 | None | 1.54 | None | 0.7152 | 0.0203 | -0.246 | **+21.6** |
+| `ETHUSDT` | okx_swap | 1574.21 | 0.0318 | -0.0008% | -0.0552 | None | 2.05 | None | 0.0955 | 0.0635 | -0.248 | **-1.2** |
+| `SOLUSDT` | okx_swap | 59.94 | -1.641 | -0.0071% | -0.0834 | None | 3.01 | None | 0.0304 | 1.6685 | -0.248 | **-1.0** |
 
 ## ۳. خلاصه دیوارهای اردر بوک (Top 20)
 
 | ارز | Bid Top20 ($) | Ask Top20 ($) | Imb Top5 | Imb Top20 | Micro Skew bps | Wall Ratio |
 |---|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | 89622037.52 | 24865484.73 | 0.5638 | 0.5656 | 0.0058 | 3.5863 |
-| `ETHUSDT` | 4101988.97 | 4482647.16 | -0.029 | -0.0443 | -0.0005 | 0.9672 |
-| `SOLUSDT` | 2997915.01 | 2618987.78 | 0.3052 | 0.0675 | 0.2198 | 0.9381 |
+| `BTCUSDT` | 73847158.81 | 12262456.69 | 0.4864 | 0.7152 | 0.0052 | 3.1336 |
+| `ETHUSDT` | 9411809.96 | 7771638.37 | 0.4735 | 0.0955 | 0.0017 | 1.3592 |
+| `SOLUSDT` | 3156839.94 | 2970373.43 | -0.0626 | 0.0304 | 0.1631 | 0.9228 |
 
 ## ۴. تیترهای مهم اخیر (۴۸ ساعت گذشته)
-- ⚠️ [ALL | -0.96 | 14.7h | CryptoSlate] Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
-- 🔴 [BTCUSDT | -0.56 | 17.6h | Cointelegraph] Bitcoin taps $50K, but Glassnode warns the market bottom may not be in
-- ⚠️ [ALL | -1.00 | 17.7h | Decrypt] The Year in AI Security 2026: The Machines Start Hacking on Their Own
-- ⚠️ [ALL | -1.00 | 18.7h | CoinDesk] It’s time to update the store-of-value definition in the age of AI and hacking
-- ⚠️ [ALL | -0.96 | 19.3h | CoinDesk] Coinbase exploited for more than $80 million through deposit-processing bug
-- ⚠️ [ALL | -0.96 | 20.2h | Cointelegraph] Coinbase confirms exploit on Christmas, says user funds safe
-- 🔴 [BTCUSDT | -1.00 | 21.2h | CoinDesk] Sanctioned Russian banking giant Sberbank rolls out bitcoin trading to all clients
-- 🟢 [BTCUSDT | +0.32 | 24.0h | Cointelegraph] Bitcoin taps $50K for first time in 2 weeks as Santa rally holds
+- 🔴 [BTCUSDT | -0.56 | 3.1h | CryptoSlate] Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses
+- 🟢 [BTCUSDT | +1.00 | 4.2h | CryptoSlate] Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT
+- ⚠️ [ALL | -0.96 | 21.2h | CryptoSlate] Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
+- 🔴 [BTCUSDT | -0.56 | 24.1h | Cointelegraph] Bitcoin taps $50K, but Glassnode warns the market bottom may not be in
+- ⚠️ [ALL | -1.00 | 24.2h | Decrypt] The Year in AI Security 2026: The Machines Start Hacking on Their Own
+- ⚠️ [ALL | -1.00 | 25.2h | CoinDesk] It’s time to update the store-of-value definition in the age of AI and hacking
+- ⚠️ [ALL | -0.96 | 25.8h | CoinDesk] Coinbase exploited for more than $80 million through deposit-processing bug
+- ⚠️ [ALL | -0.96 | 26.7h | Cointelegraph] Coinbase confirms exploit on Christmas, says user funds safe

@@ -127,3 +127,9 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-25 19:00:16+00:00,ALL,-0.96,1,CryptoSlate,d2f281ba16b98a0f,Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
 2026-12-25 21:50:46+00:00,ETHUSDT,0.0,0,Cointelegraph,6fb7840eb5c05798,Lido operator Launchnodes to exit Ethereum validators following security breach
 2026-12-26 02:00:00+00:00,BTCUSDT,0.0,0,CoinDesk,64b4ff6cc61b72d8,Japan’s biggest power company sold its bitcoin miner business. An onsen may give it a second life.
+2026-12-26 10:45:38+00:00,BTCUSDT,0.0,0,CryptoSlate,8cd1dc544af88fd5,BlackRock controls nearly nine out of every ten dollars traded in Bitcoin ETFs overnight
+2026-12-26 12:00:31+00:00,BTCUSDT,1.0,0,CryptoSlate,f65cd1e98e77ece5,Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT
+2026-12-26 12:30:00+00:00,BTCUSDT,0.0,0,CoinDesk,169fa7e4b7ba5214,AI models built to catch bitcoin criminals look far better on paper than they are
+2026-12-26 13:06:15+00:00,BTCUSDT,-0.56,0,CryptoSlate,70b455a1b9921771,"Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses"
+2026-12-26 14:06:51+00:00,BTCUSDT,0.0,0,CryptoSlate,1671134db69ae159,Firms clearing CME Bitcoin futures must fund weekend trades by New Year’s Eve
+2026-12-26 15:06:44+00:00,BTCUSDT,0.0,0,CryptoSlate,dc46adaca8cf1f45,Crypto’s biggest buyback tokens all beat Bitcoin in 2026 but most still lost money
