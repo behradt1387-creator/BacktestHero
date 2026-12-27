@@ -1,34 +1,34 @@
-# گزارش لحظه‌ای رادار بازار (2026-12-26 20:45:30+00:00)
+# گزارش لحظه‌ای رادار بازار (2026-12-27 00:33:08+00:00)
 
 ## ۱. شاخص‌های کلان و آنچین
-- **ترس و طمع (Fear & Greed):** `15.0` (Extreme Fear)
-- **دامیننس BTC / ETH:** `55.35%` / `10.75%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-4.43%`
+- **ترس و طمع (Fear & Greed):** `16.0` (Extreme Fear)
+- **دامیننس BTC / ETH:** `55.34%` / `10.77%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-5.13%`
 - **کارمزد سریع ممپول BTC:** `1.0 sat/vB`
-- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `4` | **کل آرشیو:** `138`
+- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `0` | **کل آرشیو:** `138`
 - **احساسات کلان اخبار:** `-0.747` | **پرچم شوک:** `NO`
 
 ## ۲. ماتریس شاخص‌های زنده مشتقات و جریان سفارش
 
 | ارز | منبع | قیمت ($) | ۲۴h% | فاندینگ % | بیسیس % | OI Δ24h% | L/S | Taker Buy | OB Imb20 | اسپرد bps | اخبار | امتیاز رادار |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | okx_swap | 49418.8 | 0.0624 | +0.0003% | -0.0538 | None | 1.54 | None | 0.4493 | 0.0202 | -0.190 | **+19.3** |
-| `ETHUSDT` | okx_swap | 1579.6 | 0.3156 | +0.0012% | -0.05 | None | 2.04 | None | 0.0953 | 0.0633 | -0.224 | **-1.5** |
-| `SOLUSDT` | okx_swap | 60.23 | -1.1002 | -0.0075% | -0.083 | None | 3.04 | None | -0.0669 | 1.6604 | -0.224 | **-3.9** |
+| `BTCUSDT` | okx_swap | 49419.7 | -1.0062 | +0.0027% | -0.0431 | None | 1.51 | None | -0.6939 | 0.0202 | -0.190 | **-17.8** |
+| `ETHUSDT` | okx_swap | 1581.5 | -0.4131 | -0.0008% | -0.0588 | None | 2.0 | None | -0.1424 | 0.0632 | -0.224 | **-9.9** |
+| `SOLUSDT` | okx_swap | 60.02 | -2.12 | -0.0054% | -0.0666 | None | 3.02 | None | 0.1383 | 1.666 | -0.224 | **+2.1** |
 
 ## ۳. خلاصه دیوارهای اردر بوک (Top 20)
 
 | ارز | Bid Top20 ($) | Ask Top20 ($) | Imb Top5 | Imb Top20 | Micro Skew bps | Wall Ratio |
 |---|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | 57419044.24 | 21820013.39 | 0.2119 | 0.4493 | 0.002 | 1.4888 |
-| `ETHUSDT` | 6205294.19 | 5125272.1 | 0.6176 | 0.0953 | 0.0206 | 3.419 |
-| `SOLUSDT` | 2742687.82 | 3135707.54 | -0.0376 | -0.0669 | 0.6972 | 0.9733 |
+| `BTCUSDT` | 7208355.55 | 39892194.12 | -0.692 | -0.6939 | -0.0069 | 0.1877 |
+| `ETHUSDT` | 5253556.37 | 6998189.22 | -0.3954 | -0.1424 | -0.0085 | 0.576 |
+| `SOLUSDT` | 3119976.68 | 2361958.5 | 0.2888 | 0.1383 | 0.6578 | 0.734 |
 
 ## ۴. تیترهای مهم اخیر (۴۸ ساعت گذشته)
-- 🔴 [ALL | -0.72 | 2.3h | CryptoSlate] Why cashing out the same Tether stablecoin could pay you $30,000 more if you bank in the right place
-- 🟢 [BTCUSDT | +0.32 | 3.3h | CoinDesk] Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds
-- 🔴 [ALL | -0.72 | 3.7h | Decrypt] The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1
-- 🔴 [BTCUSDT | -0.56 | 7.7h | CryptoSlate] Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses
-- 🟢 [BTCUSDT | +1.00 | 8.7h | CryptoSlate] Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT
-- ⚠️ [ALL | -0.96 | 25.8h | CryptoSlate] Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
-- 🔴 [BTCUSDT | -0.56 | 28.7h | Cointelegraph] Bitcoin taps $50K, but Glassnode warns the market bottom may not be in
-- ⚠️ [ALL | -1.00 | 28.7h | Decrypt] The Year in AI Security 2026: The Machines Start Hacking on Their Own
+- 🔴 [ALL | -0.72 | 6.0h | CryptoSlate] Why cashing out the same Tether stablecoin could pay you $30,000 more if you bank in the right place
+- 🟢 [BTCUSDT | +0.32 | 7.1h | CoinDesk] Bitcoin’s 'Santa rally' reputation is mostly a myth, an 11-year review finds
+- 🔴 [ALL | -0.72 | 7.5h | Decrypt] The Year in XRP 2026: Ripple Becomes a Bank as XRP Breaks Below $1
+- 🔴 [BTCUSDT | -0.56 | 11.4h | CryptoSlate] Bitcoin rose toward $50,000, yet long-term holders recorded $212 million in net losses
+- 🟢 [BTCUSDT | +1.00 | 12.5h | CryptoSlate] Bitcoin ETF inflows return with record short interest hanging over BlackRock’s IBIT
+- ⚠️ [ALL | -0.96 | 29.5h | CryptoSlate] Coinbase suffers $85 million Christmas Day exploit as crypto thefts approach $9 billion in 2026
+- 🔴 [BTCUSDT | -0.56 | 32.5h | Cointelegraph] Bitcoin taps $50K, but Glassnode warns the market bottom may not be in
+- ⚠️ [ALL | -1.00 | 32.5h | Decrypt] The Year in AI Security 2026: The Machines Start Hacking on Their Own
