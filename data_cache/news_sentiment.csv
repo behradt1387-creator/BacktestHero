@@ -144,3 +144,8 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-27 17:51:14+00:00,BTCUSDT,0.0,0,CryptoSlate,6413e912ff6e2f14,"Why $50,625 mattered more than $50,000 for Bitcoin shorts on Sunday"
 2026-12-27 19:04:49+00:00,ALL,0.4,0,CryptoSlate,dc1a2b70cba1142d,One OpenAI agent wrote a love letter to check its math and another proposed marriage
 2026-12-27 20:04:16+00:00,BTCUSDT,0.0,0,CryptoSlate,fff35720068c7cac,Nine major altcoins rallied during Christmas week but Bitcoin beat seven of them
+2026-12-28 01:41:23+00:00,BTCUSDT,-0.64,1,Cointelegraph,b6d3f95952044557,"Coinbase’s Christmas exploit, Bitcoin’s Santa rally: Hodler’s Digest"
+2026-12-28 03:28:24+00:00,BTCUSDT,0.32,0,Cointelegraph,15ec35af627d99b1,Bitcoin slips to $48.5K as Christmas rally loses steam again
+2026-12-28 04:04:25+00:00,BTCUSDT,0.0,0,CoinDesk,1c95e5dfe0b75702,"Bitcoin slips under $48,500 as Trump clears way for China chip curbs"
+2026-12-28 04:50:19+00:00,ALL,-0.52,1,Cointelegraph,12133c472eb02a05,No ‘Merry Christmas’ for crypto as holiday hacks hit record high
+2026-12-28 05:08:50+00:00,BTCUSDT,0.0,0,CoinDesk,6303e77a838e882f,Bitcoin mining difficulty heads for its first annual decline since its 2009 launch
