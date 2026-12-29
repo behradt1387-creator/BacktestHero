@@ -165,3 +165,25 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-28 14:57:58+00:00,BTCUSDT,0.0,0,BitcoinMagazine,4c0483e53e4bac6c,"Strive (ASST) Buys 94 Bitcoin at $48,344, Lifting Holdings to 44,444 BTC"
 2026-12-28 15:40:34+00:00,ETHUSDT,0.0,0,CryptoSlate,b7a02ddbe0853aff,An empty Ethereum wallet could still give an old app access to your next Dai deposit
 2026-12-28 16:03:41+00:00,ALL,-0.96,1,BitcoinMagazine,4ce5d09be7c491e5,"Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals"
+2026-12-28 16:22:15+00:00,BTCUSDT,0.0,0,Decrypt,5db0a731c0ef6398,"Michael Saylor’s Strategy Raises $300 Million, Buys Zero Bitcoin"
+2026-12-28 16:40:32+00:00,ETHUSDT,0.0,0,CryptoSlate,0b43f210c858c17f,Solana apps earned more than Ethereum apps in Christmas week even as users paid $8 million less
+2026-12-28 16:40:32+00:00,SOLUSDT,0.0,0,CryptoSlate,dcef95eee08b18e9,Solana apps earned more than Ethereum apps in Christmas week even as users paid $8 million less
+2026-12-28 16:43:29+00:00,BTCUSDT,0.0,0,Cointelegraph,a41f9be0a83360c3,Bitcoin holds near $48.5K as US strikes on Cuba weigh on stocks
+2026-12-28 16:57:19+00:00,BTCUSDT,0.0,0,BitcoinMagazine,dfdc63007c1ff137,"The Global Issue: The Trust Protocol, How Kibera Is Building a Bitcoin Economy Meant to Outlive Its Founders"
+2026-12-28 16:58:01+00:00,BTCUSDT,0.0,0,Decrypt,fd07ca442198a708,"Mt. Gox Wallets Move $1.66 Billion in Bitcoin, Nearly Emptying the Defunct Exchange's Stash"
+2026-12-28 17:30:23+00:00,BTCUSDT,0.0,0,BitcoinMagazine,7e708d032888cbb4,Todd Ault: The Quantum Scare Is a “Hit Job” on Bitcoin
+2026-12-28 17:36:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,01dba21956b97759,"Bitcoin Mining Difficulty Falls 5.94% to 126.67 Trillion, Locking In Its First Annual Decline on Record"
+2026-12-28 17:40:36+00:00,BTCUSDT,0.0,0,CryptoSlate,0d801be9fbb02e45,Why the IRS can count a Bitcoin futures gain before you close the trade
+2026-12-28 17:50:47+00:00,BTCUSDT,0.0,0,Decrypt,ebb5b314f0d5f95f,"Trump Drops Bombs on Cuba, Bitcoin Drops Below $48,000"
+2026-12-28 18:56:30+00:00,ALL,-0.56,0,Decrypt,e7bfd997523f1e23,Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test
+2026-12-28 19:00:49+00:00,BTCUSDT,0.0,0,CryptoSlate,61421800dd15da6b,Bitcoin mining difficulty ends the year lower for the first time as miners struggle to cover power costs
+2026-12-28 19:17:10+00:00,BTCUSDT,0.0,0,Cointelegraph,8efd105edb1d3ef1,"Gold faces worst year since 2013, Bitcoin braces for back-to-back annual losses"
+2026-12-28 19:40:06+00:00,ETHUSDT,0.0,0,Cointelegraph,ab208dcd5d90a566,"Ethereum L2 HPP to shut down mainnet, migrate to Base"
+2026-12-28 20:04:22+00:00,BTCUSDT,0.0,0,CryptoSlate,418c1c7f18c5c052,Strategy pauses Bitcoin purchases after eight weeks and buys back $243 million of preferred stock
+2026-12-28 20:29:52+00:00,ALL,-0.56,0,Decrypt,0b90d53bcb9c1417,China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules
+2026-12-28 20:30:22+00:00,BTCUSDT,0.0,0,CryptoSlate,bcdf9d0ee89fdebf,How losses on less than half of Bitcoin can erase gains across the rest
+2026-12-28 20:56:12+00:00,ETHUSDT,-0.96,1,Cointelegraph,3de66c8bf5daf969,Aave approves up to $63M to settle Kelp exploit debt on Ethereum
+2026-12-28 21:00:50+00:00,SOLUSDT,0.0,0,CryptoSlate,a536ba9957811503,Coinbase closes third Solana transfer alert since Christmas Day
+2026-12-28 23:00:15+00:00,BTCUSDT,1.0,0,CryptoSlate,d185733b93da568d,One day of Zcash ETF net inflows beat a whole Christmas week for Bitcoin ETFs
+2026-12-29 00:20:45+00:00,ETHUSDT,0.0,0,Cointelegraph,3445d9d52c7fba9c,Aave proposal seeks to accelerate $477M leveraged ETH unwind
+2026-12-29 00:30:31+00:00,BTCUSDT,0.0,0,CryptoSlate,9c981ba50fbb2d21,Bitcoin holders could pay twice to solve a problem they never face
