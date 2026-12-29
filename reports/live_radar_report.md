@@ -1,34 +1,34 @@
-# گزارش لحظه‌ای رادار بازار (2026-12-29 08:04:17+00:00)
+# گزارش لحظه‌ای رادار بازار (2026-12-29 16:25:57+00:00)
 
 ## ۱. شاخص‌های کلان و آنچین
 - **ترس و طمع (Fear & Greed):** `12.0` (Extreme Fear)
-- **دامیننس BTC / ETH:** `55.22%` / `10.77%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-2.45%`
-- **کارمزد سریع ممپول BTC:** `None sat/vB`
-- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `8` | **کل آرشیو:** `196`
-- **احساسات کلان اخبار:** `-0.393` | **پرچم شوک:** `⚠️ YES`
+- **دامیننس BTC / ETH:** `54.15%` / `10.54%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-3.31%`
+- **کارمزد سریع ممپول BTC:** `2.0 sat/vB`
+- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `17` | **کل آرشیو:** `213`
+- **احساسات کلان اخبار:** `-0.255` | **پرچم شوک:** `⚠️ YES`
 
 ## ۲. ماتریس شاخص‌های زنده مشتقات و جریان سفارش
 
 | ارز | منبع | قیمت ($) | ۲۴h% | فاندینگ % | بیسیس % | OI Δ24h% | L/S | Taker Buy | OB Imb20 | اسپرد bps | اخبار | امتیاز رادار |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | okx_swap | 48447.0 | 0.9956 | +0.0013% | -0.0506 | None | 1.67 | None | -0.7166 | 0.0206 | -0.067 | **-17.2** |
-| `ETHUSDT` | okx_swap | 1551.21 | 1.3863 | +0.0008% | -0.0451 | None | 2.09 | None | -0.3488 | 0.0645 | -0.217 | **-17.2** |
-| `SOLUSDT` | okx_swap | 59.55 | 1.882 | +0.0100% | -0.0504 | None | 2.97 | None | 0.0464 | 1.6788 | -0.118 | **-4.7** |
+| `BTCUSDT` | okx_swap | 48139.6 | -0.3556 | +0.0052% | -0.0401 | None | 1.9 | None | 0.8729 | 0.0208 | -0.069 | **+17.3** |
+| `ETHUSDT` | okx_swap | 1542.12 | 0.473 | +0.0039% | -0.0331 | None | 2.6 | None | -0.7448 | 0.0648 | -0.173 | **-25.0** |
+| `SOLUSDT` | okx_swap | 59.6 | 1.7412 | +0.0100% | -0.0503 | None | 3.01 | None | 0.1707 | 1.6774 | -0.077 | **+0.6** |
 
 ## ۳. خلاصه دیوارهای اردر بوک (Top 20)
 
 | ارز | Bid Top20 ($) | Ask Top20 ($) | Imb Top5 | Imb Top20 | Micro Skew bps | Wall Ratio |
 |---|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | 18723581.11 | 113396190.64 | -0.5923 | -0.7166 | -0.006 | 0.2653 |
-| `ETHUSDT` | 2417611.53 | 5007419.77 | -0.1897 | -0.3488 | -0.0062 | 0.6752 |
-| `SOLUSDT` | 2692067.0 | 2453287.7 | 0.1251 | 0.0464 | 0.5802 | 1.2278 |
+| `BTCUSDT` | 77911945.29 | 5288482.37 | 0.9411 | 0.8729 | 0.0097 | 21.955 |
+| `ETHUSDT` | 1076579.84 | 7361501.53 | -0.8389 | -0.7448 | -0.0271 | 0.0897 |
+| `SOLUSDT` | 3204291.61 | 2269625.93 | 0.4322 | 0.1707 | 0.8375 | 0.9742 |
 
 ## ۴. تیترهای مهم اخیر (۴۸ ساعت گذشته)
-- ⚠️ [ALL | -1.00 | 3.1h | Cointelegraph] Coinbase hacker began prepping 19 months before attack: BitOK
-- 🟢 [BTCUSDT | +0.36 | 3.2h | CoinDesk] Bitcoin's quantum upgrade needs wallet rules, and now it has a draft
-- 🟢 [ALL | +0.40 | 3.4h | CryptoSlate] OpenAI’s coding agents expose a blind spot in how companies measure AI adoption
-- 🟢 [BTCUSDT | +1.00 | 9.1h | CryptoSlate] One day of Zcash ETF net inflows beat a whole Christmas week for Bitcoin ETFs
-- ⚠️ [ETHUSDT | -0.96 | 11.1h | Cointelegraph] Aave approves up to $63M to settle Kelp exploit debt on Ethereum
-- 🔴 [ALL | -0.56 | 11.6h | Decrypt] China Takes First Step Toward Sweeping AI Law With New Safety and Liability Rules
-- 🔴 [ALL | -0.56 | 13.1h | Decrypt] Users Find 'Spyware' in Claude Desktop. Anthropic Calls It a Test
-- ⚠️ [ALL | -0.96 | 16.0h | BitcoinMagazine] Coinbase (COIN) Confirms Christmas Day Exploit of Its Corporate Cash Through a Deposit Bug, as Trackers Count $86 Million in Withdrawals
+- 🟢 [ALL | +0.36 | 0.8h | CoinDesk] Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers
+- 🔴 [BTCUSDT | -0.56 | 2.7h | Cointelegraph] Metaplanet invests in Japanese fintech Nudge, plans Bitcoin rewards card
+- 🟢 [BTCUSDT | +0.32 | 3.2h | BitcoinMagazine] Kazakhstan Launches First Strategic Bitcoin Mining Project to Feed $700 Million State Crypto Reserve
+- 🔴 [ALL | -0.56 | 3.4h | BitcoinMagazine] North Korea Steals Record $6.96 Billion in Crypto in 2026, South Korean Intelligence Warns
+- 🟢 [BTCUSDT | +0.32 | 3.5h | CoinDesk] Kazakhstan starts adding locally mined bitcoin to state crypto reserve
+- 🟢 [ALL | +0.28 | 3.8h | BitcoinMagazine] Nomura (NMR) Agrees to Sell Laser Digital to Marex (MRX) as Both Firms Seek a Partnership
+- 🟢 [BTCUSDT | +0.32 | 4.2h | Cointelegraph] Kazakhstan adds mined Bitcoin to crypto reserve, minister says
+- ⚠️ [ALL | -1.00 | 4.4h | Decrypt] Who Are Lazarus Group and TraderTraitor? Inside North Korea's Hacking Groups
