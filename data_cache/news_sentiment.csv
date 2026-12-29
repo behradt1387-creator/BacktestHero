@@ -212,3 +212,19 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-29 14:30:00+00:00,BTCUSDT,0.0,0,BitcoinMagazine,5006f109b104886d,"How Bitcoin-Backed Loans and SBA Loans Offer Small Businesses Different Trade-Offs on Speed, Terms and Risk"
 2026-12-29 15:25:32+00:00,BTCUSDT,0.0,0,CryptoSlate,ae6f6162f752a9e7,Bitcoin bears could predict the selloff correctly and still lose money
 2026-12-29 15:36:05+00:00,ALL,0.36,0,CoinDesk,a3d95f6e34ba02f6,Zcash unveils 'Hinoki' upgrade to further protect private payments from quantum computers
+2026-12-29 16:25:57+00:00,BTCUSDT,1.0,0,CryptoSlate,c3c22b32b66cda52,"Bitcoin ETFs drew $449 million in three trading days, but only two funds saw inflows every day"
+2026-12-29 16:34:37+00:00,ETHUSDT,0.0,0,Decrypt,ff0a70cd0a56cc1f,"Bitmine Leans on Buybacks, Yield as Ethereum Buying Streak Ends After 76 Weeks"
+2026-12-29 16:52:31+00:00,BTCUSDT,0.0,0,Cointelegraph,9767ea735475585d,Bitcoin faces $45K downside risk as US Treasury yields climb
+2026-12-29 17:25:18+00:00,SOLUSDT,0.0,0,CryptoSlate,3a68d8cf865dabf2,Solana could double from today’s price and still leave a 2025 year-end buyer underwater
+2026-12-29 17:30:20+00:00,ALL,-0.56,0,Decrypt,dce03806a0eb9039,Anthropic Admits 'Spyware' in Claude Desktop Was on Your Smartphone Too
+2026-12-29 17:41:49+00:00,BTCUSDT,-1.0,1,Cointelegraph,a77903d775d7c225,Crypto exchange Brasil Bitcoin halts operations after suspected $6.7M hack
+2026-12-29 19:11:41+00:00,ALL,0.44,0,CoinDesk,b92df84dd8496f0b,"Judge blocks U.S. approval of single-stock bets on Kalshi, Coinbase and Bitnomial"
+2026-12-29 19:15:39+00:00,ALL,-0.72,0,CryptoSlate,318f0608c827a4e5,One French bank breach accounts for 92% of $254 million in tracked bank thefts
+2026-12-29 19:16:03+00:00,BTCUSDT,0.0,0,Decrypt,8b00cd35ed206d40,One of the World's Top Bitcoin Mining Nations Is Now Mining for the State
+2026-12-29 20:34:57+00:00,ALL,-1.0,1,Decrypt,d4636b72346d6e15,FBI Investigates Hack That Stole Code From Google’s Most Powerful AI Model
+2026-12-29 20:35:54+00:00,ETHUSDT,0.0,0,Cointelegraph,8996f1705441ba40,Ethereum to pause attester slashing amid AI security concerns
+2026-12-29 21:36:03+00:00,ALL,-1.0,1,Decrypt,74a09b099ed5103f,"Coinbase Hacker Prepped for 19 Months, Stole $87 Million, Analysts Say"
+2026-12-29 21:40:52+00:00,ETHUSDT,-0.2,0,CryptoSlate,ee09d87a32ed77b3,Ethereum upgrade could leave some Lido validators without rewards for 73 days
+2026-12-29 21:59:45+00:00,SOLUSDT,-0.96,1,Cointelegraph,b91aa9a1e9da0343,"Solana lender Save to shut down after exploit, citing AI security risks"
+2026-12-29 22:09:54+00:00,ALL,-0.56,0,Cointelegraph,c329fd2c029e804c,Polygon’s $1T stablecoin year follows shift toward payments
+2026-12-29 22:12:43+00:00,BTCUSDT,0.0,0,Cointelegraph,af390d19937d3249,"Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%"
