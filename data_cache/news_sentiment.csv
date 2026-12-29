@@ -187,3 +187,11 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-28 23:00:15+00:00,BTCUSDT,1.0,0,CryptoSlate,d185733b93da568d,One day of Zcash ETF net inflows beat a whole Christmas week for Bitcoin ETFs
 2026-12-29 00:20:45+00:00,ETHUSDT,0.0,0,Cointelegraph,3445d9d52c7fba9c,Aave proposal seeks to accelerate $477M leveraged ETH unwind
 2026-12-29 00:30:31+00:00,BTCUSDT,0.0,0,CryptoSlate,9c981ba50fbb2d21,Bitcoin holders could pay twice to solve a problem they never face
+2026-12-29 01:00:01+00:00,BTCUSDT,0.0,0,CryptoSlate,d99c906000dc3f53,Bitcoin rallies 6% as active addresses hit their lowest level since 2020
+2026-12-29 03:10:43+00:00,BTCUSDT,0.0,0,CryptoSlate,da2769a5405a09f9,Bitcoin holders can trigger two EU tax reporting fields without selling a single satoshi
+2026-12-29 04:40:54+00:00,ALL,0.4,0,CryptoSlate,cb02a20e604683c9,OpenAI’s coding agents expose a blind spot in how companies measure AI adoption
+2026-12-29 04:52:00+00:00,BTCUSDT,0.36,0,CoinDesk,0510e63dcf11b148,"Bitcoin's quantum upgrade needs wallet rules, and now it has a draft"
+2026-12-29 04:57:30+00:00,ALL,-1.0,1,Cointelegraph,516987c1a03dad5a,Coinbase hacker began prepping 19 months before attack: BitOK
+2026-12-29 05:10:02+00:00,BTCUSDT,0.0,0,CoinDesk,33b5f59fc229da9e,"Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks"
+2026-12-29 05:10:02+00:00,ETHUSDT,0.0,0,CoinDesk,a2b810ca4f7cb99c,"Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks"
+2026-12-29 05:10:02+00:00,SOLUSDT,0.0,0,CoinDesk,7e45273f0acea388,"Zcash jumps 5% as bitcoin, ether and SOL climb with Asian chip stocks"
