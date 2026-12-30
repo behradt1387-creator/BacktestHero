@@ -245,3 +245,24 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-30 10:25:56+00:00,BTCUSDT,0.36,0,Cointelegraph,3ce87954c44513f4,"Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play"
 2026-12-30 10:31:01+00:00,BTCUSDT,0.44,0,CryptoSlate,a51a80bdf0287003,US judge freezes stock perpetuals approvals but leaves Kalshi’s Bitcoin contract untouched
 2026-12-30 11:31:03+00:00,ALL,-0.68,1,CryptoSlate,9ea5450fca913a6d,Brazilian crypto exchange hack exposes the limits of proof of reserves
+2026-12-30 11:44:23+00:00,BTCUSDT,0.0,0,Cointelegraph,7d6765d29569ebbc,Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto
+2026-12-30 11:55:26+00:00,ALL,-0.56,0,CoinDesk,8910254940f9f10b,"Crypto exchanges warn European users of trading, withdrawal restrictions as tax deadline looms"
+2026-12-30 12:31:34+00:00,ETHUSDT,0.0,0,CryptoSlate,5de49fe1fd630f44,"Bittensor stopped producing blocks, but one wallet kept selling Wrapped TAO on Ethereum"
+2026-12-30 13:01:01+00:00,ALL,-1.0,1,CoinDesk,8733d96a067d085c,Bittensor founder pledges to repay users after reported $36 million TAO hack
+2026-12-30 13:03:00+00:00,BTCUSDT,0.0,0,Cointelegraph,c5c655dbc2fb8037,Would Bitcoin survive a zombie apocalypse? Big Questions
+2026-12-30 13:07:52+00:00,ALL,0.44,0,Cointelegraph,2892a7ba8dca475d,US judge freezes approvals for stock perps on Coinbase and Kalshi
+2026-12-30 13:40:58+00:00,SOLUSDT,-0.96,0,CryptoSlate,448d73dc37bfe14f,21Shares shuts down Solana ETF after $100 million in net outflows
+2026-12-30 13:57:01+00:00,BTCUSDT,0.0,0,BitcoinMagazine,4431f8ad85d86573,"Bitcoin Price Holds Near $48,600 and Heads for Worst Year Since 2022 as Fed Minutes Loom"
+2026-12-30 15:00:00+00:00,ALL,-0.72,0,CryptoSlate,87a9db01e6a42aa4,"Kraken struggles to restore bank transfers across Brazil, Mexico and Argentina"
+2026-12-30 15:11:40+00:00,SOLUSDT,-1.0,1,CoinDesk,5adbc8ed0130e7e3,Coinbase says Solana deposit bug behind $87.5 million hack of corporate funds
+2026-12-30 15:59:01+00:00,BTCUSDT,0.0,0,Cointelegraph,02f26b3811289a88,Bitcoin price tests $49K as markets brace for Fed minutes
+2026-12-30 16:00:51+00:00,BTCUSDT,0.32,0,CryptoSlate,1bb19a979b69bc72,Bitcoin’s 30-minute rally beat every two-hour net move after Fed minutes this year
+2026-12-30 16:16:26+00:00,ALL,-0.96,1,BitcoinMagazine,912e134175a25418,Coinbase (COIN) Puts Christmas Exploit Loss at $87.5 Million as Security Chief Says Customers Lost Nothing
+2026-12-30 16:21:32+00:00,BTCUSDT,0.0,0,Cointelegraph,813f1785389884de,Why Coinbase may need a new clearinghouse for Bitcoin perpetuals
+2026-12-30 16:36:58+00:00,SOLUSDT,-1.0,1,Decrypt,22dda6a4beac8073,"Coinbase Confirms Christmas Day Hack Cost It $87.5 Million, Blames It on Solana Deposit Bug in Its Software"
+2026-12-30 17:00:50+00:00,BTCUSDT,0.0,0,CryptoSlate,7e62b19c0437c59a,Why a Bitcoin block with 10 fewer transactions took up over twice the space
+2026-12-30 17:01:02+00:00,ETHUSDT,0.0,0,Decrypt,460afe15b8056628,"21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs"
+2026-12-30 17:01:02+00:00,SOLUSDT,0.0,0,Decrypt,9708ae575043e823,"21Shares Is Closing Its Dogecoin, Ethereum and Solana ETFs"
+2026-12-30 18:25:50+00:00,ALL,-1.0,1,Cointelegraph,64d98d0fb65ab651,Bittensor co-founder pledges to repay users after $39M hack
+2026-12-30 18:46:04+00:00,ALL,0.4,0,Decrypt,2e69808954f1ebb2,An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude
+2026-12-30 19:09:45+00:00,ETHUSDT,0.0,0,Cointelegraph,e3f1b881f06ca785,Ethereum researcher claims AI advance that could weaken crypto wallet security
