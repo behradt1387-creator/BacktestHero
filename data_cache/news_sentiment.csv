@@ -228,3 +228,8 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-29 21:59:45+00:00,SOLUSDT,-0.96,1,Cointelegraph,b91aa9a1e9da0343,"Solana lender Save to shut down after exploit, citing AI security risks"
 2026-12-29 22:09:54+00:00,ALL,-0.56,0,Cointelegraph,c329fd2c029e804c,Polygon’s $1T stablecoin year follows shift toward payments
 2026-12-29 22:12:43+00:00,BTCUSDT,0.0,0,Cointelegraph,af390d19937d3249,"Strategy adds 2,500 BTC, but Bitcoin holdings per share fall 5%"
+2026-12-30 00:10:12+00:00,BTCUSDT,-0.96,0,CryptoSlate,b5913229b17d54ca,Aave proposal could expose $139.6 million Ethereum staking strategy to premature liquidations
+2026-12-30 00:10:12+00:00,ETHUSDT,-0.96,0,CryptoSlate,3064a1d412dcf376,Aave proposal could expose $139.6 million Ethereum staking strategy to premature liquidations
+2026-12-30 01:40:17+00:00,ALL,-0.56,0,CryptoSlate,da5aaf03299cb745,Claude collected hardware serial numbers and VPN information in fraud detection tests
+2026-12-30 01:54:18+00:00,ALL,-0.72,0,Cointelegraph,ff3a8a5de62b1afc,Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents
+2026-12-30 03:10:35+00:00,BTCUSDT,0.0,0,CryptoSlate,1cab971fd6abb189,Aave restricts Chainlink deposits while expanding capacity for Coinbase’s wrapped Bitcoin
