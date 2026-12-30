@@ -233,3 +233,15 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-30 01:40:17+00:00,ALL,-0.56,0,CryptoSlate,da5aaf03299cb745,Claude collected hardware serial numbers and VPN information in fraud detection tests
 2026-12-30 01:54:18+00:00,ALL,-0.72,0,Cointelegraph,ff3a8a5de62b1afc,Microsoft AI CEO calls for ‘outright ban’ on self-sustaining AI agents
 2026-12-30 03:10:35+00:00,BTCUSDT,0.0,0,CryptoSlate,1cab971fd6abb189,Aave restricts Chainlink deposits while expanding capacity for Coinbase’s wrapped Bitcoin
+2026-12-30 03:58:16+00:00,ALL,-0.96,1,Cointelegraph,3196c1d6981e619e,Coinbase confirms $87.5M loss from Christmas Day exploit
+2026-12-30 04:50:01+00:00,BTCUSDT,0.0,0,CoinDesk,adc1e0c0818b47ab,"Bitcoin and gold slide as Cuba fears lift yields, ZEC jumps 7%"
+2026-12-30 04:50:54+00:00,BTCUSDT,0.0,0,CryptoSlate,42dac41dfcd6558b,Strategy’s 12% dividend stock lost investors 12% in just four weeks
+2026-12-30 05:04:37+00:00,ETHUSDT,0.0,0,CoinDesk,0f74b9beae1677df,"21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup"
+2026-12-30 05:04:37+00:00,SOLUSDT,0.0,0,CoinDesk,60f57c63789170d1,"21Shares shuts dogecoin, ether and SOL ETFs as it cuts most of its U.S. lineup"
+2026-12-30 05:47:16+00:00,BTCUSDT,0.0,0,CoinDesk,e8e9f1043e42b890,Here's how bitcoin and XRP bear markets keep getting deeper
+2026-12-30 06:01:00+00:00,ALL,-0.48,0,CoinDesk,0a1475af9970e4d9,India names CoinSwitch in $5 billion crypto foreign exchange investigation
+2026-12-30 09:31:59+00:00,ETHUSDT,-0.56,0,CryptoSlate,336d6a94184f613c,Ethereum validators can stay online and still miss a block reward starting Jan. 7
+2026-12-30 10:01:06+00:00,ALL,-0.96,1,Cointelegraph,d964ab2f5d758e28,Bittensor stops producing blocks amid suspected crypto exploit
+2026-12-30 10:25:56+00:00,BTCUSDT,0.36,0,Cointelegraph,3ce87954c44513f4,"Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play"
+2026-12-30 10:31:01+00:00,BTCUSDT,0.44,0,CryptoSlate,a51a80bdf0287003,US judge freezes stock perpetuals approvals but leaves Kalshi’s Bitcoin contract untouched
+2026-12-30 11:31:03+00:00,ALL,-0.68,1,CryptoSlate,9ea5450fca913a6d,Brazilian crypto exchange hack exposes the limits of proof of reserves
