@@ -243,6 +243,7 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-30 09:31:59+00:00,ETHUSDT,-0.56,0,CryptoSlate,336d6a94184f613c,Ethereum validators can stay online and still miss a block reward starting Jan. 7
 2026-12-30 10:01:06+00:00,ALL,-0.96,1,Cointelegraph,d964ab2f5d758e28,Bittensor stops producing blocks amid suspected crypto exploit
 2026-12-30 10:25:56+00:00,BTCUSDT,0.36,0,Cointelegraph,3ce87954c44513f4,"Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays play"
+2026-12-30 10:25:56+00:00,BTCUSDT,0.36,0,Cointelegraph,990f8ad8057864ef,"Bitcoin buyers on Coinbase, Binance in focus as $50K breakout stays in play"
 2026-12-30 10:31:01+00:00,BTCUSDT,0.44,0,CryptoSlate,a51a80bdf0287003,US judge freezes stock perpetuals approvals but leaves Kalshi’s Bitcoin contract untouched
 2026-12-30 11:31:03+00:00,ALL,-0.68,1,CryptoSlate,9ea5450fca913a6d,Brazilian crypto exchange hack exposes the limits of proof of reserves
 2026-12-30 11:44:23+00:00,BTCUSDT,0.0,0,Cointelegraph,7d6765d29569ebbc,Coinbase exec links another $1B in Bitcoin to Satoshi Nakamoto
@@ -281,3 +282,13 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-31 04:50:47+00:00,ETHUSDT,0.0,0,CryptoSlate,05fddb7529d88d93,Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures
 2026-12-31 05:09:07+00:00,BTCUSDT,-0.56,0,Cointelegraph,ea9bf666444e982d,Bitcoin dev stands by Waystone compromise despite NSA warning
 2026-12-31 07:29:15+00:00,ALL,0.36,0,CoinDesk,6cd743f1c5017396,"U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out"
+2026-12-31 08:38:29+00:00,BTCUSDT,1.0,0,Cointelegraph,869fefb0facacae8,Bitcoin ETFs draw $53M in inflows on penultimate trading day of 2026
+2026-12-31 10:25:50+00:00,BTCUSDT,0.0,0,Cointelegraph,5b694d3b557bc66b,Bitcoin active addresses fall 11% in a week to lowest since 2019
+2026-12-31 11:35:04+00:00,BTCUSDT,0.0,0,CryptoSlate,7d34e1b5f68d619f,Why Bitcoin longs can still pay shorts when Binance perpetuals trade below spot
+2026-12-31 12:00:46+00:00,BTCUSDT,0.0,0,CryptoSlate,d372fedbdce1a807,Selling Bitcoin before midnight may save Dutch holders nothing if they buy back in January
+2026-12-31 12:40:29+00:00,ALL,-1.0,1,Cointelegraph,c094f63fd95001be,A serial hacker? Bittensor attacker’s wallets linked to 19 incidents
+2026-12-31 12:45:19+00:00,BTCUSDT,0.0,0,CryptoSlate,f69bbfc83e0a7899,"How reversing two Bitcoin trades can change a Canadian investor’s gain by C$15,000"
+2026-12-31 14:45:42+00:00,ETHUSDT,0.36,0,CryptoSlate,6791dd9589927f5a,Why faster internet cut the payoff from an Ethereum home node upgrade
+2026-12-31 15:45:23+00:00,ETHUSDT,0.0,0,CryptoSlate,2c05da96605c08de,One BlackRock fund kept US Ether ETFs from ending the day in the red
+2026-12-31 16:01:03+00:00,BTCUSDT,-0.56,0,Decrypt,0caea1f35064eff0,How AI and Quantum Fears Crashed Bitcoin in 2026
+2026-12-31 16:02:46+00:00,BTCUSDT,-0.4,0,CoinDesk,a8cf2477075d560c,"'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes"
