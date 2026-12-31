@@ -266,3 +266,13 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-30 18:25:50+00:00,ALL,-1.0,1,Cointelegraph,64d98d0fb65ab651,Bittensor co-founder pledges to repay users after $39M hack
 2026-12-30 18:46:04+00:00,ALL,0.4,0,Decrypt,2e69808954f1ebb2,An Anonymous GitHub User May Have Solved One of Math’s Biggest Problems With Claude
 2026-12-30 19:09:45+00:00,ETHUSDT,0.0,0,Cointelegraph,e3f1b881f06ca785,Ethereum researcher claims AI advance that could weaken crypto wallet security
+2026-12-30 19:32:04+00:00,ALL,0.0,0,CoinDesk,71f1d85e9ccc91bb,FOMC minutes show Fed going full hawk; Nasdaq sinks to session low
+2026-12-30 20:30:25+00:00,BTCUSDT,0.0,0,CryptoSlate,21f8e7c5eade26b7,A Bitcoin ETF promising full downside protection needs a 72.5% rebound before investors see gains
+2026-12-30 21:40:44+00:00,BTCUSDT,0.0,0,CryptoSlate,7f3757aa17bea973,Satoshi Nakamoto may own another $1 billion in Bitcoin and 50 BTC reveal why counting it is so difficult
+2026-12-30 21:43:03+00:00,BTCUSDT,0.36,0,CoinDesk,2a9d5fc376d55ba4,'Rough consensus' in sight as Bitcoin developers update initial Waystone quantum upgrade proposal
+2026-12-30 21:46:13+00:00,ALL,-0.72,0,Cointelegraph,15613b19784d6138,Fed officials float larger rate hikes as inflation progress stalls
+2026-12-30 22:11:27+00:00,ALL,-0.88,0,Cointelegraph,6a97f6b8fa08412e,"Trump signs law banning war, death bets on US prediction markets: Report"
+2026-12-30 22:32:39+00:00,BTCUSDT,-0.56,0,BitcoinMagazine,33de7c0776589bbe,NSA Issues Updated Post-Quantum Warning Covering Elliptic Curves Like Bitcoin’s
+2026-12-30 22:34:33+00:00,BTCUSDT,0.36,0,BitcoinMagazine,530e0063e855b818,Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade
+2026-12-30 22:36:25+00:00,BTCUSDT,-0.24,0,BitcoinMagazine,f3b3ca0da643e478,"Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally"
+2026-12-30 22:50:11+00:00,ETHUSDT,-0.96,0,CryptoSlate,4fc11d725fe97aaf,Ethereum ETF outflows fell 85% in December but BlackRock accounted for the entire improvement
