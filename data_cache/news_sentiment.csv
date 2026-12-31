@@ -276,3 +276,8 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-30 22:34:33+00:00,BTCUSDT,0.36,0,BitcoinMagazine,530e0063e855b818,Waystone Compromise Brings Bitcoin Developers Closer to Post-Quantum Upgrade
 2026-12-30 22:36:25+00:00,BTCUSDT,-0.24,0,BitcoinMagazine,f3b3ca0da643e478,"Bitcoin Price Roars Toward $50,000 in Sudden Late-Day Rally"
 2026-12-30 22:50:11+00:00,ETHUSDT,-0.96,0,CryptoSlate,4fc11d725fe97aaf,Ethereum ETF outflows fell 85% in December but BlackRock accounted for the entire improvement
+2026-12-31 02:14:05+00:00,BTCUSDT,0.0,0,Cointelegraph,1016b1bfe9cfa577,Bitcoin briefly tops $51K as $350M in BTC shorts liquidated
+2026-12-31 04:39:51+00:00,BTCUSDT,0.0,0,CoinDesk,c5e132827b3ae9eb,"Bitcoin jumps above $51,000, and ZEC and DASH steal the show"
+2026-12-31 04:50:47+00:00,ETHUSDT,0.0,0,CryptoSlate,05fddb7529d88d93,Ethereum could go quantum-resistant while your wallet keeps accepting vulnerable signatures
+2026-12-31 05:09:07+00:00,BTCUSDT,-0.56,0,Cointelegraph,ea9bf666444e982d,Bitcoin dev stands by Waystone compromise despite NSA warning
+2026-12-31 07:29:15+00:00,ALL,0.36,0,CoinDesk,6cd743f1c5017396,"U.S. agencies, led by NSA, call for urgent post-quantum upgrade as older encryption faces faster phase-out"
