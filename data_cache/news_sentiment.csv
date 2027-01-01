@@ -303,3 +303,5 @@ timestamp,symbol,sentiment,shock,source,id,title
 2026-12-31 20:50:03+00:00,BTCUSDT,0.0,0,CryptoSlate,ebbeb760d7683f89,Coinbase can put Bitcoin purchase costs on your tax form without reporting them to the IRS
 2026-12-31 22:10:55+00:00,BTCUSDT,0.0,0,CryptoSlate,2b270dbf2c7ae48a,Adam Back wants Bitcoin to protect small holdings as if they could become fortunes
 2027-01-01 00:50:20+00:00,BTCUSDT,0.0,0,CryptoSlate,329457a797bff50b,Bitcoin is moving almost perfectly against a liquidity signal traders use to predict rallies
+2027-01-01 11:43:13+00:00,ALL,-0.96,1,Cointelegraph,cda026838e3a535e,Relay halts services as 2027 kicks off with suspected $11M exploit
+2027-01-01 12:20:41+00:00,BTCUSDT,-0.56,0,Cointelegraph,2fd67038b64b4f33,Bitcoin starts 2027 below $50K as economist warns of familiar risks
