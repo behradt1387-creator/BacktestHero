@@ -305,3 +305,16 @@ timestamp,symbol,sentiment,shock,source,id,title
 2027-01-01 00:50:20+00:00,BTCUSDT,0.0,0,CryptoSlate,329457a797bff50b,Bitcoin is moving almost perfectly against a liquidity signal traders use to predict rallies
 2027-01-01 11:43:13+00:00,ALL,-0.96,1,Cointelegraph,cda026838e3a535e,Relay halts services as 2027 kicks off with suspected $11M exploit
 2027-01-01 12:20:41+00:00,BTCUSDT,-0.56,0,Cointelegraph,2fd67038b64b4f33,Bitcoin starts 2027 below $50K as economist warns of familiar risks
+2027-01-01 12:30:23+00:00,BTCUSDT,0.0,0,CryptoSlate,c70a29c639e75399,Wall Street got Bitcoin wrong in 2026 and is already making predictions for 2027
+2027-01-01 13:30:26+00:00,BTCUSDT,0.0,0,CryptoSlate,db5e71217726c195,Bitcoin Core fixes a bug that could leave a multisig payment one signature short
+2027-01-01 13:33:03+00:00,BTCUSDT,-0.96,0,Cointelegraph,98425d693186c95b,US Bitcoin ETFs post first annual net outflows as investors pull $7.3B
+2027-01-01 14:30:06+00:00,ALL,-0.56,0,CryptoSlate,f5320169cb95ad1a,The feature that helped Tornado Cash users beat US sanctions now leaves them to move their own money
+2027-01-01 15:30:01+00:00,ALL,-0.32,0,CryptoSlate,9d1209166a232a7a,Trump signs death bets ban but a prediction market can still offer bets on leaders leaving office
+2027-01-01 16:01:04+00:00,BTCUSDT,0.0,0,Decrypt,93bba005d6198455,Is Your Bitcoin Exposed to Quantum Computers? Here's How to Check
+2027-01-01 16:13:16+00:00,ALL,-0.72,0,CoinDesk,6ee550ed8be50e8e,"If Senate Banking Committee returns to crypto gatekeeping, here's who the industry faces"
+2027-01-01 16:14:13+00:00,BTCUSDT,0.0,0,Cointelegraph,b7f162800a65f500,Bitcoin mining difficulty posts first annual decline as AI reshapes the industry
+2027-01-01 16:30:28+00:00,BTCUSDT,0.0,0,CryptoSlate,1d6296b73646c82e,Strategy pays $243 million to make waiting for Bitcoin’s recovery cheaper
+2027-01-01 17:30:03+00:00,BTCUSDT,0.0,0,CryptoSlate,5413c5004f6b9c24,Bitcoin options show little relief in sight after US jobs and inflation reports
+2027-01-01 18:01:03+00:00,BTCUSDT,0.0,0,Decrypt,9241d6d701fb5554,Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026
+2027-01-01 19:30:09+00:00,ETHUSDT,0.0,0,CryptoSlate,538050dbd01e30ed,Why IRS relief may leave overseas Ethereum ETF investors with the same staking payout
+2027-01-01 20:30:32+00:00,ETHUSDT,0.0,0,CryptoSlate,d3252455ec96e0f2,Why an old Ethereum deposit file could cost a new validator its entire stake
