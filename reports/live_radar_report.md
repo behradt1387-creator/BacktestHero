@@ -1,34 +1,34 @@
-# گزارش لحظه‌ای رادار بازار (2026-12-31 22:36:15+00:00)
+# گزارش لحظه‌ای رادار بازار (2027-01-01 03:43:06+00:00)
 
 ## ۱. شاخص‌های کلان و آنچین
 - **ترس و طمع (Fear & Greed):** `19.0` (Extreme Fear)
-- **دامیننس BTC / ETH:** `54.5%` / `10.73%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-1.6%`
-- **کارمزد سریع ممپول BTC:** `3.0 sat/vB`
-- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `10` | **کل آرشیو:** `303`
-- **احساسات کلان اخبار:** `-0.379` | **پرچم شوک:** `NO`
+- **دامیننس BTC / ETH:** `54.44%` / `10.7%` | **تغییر مارکت‌کپ ۲۴ساعت:** `-5.36%`
+- **کارمزد سریع ممپول BTC:** `1.0 sat/vB`
+- **فیدهای اخبار فعال:** `5/5` (CoinDesk, Cointelegraph, Decrypt, CryptoSlate, BitcoinMagazine) | **خبرهای جدید ذخیره‌شده:** `1` | **کل آرشیو:** `304`
+- **احساسات کلان اخبار:** `-0.374` | **پرچم شوک:** `NO`
 
 ## ۲. ماتریس شاخص‌های زنده مشتقات و جریان سفارش
 
 | ارز | منبع | قیمت ($) | ۲۴h% | فاندینگ % | بیسیس % | OI Δ24h% | L/S | Taker Buy | OB Imb20 | اسپرد bps | اخبار | امتیاز رادار |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | okx_swap | 49527.3 | -0.1466 | +0.0063% | -0.0551 | None | 2.1 | None | 0.5584 | 0.0202 | -0.108 | **+13.0** |
-| `ETHUSDT` | okx_swap | 1605.51 | 1.3298 | +0.0032% | -0.0342 | None | 2.66 | None | -0.0462 | 0.0623 | -0.212 | **-9.5** |
-| `SOLUSDT` | okx_swap | 60.28 | 0.6344 | -0.0070% | -0.0498 | None | 3.75 | None | 0.2058 | 1.6591 | -0.566 | **-3.4** |
+| `BTCUSDT` | okx_swap | 49232.3 | -3.5226 | +0.0005% | -0.0499 | None | 2.05 | None | 0.0593 | 0.0203 | -0.106 | **-2.5** |
+| `ETHUSDT` | okx_swap | 1590.94 | -3.2028 | +0.0019% | -0.0509 | None | 2.52 | None | -0.1666 | 0.0629 | -0.206 | **-13.1** |
+| `SOLUSDT` | okx_swap | 60.0 | -1.9608 | +0.0017% | -0.05 | None | 3.56 | None | 0.0994 | 1.6668 | -0.564 | **-10.7** |
 
 ## ۳. خلاصه دیوارهای اردر بوک (Top 20)
 
 | ارز | Bid Top20 ($) | Ask Top20 ($) | Imb Top5 | Imb Top20 | Micro Skew bps | Wall Ratio |
 |---|---:|---:|---:|---:|---:|---:|
-| `BTCUSDT` | 63643765.32 | 18035599.38 | 0.6039 | 0.5584 | 0.0061 | 4.0512 |
-| `ETHUSDT` | 2250269.8 | 2468178.73 | -0.456 | -0.0462 | -0.0139 | 0.3827 |
-| `SOLUSDT` | 3357974.91 | 2211743.06 | 0.12 | 0.2058 | -0.3847 | 1.0631 |
+| `BTCUSDT` | 70489907.3 | 62596921.82 | -0.2569 | 0.0593 | -0.0027 | 0.5842 |
+| `ETHUSDT` | 5574379.58 | 7802944.83 | 0.1991 | -0.1666 | 0.0062 | 1.4897 |
+| `SOLUSDT` | 3342935.42 | 2738635.56 | 0.0924 | 0.0994 | 0.2502 | 0.8329 |
 
 ## ۴. تیترهای مهم اخیر (۴۸ ساعت گذشته)
-- 🟢 [BTCUSDT | +0.36 | 2.8h | CryptoSlate] Bitcoin’s quantum upgrade could leave your coins exactly where they are
-- 🟢 [BTCUSDT | +0.32 | 4.4h | CryptoSlate] Bitcoin erases 74% of its New Year’s Eve rally with $50,000 barely holding
-- 🟢 [BTCUSDT | +0.32 | 5.3h | CryptoSlate] Bitcoin gave up two-thirds of its rally after developers revised their quantum plan
-- 🔴 [ETHUSDT | -0.56 | 5.6h | Cointelegraph] Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk
-- 🔴 [BTCUSDT | -0.48 | 5.9h | CryptoSlate] Bitcoin came within $105 of a liquidation zone as Binance and Coinbase traders lined up on opposite sides
-- 🔴 [BTCUSDT | -0.40 | 6.6h | CoinDesk] 'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes
-- 🔴 [BTCUSDT | -0.56 | 6.6h | Decrypt] How AI and Quantum Fears Crashed Bitcoin in 2026
-- 🟢 [ETHUSDT | +0.36 | 7.8h | CryptoSlate] Why faster internet cut the payoff from an Ethereum home node upgrade
+- 🟢 [BTCUSDT | +0.36 | 8.0h | CryptoSlate] Bitcoin’s quantum upgrade could leave your coins exactly where they are
+- 🟢 [BTCUSDT | +0.32 | 9.5h | CryptoSlate] Bitcoin erases 74% of its New Year’s Eve rally with $50,000 barely holding
+- 🟢 [BTCUSDT | +0.32 | 10.5h | CryptoSlate] Bitcoin gave up two-thirds of its rally after developers revised their quantum plan
+- 🔴 [ETHUSDT | -0.56 | 10.7h | Cointelegraph] Ethereum researcher urges privacy protocol withdrawals, warns $500M at risk
+- 🔴 [BTCUSDT | -0.48 | 11.0h | CryptoSlate] Bitcoin came within $105 of a liquidation zone as Binance and Coinbase traders lined up on opposite sides
+- 🔴 [BTCUSDT | -0.40 | 11.7h | CoinDesk] 'NYE day massacre': Bond market melts down, hitting bitcoin, as Trump approves copper tariffs, mulls Iran strikes
+- 🔴 [BTCUSDT | -0.56 | 11.7h | Decrypt] How AI and Quantum Fears Crashed Bitcoin in 2026
+- 🟢 [ETHUSDT | +0.36 | 13.0h | CryptoSlate] Why faster internet cut the payoff from an Ethereum home node upgrade
