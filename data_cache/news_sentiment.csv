@@ -320,3 +320,11 @@ timestamp,symbol,sentiment,shock,source,id,title
 2027-01-01 20:30:32+00:00,ETHUSDT,0.0,0,CryptoSlate,d3252455ec96e0f2,Why an old Ethereum deposit file could cost a new validator its entire stake
 2027-01-02 01:56:51+00:00,BTCUSDT,0.0,0,BitcoinMagazine,6f4a508fd54664f7,"Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran"
 2027-01-02 02:25:08+00:00,BTCUSDT,0.0,0,CoinDesk,e150598dd6b4e66e,"Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran"
+2027-01-02 08:51:00+00:00,ALL,-1.0,1,Cointelegraph,ffe03ac2a8bd60b1,"December crypto hack losses fall 25% to $206M, PeckShield says"
+2027-01-02 09:43:56+00:00,BTCUSDT,0.0,0,CryptoSlate,f186a57cf8ddc705,Why two Bitcoin buyers at the same Swiss exchange can face different tax checks
+2027-01-02 10:43:07+00:00,BTCUSDT,0.0,0,CryptoSlate,f075565557a42f87,"Buying Bitcoin every month in 2026 still left a $3,782 loss on $12,000"
+2027-01-02 11:15:59+00:00,BTCUSDT,0.0,0,CryptoSlate,eaf970538159cdb3,Bitcoin fell nearly 4% as Israel announced a joint operation with the US in Iran
+2027-01-02 11:43:28+00:00,BTCUSDT,-0.72,0,CryptoSlate,468bc07f6ae85c6f,What happened to the bank bailout Satoshi immortalized in Bitcoin’s first block
+2027-01-02 12:43:13+00:00,BTCUSDT,0.0,0,CryptoSlate,0e9c2ac089f0fd4b,A Bitcoin mine could cut its power draw and still run for 41 extra days a year
+2027-01-02 13:47:43+00:00,ALL,0.32,0,CoinDesk,a1e4266969d111ee,"Oil surges 10% in weekend trading as U.S., Israel attack Iran"
+2027-01-02 14:43:38+00:00,ETHUSDT,0.0,0,CryptoSlate,479f3d1b1b52b445,Ethereum’s stablecoin lead grew by $6 billion as Tron lost $3 billion in USDT
