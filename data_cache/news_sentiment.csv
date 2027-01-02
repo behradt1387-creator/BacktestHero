@@ -328,3 +328,4 @@ timestamp,symbol,sentiment,shock,source,id,title
 2027-01-02 12:43:13+00:00,BTCUSDT,0.0,0,CryptoSlate,0e9c2ac089f0fd4b,A Bitcoin mine could cut its power draw and still run for 41 extra days a year
 2027-01-02 13:47:43+00:00,ALL,0.32,0,CoinDesk,a1e4266969d111ee,"Oil surges 10% in weekend trading as U.S., Israel attack Iran"
 2027-01-02 14:43:38+00:00,ETHUSDT,0.0,0,CryptoSlate,479f3d1b1b52b445,Ethereum’s stablecoin lead grew by $6 billion as Tron lost $3 billion in USDT
+2027-01-02 17:45:47+00:00,ETHUSDT,0.0,0,CoinDesk,e687a0b44782d264,Ethereum’s push to guard against quantum threats could lock up about $470 million in ether
