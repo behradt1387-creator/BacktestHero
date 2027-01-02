@@ -318,3 +318,5 @@ timestamp,symbol,sentiment,shock,source,id,title
 2027-01-01 18:01:03+00:00,BTCUSDT,0.0,0,Decrypt,9241d6d701fb5554,Satoshi-Era Wallets Keep Waking Up. Here's Who Moved Their Bitcoin in 2026
 2027-01-01 19:30:09+00:00,ETHUSDT,0.0,0,CryptoSlate,538050dbd01e30ed,Why IRS relief may leave overseas Ethereum ETF investors with the same staking payout
 2027-01-01 20:30:32+00:00,ETHUSDT,0.0,0,CryptoSlate,d3252455ec96e0f2,Why an old Ethereum deposit file could cost a new validator its entire stake
+2027-01-02 01:56:51+00:00,BTCUSDT,0.0,0,BitcoinMagazine,6f4a508fd54664f7,"Bitcoin Price Falls to $47,000 After U.S. and Israel Strike Iran"
+2027-01-02 02:25:08+00:00,BTCUSDT,0.0,0,CoinDesk,e150598dd6b4e66e,"Bitcoin sinks to $47,000 as U.S. unleashes fresh attacks on Iran"
